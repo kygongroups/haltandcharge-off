@@ -1,0 +1,204 @@
+{
+  "theme": "dark",
+  "archetype": "7_and_5_hybrid",
+  "archetype_description": "Cyber-Tech Premium EV. Blends Archetype 7 (Electric & Neon) for the tech-forward EV energy with Archetype 5 (Jewel & Luxury) for the premium, high-investment cinematic feel. Avoids cheap neon overload; uses pure black voids and metallic textures to ground the neon green.",
+  "typography": {
+    "headings": {
+      "font_family": "Outfit",
+      "weights": ["400", "700", "900"],
+      "usage": "H1, H2, H3. Wide, geometric, authoritative and premium tech.",
+      "tracking": "tracking-tight"
+    },
+    "body": {
+      "font_family": "Manrope",
+      "weights": ["400", "500", "600"],
+      "usage": "Paragraphs, descriptions, forms. Clean, highly legible at small sizes.",
+      "tracking": "tracking-normal"
+    },
+    "mono_and_labels": {
+      "font_family": "JetBrains Mono",
+      "weights": ["400", "700"],
+      "usage": "Overlines, statistics, number counters, tech specs, tiny UI labels.",
+      "tracking": "tracking-[0.2em] uppercase"
+    }
+  },
+  "colors": {
+    "backgrounds": {
+      "main": "#050505",
+      "surface_1": "#0A0C0A",
+      "surface_2": "#121513",
+      "glass": "rgba(255, 255, 255, 0.03)"
+    },
+    "accents": {
+      "primary_neon": "#00FF66",
+      "primary_glow": "rgba(0, 255, 102, 0.5)",
+      "secondary_blue": "#00F0FF",
+      "metallic_grey": "#8A938E"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A8A4",
+      "muted": "#5C635F",
+      "inverse": "#000000"
+    },
+    "borders": {
+      "subtle": "rgba(255, 255, 255, 0.08)",
+      "neon": "rgba(0, 255, 102, 0.3)"
+    }
+  },
+  "layout_and_spacing": {
+    "general": "Generous spacing (py-24 to py-32 for sections). Mobile-first container padding (px-4 md:px-8).",
+    "grids": {
+      "bento_marketing": "grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-6 md:gap-8. Used for Hub Concept and Operations Model.",
+      "cards": "grid-cols-1 md:grid-cols-3 gap-6. Used for Investment Models and EV Solutions."
+    },
+    "surfaces": {
+      "glassmorphism": "backdrop-blur-2xl bg-white/5 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)]",
+      "neon_card": "bg-[#0A0C0A] border border-[#00FF66]/30 shadow-[0_0_20px_rgba(0,255,102,0.15)] relative overflow-hidden",
+      "metallic_card": "bg-gradient-to-b from-[#1A1C1A] to-[#050505] border border-white/10"
+    }
+  },
+  "animations_and_motion": {
+    "libraries": ["framer-motion", "gsap", "@react-three/fiber", "@react-three/drei", "@studio-freight/react-lenis"],
+    "scroll": "Lenis smooth scrolling is MANDATORY for the premium cinematic feel.",
+    "interactions": {
+      "hover_cards": "Tilt effect using Framer Motion (useTransform, useMotionValue), subtle 1.02x scale, neon border opacity increases on hover.",
+      "buttons": "Magnetic hover effect or animated tracing beam border.",
+      "text_reveal": "GSAP ScrollTrigger or Framer Motion stagger text reveal for all H2 headings."
+    },
+    "hero_3d": "React Three Fiber scene. Dark environment, metallic floor, stylized EV car, neon green glowing charging cable, floating dust particles using Drei <Sparkles>. Camera parallax on mouse move.",
+    "page_load": "Futuristic loading screen. Black background, silver metallic 'H' logo pulsing with neon green energy, filling up like a battery, then sliding up to reveal the hero."
+  },
+  "components_strategy": {
+    "buttons": "Custom HTML/Tailwind for marketing CTA. Primary CTA: bg-[#00FF66] text-black font-bold uppercase tracking-widest hover:bg-[#00CC52] transition-colors. Secondary CTA: glass surface with 1px white/20 border and hover neon glow.",
+    "inputs": "Shadcn UI Form & Input. Heavily customized: bg-transparent, border-b border-white/20 rounded-none focus:border-[#00FF66] text-white placeholder:text-white/30. No default Vercel look.",
+    "cards": "Avoid Shadcn Card. Use custom div with 'neon_card' or 'glassmorphism' surface styles.",
+    "number_counters": "Framer Motion animate to value on scroll. Font: JetBrains Mono, Size: text-5xl to text-7xl, Color: #00FF66."
+  },
+  "sections_guide": [
+    {
+      "id": "loading",
+      "name": "Loading Screen",
+      "visual_treatment": "Full screen fixed z-[100] black bg. Logo URL centered. Neon green loading bar or pulse. Fades out via Framer Motion on mount."
+    },
+    {
+      "id": "navbar",
+      "name": "Sticky Navbar",
+      "visual_treatment": "fixed top-0 w-full z-50. Crystal Glassmorphism (bg-[#050505]/60 backdrop-blur-xl border-b border-white/5). Logo on left, nav links center, 'Franchise Enquiry' primary button right."
+    },
+    {
+      "id": "hero",
+      "name": "3D Hero Section",
+      "visual_treatment": "h-screen w-full relative. Background: Deep black #050505. React Three Fiber canvas taking full width/height. Overlay: h1 ('REDEFINING THE WAY YOU RECHARGE') in text-6xl+ Outfit font, white text with text-shadow. Subtle floating neon grid lines in background."
+    },
+    {
+      "id": "about",
+      "name": "About Halt & Charge",
+      "visual_treatment": "py-32 bg-[#050505]. Massive typography. Staggered text reveal on scroll. \"We are not just a charging station. We are a lifestyle hub.\" Font: JetBrains Mono for overline 'MISSION'."
+    },
+    {
+      "id": "hub-concept",
+      "name": "Hub Concept",
+      "visual_treatment": "Bento Grid (Mode A: Tetris Grid). Cards for Charging Zone, Comfort Lounge, Vending Areas. Use image_urls[1] for Lounge. Metallic borders, dark glass backgrounds."
+    },
+    {
+      "id": "setup-timeline",
+      "name": "Setup & Execution Support",
+      "visual_treatment": "Vertical timeline. Left side sticky heading. Right side scroll-triggered steps (Location Analysis -> Civil Work -> Installation). Neon green line connecting steps, glowing dots."
+    },
+    {
+      "id": "ev-solutions",
+      "name": "EV Charging Solutions",
+      "visual_treatment": "3D Tilt Cards (Framer Motion). 2 Main Cards: AC Chargers & DC Fast Chargers. High-res imagery or metallic icons. Hover creates a subtle electric blue glow #00F0FF (the only place blue is used)."
+    },
+    {
+      "id": "franchise-opportunity",
+      "name": "Franchise Opportunity",
+      "visual_treatment": "Horizontal Scrolling Section (GSAP ScrollTrigger). Huge text outlines in background. Cards sliding horizontally showing benefits (High ROI, Tech Support, Marketing)."
+    },
+    {
+      "id": "technology",
+      "name": "Technology Platform",
+      "visual_treatment": "py-24 relative overflow-hidden. Use image_urls[3] (Futuristic dashboard). Parallax floating UI cards over the dashboard image showing 'Real-time analytics', 'App integration'."
+    },
+    {
+      "id": "investment",
+      "name": "Investment Models",
+      "visual_treatment": "3-column pricing grid. Free/Pro pattern applied. Tier 1 (₹8-12L), Tier 2 (₹12-18L) [RECOMMENDED - Neon Green Border & Glow], Tier 3 (₹20L+). Dark mode premium pricing style. 'Start Franchise' buttons."
+    },
+    {
+      "id": "revenue-roi",
+      "name": "Revenue Potential",
+      "visual_treatment": "Massive number counters (Framer Motion). e.g., 'Upto 40% ROI', '30 Days Setup'. JetBrains Mono font, #00FF66 color."
+    },
+    {
+      "id": "operations",
+      "name": "Operations Model",
+      "visual_treatment": "Grid layout showing FOFO (Franchise Owned Franchise Operated) vs FOCO models. Sleek dark cards with minimal text and sharp icons (Lucide React)."
+    },
+    {
+      "id": "locations",
+      "name": "Ideal Locations",
+      "visual_treatment": "Dark map visualization (use Mapbox with dark theme or abstract SVG map of India/Tamil Nadu). Glowing neon markers for Highways, Malls, Tech Parks."
+    },
+    {
+      "id": "how-it-works",
+      "name": "How It Works & Deployment",
+      "visual_treatment": "30-Day Deployment Timeline. Horizontal progress bar that fills with green energy as user scrolls down."
+    },
+    {
+      "id": "why-choose-us",
+      "name": "Why Choose Us",
+      "visual_treatment": "Marquee (react-fast-marquee). Option B 'Kinetic Texture'. Massive outline text 'HALT & CHARGE' sliding slowly in bg. Foreground: Grid of benefits."
+    },
+    {
+      "id": "final-cta",
+      "name": "Lead Enquiry Form",
+      "visual_treatment": "Massive footer area. Split layout: Left side big text 'START YOUR EV JOURNEY'. Right side: Shadcn Form. Input fields are dark, bottom-border only. Button is full-width #00FF66 block."
+    }
+  ],
+  "media": {
+    "logos": [
+      {
+        "url": "https://customer-assets.emergentagent.com/job_2f9dd385-cbe8-4e64-8d0d-0b7281bdf415/artifacts/17ohlebd_Halt_Charger_Logo.jpg",
+        "category": "brand_logo",
+        "description": "Primary Halt & Charge logo. Used in navbar, loading screen, and footer."
+      }
+    ],
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1767042286073-8b87bbbe68ff?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwyfHxlbGVjdHJpYyUyMHZlaGljbGUlMjBjaGFyZ2luZyUyMHN0YXRpb24lMjBuaWdodHxlbnwwfHx8fDE3NzgwNDMwNTR8MA&ixlib=rb-4.1.0&q=85",
+        "category": "hero_fallback_or_solutions",
+        "description": "Electric car charging station at night. Use as texture or fallback if 3D fails, or in EV Solutions section."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1767042286259-d38926e1f2a4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwzfHxlbGVjdHJpYyUyMHZlaGljbGUlMjBjaGFyZ2luZyUyMHN0YXRpb24lMjBuaWdodHxlbnwwfHx8fDE3NzgwNDMwNTR8MA&ixlib=rb-4.1.0&q=85",
+        "category": "hub_concept_lounge",
+        "description": "Nighttime charging infrastructure. Use in Hub Concept section."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1746470427586-66ed7b83a502?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwxfHxjeWJlcnB1bmslMjBuZW9uJTIwZ3JlZW4lMjB0ZXh0dXJlfGVufDB8fHx8MTc3ODA0MzA3Nnww&ixlib=rb-4.1.0&q=85",
+        "category": "background_texture",
+        "description": "Abstract neon green geometric pattern. Use as low-opacity background for CTA or Investment cards."
+      },
+      {
+        "url": "https://images.pexels.com/photos/17753502/pexels-photo-17753502.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "technology_dashboard",
+        "description": "Modern car dashboard at night. Use in Technology Platform section with parallax floating UI cards over it."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1746470621234-ded97a0d8f3a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHw0fHxjeWJlcnB1bmslMjBuZW9uJTIwZ3JlZW4lMjB0ZXh0dXJlfGVufDB8fHx8MTc3ODA0MzA3Nnww&ixlib=rb-4.1.0&q=85",
+        "category": "abstract_energy",
+        "description": "Abstract lines swirling dark bg. Use in How It Works or About background."
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Install dependencies: yarn add framer-motion gsap @studio-freight/react-lenis @react-three/fiber @react-three/drei lucide-react react-fast-marquee clsx tailwind-merge",
+    "Configure Tailwind: Add colors.main (#050505), colors.primary-neon (#00FF66). Add fonts Outfit, Manrope, JetBrains Mono to index.html and tailwind config.",
+    "Implement Lenis smooth scrolling at the root App level wrapper.",
+    "R3F Hero: Create a Canvas. Add ambientLight and directionalLight. Use Drei's <Sparkles> for green floating dust. Add a simple stylized abstract 3D car shape and charger if no model is available, or use Drei's <Box> with glowing green edges. Mouse tracking parallax on the camera.",
+    "Styling forms: Use standard HTML/Tailwind or customized Shadcn inputs. Make them dark theme, bottom-border only, to match the automotive luxury feel.",
+    "Data Test IDs: Add `data-testid` to ALL interactive elements (navbar links, buttons, form inputs, submit buttons)."
+  ]
+}
