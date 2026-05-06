@@ -72,7 +72,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2, duration: 1 }}
-          className="absolute left-5 right-5 md:left-10 md:right-10 bottom-6 md:bottom-10 flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] tracking-[0.32em] text-white/40"
+          className="absolute left-5 right-5 md:left-10 md:right-10 bottom-6 md:bottom-10 hidden sm:flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] tracking-[0.32em] text-white/40"
         >
           <span>SCROLL TO EXPLORE</span>
           <span className="hidden md:inline">CHENNAI · TAMIL NADU · INDIA</span>
