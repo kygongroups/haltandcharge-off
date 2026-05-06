@@ -23,7 +23,7 @@ export default function Partnership() {
     <section data-testid="section-partnership" className="relative py-28 md:py-40 border-t border-white/5">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <p className="overline justify-center inline-flex mb-5">// PARTNERSHIP MODEL</p>
+          <p className="overline justify-center inline-flex mb-5">Partnership model</p>
           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
             <span className="text-gradient-metal">A balanced</span>{" "}
             <span className="text-gradient-neon">partnership.</span>
@@ -43,7 +43,7 @@ export default function Partnership() {
             data-testid="partnership-halt"
           >
             <Building className="w-8 h-8 text-neon mb-6" strokeWidth={1.4} />
-            <p className="font-mono text-[10px] tracking-[0.32em] text-neon mb-3">// HALT & CHARGE PROVIDES</p>
+            <p className="meta-label mb-3">Halt & Charge provides</p>
             <ul className="space-y-3">
               {provides.map((p) => (
                 <li key={p} className="flex items-start gap-3 text-white/80 text-base">
@@ -63,7 +63,7 @@ export default function Partnership() {
             data-testid="partnership-partner"
           >
             <Handshake className="w-8 h-8 text-neon mb-6" strokeWidth={1.4} />
-            <p className="font-mono text-[10px] tracking-[0.32em] text-neon mb-3">// PARTNER PROVIDES</p>
+            <p className="meta-label mb-3">Partner provides</p>
             <ul className="space-y-3">
               {partner.map((p) => (
                 <li key={p} className="flex items-start gap-3 text-white/80 text-base">
@@ -77,10 +77,10 @@ export default function Partnership() {
 
         <div className="metallic-border bg-ink-900/60 p-6 md:p-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <p className="font-mono text-[10px] tracking-[0.32em] text-white/50">// WHO CAN PARTNER</p>
+            <p className="meta-label text-white/60">Who can partner</p>
             <div className="flex flex-wrap gap-3">
               {partners.map((p) => (
-                <span key={p} className="px-4 py-2 border border-white/10 bg-white/[0.02] font-mono text-[11px] tracking-[0.24em] text-white/80 hover:border-neon hover:text-neon transition">
+                <span key={p} className="px-4 py-2 border border-white/10 bg-white/[0.02] font-mono text-[11px] text-white/80 hover:border-neon hover:text-neon transition">
                   {p}
                 </span>
               ))}

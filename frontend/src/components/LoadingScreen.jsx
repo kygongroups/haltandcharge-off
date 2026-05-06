@@ -48,7 +48,7 @@ export default function LoadingScreen({ show }) {
               transition={{ delay: 0.4 }}
               className="mt-10 w-64 md:w-80"
             >
-              <div className="flex items-center justify-between text-[10px] tracking-[0.32em] font-mono text-white/60 mb-3">
+              <div className="flex items-center justify-between text-[10px] font-mono text-white/60 mb-3">
                 <span>INITIALIZING</span>
                 <motion.span
                   initial={{ opacity: 0 }}
@@ -67,7 +67,7 @@ export default function LoadingScreen({ show }) {
                   className="absolute inset-y-0 left-0 bg-gradient-to-r from-neon/60 via-neon to-neon shadow-[0_0_18px_#00FF66]"
                 />
               </div>
-              <p className="mt-4 text-center font-mono text-[10px] tracking-[0.32em] text-white/40">
+              <p className="mt-4 text-center font-mono text-[10px] text-white/40">
                 REDEFINING THE WAY YOU RECHARGE
               </p>
             </motion.div>

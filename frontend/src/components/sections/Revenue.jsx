@@ -40,7 +40,7 @@ export default function Revenue() {
 
       <div className="relative max-w-[1400px] mx-auto px-5 md:px-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <p className="overline justify-center inline-flex mb-5">// REVENUE POTENTIAL</p>
+          <p className="overline justify-center inline-flex mb-5">Revenue potential</p>
           <h2 className="font-display text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight">
             <span className="text-gradient-metal">Numbers that</span>{" "}
             <span className="text-gradient-neon">power growth.</span>

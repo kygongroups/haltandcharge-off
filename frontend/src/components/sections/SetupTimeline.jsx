@@ -38,7 +38,7 @@ export default function SetupTimeline() {
     <section data-testid="section-setup-timeline" className="relative py-28 md:py-40 border-t border-white/5">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
         <div className="text-center max-w-3xl mx-auto mb-20">
-          <p className="overline mb-5 justify-center inline-flex">// END-TO-END EXECUTION</p>
+          <p className="overline mb-5 justify-center inline-flex">End-to-end execution</p>
           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
             <span className="text-gradient-metal">Complete Setup &</span>{" "}
             <span className="text-gradient-neon">Execution Support.</span>

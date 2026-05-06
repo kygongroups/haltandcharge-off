@@ -137,7 +137,7 @@ body {
   color: #050505;
   font-family: 'JetBrains Mono', monospace;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0;
   text-transform: uppercase;
   font-size: 13px;
   border: none;
@@ -171,7 +171,7 @@ body {
   border: 1px solid rgba(255,255,255,0.18);
   font-family: 'JetBrains Mono', monospace;
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0;
   text-transform: uppercase;
   font-size: 13px;
   cursor: pointer;
@@ -212,20 +212,54 @@ body {
 
 /* Section overline */
 .overline {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: #00FF66;
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(180,255,209,0.92);
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  line-height: 1;
+  padding: 7px 10px;
+  border: 1px solid rgba(0,255,102,0.22);
+  border-top: 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(0,255,102,0.12), rgba(255,255,255,0.035));
+  box-shadow: 0 0 24px rgba(0,255,102,0.08);
 }
 .overline::before {
   content: '';
-  width: 28px;
-  height: 1px;
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
   background: #00FF66;
+  box-shadow: 0 0 12px rgba(0,255,102,0.75);
+}
+
+.meta-label {
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(180,255,209,0.88);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.2;
+}
+
+.meta-label::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #00FF66;
+  box-shadow: 0 0 10px rgba(0,255,102,0.65);
 }
 
 /* Tilt card baseline */

@@ -15,7 +15,7 @@ export default function Operations() {
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
         <div className="grid lg:grid-cols-2 gap-14 items-center">
           <div>
-            <p className="overline mb-5">// OPERATIONS MODEL</p>
+            <p className="overline mb-5">Operations model</p>
             <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
               <span className="text-gradient-metal">Simple to operate,</span>
               <br />

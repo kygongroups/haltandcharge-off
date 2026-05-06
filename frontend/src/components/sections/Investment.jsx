@@ -37,7 +37,7 @@ export default function Investment() {
     <section id="investment" data-testid="section-investment" className="relative py-28 md:py-40 border-t border-white/5">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <p className="overline justify-center inline-flex mb-5">// INVESTMENT MODELS</p>
+          <p className="overline justify-center inline-flex mb-5">Investment models</p>
           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
             <span className="text-gradient-metal">Built for</span>{" "}
             <span className="text-gradient-neon">every scale.</span>

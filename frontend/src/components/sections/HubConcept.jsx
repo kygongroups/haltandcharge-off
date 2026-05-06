@@ -24,7 +24,7 @@ const zones = [
     tag: "ZONE 03",
     title: "Convenience Zone",
     desc: "Vending machines & essentials — extra revenue, better experience.",
-    image: null,
+    image: "https://images.unsplash.com/photo-1773934779465-d59701e2c4e6?auto=format&fit=crop&fm=jpg&q=85&w=1600",
     span: "lg:col-span-5",
   },
 ];
@@ -35,7 +35,7 @@ export default function HubConcept() {
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
           <div className="max-w-2xl">
-            <p className="overline mb-5">// HUB CONCEPT</p>
+            <p className="overline mb-5">Hub concept</p>
             <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.02] tracking-tight">
               <span className="text-gradient-metal">EV Charging Hubs —</span>
               <br />

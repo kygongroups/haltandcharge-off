@@ -17,7 +17,7 @@ export default function Technology() {
       <div className="relative max-w-[1400px] mx-auto px-5 md:px-10">
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5">
-            <p className="overline mb-5">// TECHNOLOGY PLATFORM</p>
+            <p className="overline mb-5">Technology platform</p>
             <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.02] tracking-tight">
               <span className="text-gradient-metal">Smart</span>{" "}
               <span className="text-gradient-neon">EV Charging</span>

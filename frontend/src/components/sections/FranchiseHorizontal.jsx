@@ -68,7 +68,7 @@ export default function FranchiseHorizontal() {
       {/* Header */}
       <div className="absolute top-24 md:top-28 left-5 md:left-10 right-5 md:right-10 z-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <p className="overline mb-3">// WHAT YOU GET</p>
+          <p className="overline mb-3">What you get</p>
           <h3 className="font-display text-3xl md:text-5xl font-bold tracking-tight">
             <span className="text-gradient-metal">Franchise</span>{" "}
             <span className="text-gradient-neon">Opportunity.</span>

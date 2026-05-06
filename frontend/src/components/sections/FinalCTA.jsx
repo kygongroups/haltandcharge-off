@@ -35,7 +35,7 @@ export default function FinalCTA() {
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
           {/* Left side - massive heading */}
           <div className="lg:col-span-5">
-            <p className="overline mb-5">// LET'S BUILD</p>
+            <p className="overline mb-5">Let's build</p>
             <h2 className="font-display text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[0.95] tracking-tight">
               <span className="text-gradient-metal">Start your</span>
               <br />
@@ -71,7 +71,7 @@ export default function FinalCTA() {
           <div className="lg:col-span-7">
             <div className="metallic-border bg-ink-900/80 backdrop-blur-xl p-7 md:p-10 relative overflow-hidden">
               <div className="absolute top-0 left-0 w-32 h-px bg-neon" />
-              <p className="font-mono text-[10px] tracking-[0.32em] text-neon mb-6">// FRANCHISE ENQUIRY</p>
+              <p className="meta-label mb-6">Franchise enquiry</p>
 
               <AnimatePresence mode="wait">
                 {submitted ? (
@@ -140,7 +140,7 @@ export default function FinalCTA() {
                     Submit Franchise Enquiry
                     <ArrowRight className="w-4 h-4" />
                   </button>
-                  <p className="font-mono text-[10px] tracking-[0.3em] text-white/40">
+                  <p className="font-mono text-[10px] text-white/40">
                     BY SUBMITTING, YOU AGREE TO BE CONTACTED BY HALT & CHARGE TEAM.
                   </p>
                 </motion.form>
@@ -178,7 +178,7 @@ export default function FinalCTA() {
 function Field({ label, children, testid }) {
   return (
     <label className="block" data-testid={testid}>
-      <span className="font-mono text-[10px] tracking-[0.3em] text-white/45 uppercase block mb-2">{label}</span>
+      <span className="font-mono text-[10px] text-white/45 uppercase block mb-2">{label}</span>
       {children}
     </label>
   );

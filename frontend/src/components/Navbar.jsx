@@ -37,7 +37,7 @@ export default function Navbar() {
           </div>
           <div className="hidden sm:flex flex-col leading-tight">
             <span className="font-display font-bold tracking-tight text-white text-sm">HALT & CHARGE</span>
-            <span className="font-mono text-[9px] tracking-[0.32em] text-neon">REDEFINING RECHARGE</span>
+            <span className="font-mono text-[9px] text-neon">Redefining recharge</span>
           </div>
         </a>
 

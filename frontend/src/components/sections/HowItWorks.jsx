@@ -25,7 +25,7 @@ export default function HowItWorks() {
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div>
-            <p className="overline mb-5">// HOW IT WORKS</p>
+            <p className="overline mb-5">How it works</p>
             <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
               <span className="text-gradient-metal">How to</span>{" "}
               <span className="text-gradient-neon">start.</span>
@@ -61,13 +61,13 @@ export default function HowItWorks() {
         <div ref={trackRef} className="mt-20 metallic-border bg-ink-900/70 p-8 md:p-12">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <p className="font-mono text-[10px] tracking-[0.32em] text-neon mb-3">// DEPLOYMENT TIMELINE</p>
+              <p className="meta-label mb-3">Deployment timeline</p>
               <h3 className="font-display text-3xl md:text-4xl font-bold">
                 <span className="text-gradient-metal">Launch within</span>{" "}
                 <span className="text-gradient-neon">30 Days.</span>
               </h3>
             </div>
-            <div className="hidden md:block font-mono text-[10px] tracking-[0.32em] text-white/40">
+            <div className="hidden md:block font-mono text-[10px] text-white/40">
               0 → 30 DAYS
             </div>
           </div>
@@ -83,7 +83,7 @@ export default function HowItWorks() {
           <div className="grid sm:grid-cols-3 gap-4">
             {phases.map((p) => (
               <div key={p.p} className="bg-white/[0.02] border border-white/5 p-5">
-                <p className="font-mono text-[10px] tracking-[0.32em] text-white/50 mb-2">{p.p}</p>
+                <p className="text-xs font-semibold text-white/55 mb-2">{p.p}</p>
                 <p className="font-display text-2xl font-bold text-neon">{p.days}</p>
               </div>
             ))}

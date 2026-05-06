@@ -43,7 +43,7 @@ export default function Solutions() {
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
           <div>
-            <p className="overline mb-5">// EV SOLUTIONS</p>
+            <p className="overline mb-5">EV solutions</p>
             <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.02] tracking-tight max-w-2xl">
               <span className="text-gradient-metal">EV Charging</span>{" "}
               <span className="text-gradient-neon">Solutions</span>{" "}

@@ -15,7 +15,7 @@ export default function About() {
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           <div className="lg:col-span-5 lg:sticky lg:top-32">
-            <p className="overline mb-6">// MISSION</p>
+            <p className="overline mb-6">Mission</p>
             <motion.h2
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
