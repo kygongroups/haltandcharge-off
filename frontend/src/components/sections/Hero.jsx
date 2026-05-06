@@ -155,7 +155,7 @@ export default function Hero() {
         style={{ x: fgX, y: fgY }}
         className="relative z-10 max-w-[1280px] mx-auto px-5 md:px-10 w-full pt-28 pb-24 md:pt-32 md:pb-24 lg:pt-28 lg:pb-20 grid lg:grid-cols-[minmax(0,690px)_1fr] gap-8 lg:gap-12 items-center"
       >
-        {/* Left: copy */}
+    
         <div className="max-w-[690px]">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
