@@ -2,8 +2,12 @@ import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 
 /**
- * Imperative Three.js scene (no R3F JSX) - bypasses visual-edits babel plugin
- * which injects debug attrs that conflict with R3F's applyProps.
+ * Cinematic abstract EV energy hero scene (no car).
+ * - Hero centerpiece: a vertical "charging tower" silhouette
+ *   wrapped in 3 rotating neon torus rings + an energy core
+ * - Floating particles
+ * - Layered neon grid floor + reflection
+ * - Subtle camera parallax on mouse move
  */
 export default function HeroCanvas() {
   const containerRef = useRef(null);
@@ -16,46 +20,46 @@ export default function HeroCanvas() {
     const w = () => container.clientWidth;
     const h = () => container.clientHeight;
 
-    // Renderer
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
     renderer.setSize(w(), h());
-    renderer.setClearColor(0x050505, 0);
+    renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
 
-    // Scene
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0x050505, 6, 18);
+    scene.fog = new THREE.Fog(0x050505, 8, 22);
 
-    // Camera
-    const camera = new THREE.PerspectiveCamera(42, w() / h(), 0.1, 100);
-    camera.position.set(0, 1.1, 5.5);
-    camera.lookAt(0, 0.4, 0);
+    const camera = new THREE.PerspectiveCamera(38, w() / h(), 0.1, 100);
+    camera.position.set(0, 1.4, 7);
+    camera.lookAt(0, 0.6, 0);
 
-    // Lights
-    scene.add(new THREE.AmbientLight(0xffffff, 0.45));
-    const dir = new THREE.DirectionalLight(0xffffff, 1.4);
-    dir.position.set(5, 6, 4);
-    scene.add(dir);
-    const dirGreen = new THREE.DirectionalLight(0x00ff66, 0.7);
-    dirGreen.position.set(-4, 3, -2);
-    scene.add(dirGreen);
-    const rimLight = new THREE.DirectionalLight(0x66ccff, 0.35);
-    rimLight.position.set(2, 4, -5);
-    scene.add(rimLight);
+    // Lights — warmer + neon
+    scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 0.8);
+    keyLight.position.set(4, 6, 4);
+    scene.add(keyLight);
+    const greenLight = new THREE.PointLight(0x00ff66, 4, 10);
+    greenLight.position.set(0, 1.2, 1.5);
+    scene.add(greenLight);
+    const blueRim = new THREE.DirectionalLight(0x66ccff, 0.35);
+    blueRim.position.set(-3, 2, -3);
+    scene.add(blueRim);
 
-    // Floor
-    const floor = new THREE.Mesh(
-      new THREE.PlaneGeometry(40, 40),
-      new THREE.MeshStandardMaterial({ color: 0x050505, metalness: 0.6, roughness: 0.7 })
-    );
+    // ======= Floor with neon grid =======
+    const floorGeo = new THREE.PlaneGeometry(60, 60);
+    const floorMat = new THREE.MeshStandardMaterial({
+      color: 0x050505,
+      metalness: 0.85,
+      roughness: 0.55,
+    });
+    const floor = new THREE.Mesh(floorGeo, floorMat);
     floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -0.55;
+    floor.position.y = -1.2;
     scene.add(floor);
 
-    // Neon grid
-    const gridSize = 30;
-    const div = 30;
+    // Grid lines
+    const gridSize = 40;
+    const div = 40;
     const step = gridSize / div;
     const half = gridSize / 2;
     const positions = [];
@@ -66,150 +70,147 @@ export default function HeroCanvas() {
     }
     const gridGeo = new THREE.BufferGeometry();
     gridGeo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-    const grid = new THREE.LineSegments(
-      gridGeo,
-      new THREE.LineBasicMaterial({ color: 0x00ff66, transparent: true, opacity: 0.35 })
-    );
-    grid.position.y = -0.549;
+    const gridMat = new THREE.LineBasicMaterial({
+      color: 0x00ff66,
+      transparent: true,
+      opacity: 0.22,
+    });
+    const grid = new THREE.LineSegments(gridGeo, gridMat);
+    grid.position.y = -1.198;
     scene.add(grid);
 
-    // ===== Stylized Car =====
-    const carGroup = new THREE.Group();
-    carGroup.position.set(0.6, -0.55, 0);
+    // ======= Center energy core =======
+    const coreGroup = new THREE.Group();
+    coreGroup.position.set(1.6, 0.6, 0);
 
-    const matBodyDark = new THREE.MeshStandardMaterial({ color: 0x2a2e2c, metalness: 0.85, roughness: 0.35 });
-    const matBodyDarker = new THREE.MeshStandardMaterial({ color: 0x1a1d1c, metalness: 0.8, roughness: 0.3 });
+    // Inner glow sphere
+    const core = new THREE.Mesh(
+      new THREE.SphereGeometry(0.32, 32, 32),
+      new THREE.MeshBasicMaterial({ color: 0x00ff66, transparent: true, opacity: 0.95 })
+    );
+    coreGroup.add(core);
 
-    const bodyLow = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.55, 1.4), matBodyDark);
-    bodyLow.position.y = 0.35;
-    carGroup.add(bodyLow);
+    // Outer halo (additive)
+    const halo = new THREE.Mesh(
+      new THREE.SphereGeometry(0.55, 32, 32),
+      new THREE.MeshBasicMaterial({
+        color: 0x00ff66,
+        transparent: true,
+        opacity: 0.18,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      })
+    );
+    coreGroup.add(halo);
 
-    const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.5, 1.25), matBodyDarker);
-    cabin.position.set(-0.05, 0.85, 0);
-    carGroup.add(cabin);
+    // Outer wire shell
+    const shell = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.85, 1),
+      new THREE.MeshBasicMaterial({
+        color: 0x00ff66,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.35,
+      })
+    );
+    coreGroup.add(shell);
 
-    const roofSlant = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.4, 1.2), matBodyDarker);
-    roofSlant.position.set(0.85, 0.78, 0);
-    roofSlant.rotation.z = -0.3;
-    carGroup.add(roofSlant);
+    scene.add(coreGroup);
 
-    // Headlight neon strip
-    const headlightMat = new THREE.MeshStandardMaterial({ color: 0x00ff66, emissive: 0x00ff66, emissiveIntensity: 2.4, toneMapped: false });
-    const headlight = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.08, 1.0), headlightMat);
-    headlight.position.set(1.62, 0.4, 0);
-    carGroup.add(headlight);
-    const headLight = new THREE.PointLight(0x00ff66, 1.2, 3);
-    headLight.position.set(1.7, 0.4, 0);
-    carGroup.add(headLight);
-
-    // Tail
-    const tailMat = new THREE.MeshStandardMaterial({ color: 0xff2244, emissive: 0xff2244, emissiveIntensity: 1.1, toneMapped: false });
-    const tail = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.06, 1.0), tailMat);
-    tail.position.set(-1.62, 0.45, 0);
-    carGroup.add(tail);
-
-    // Windows
-    const winMat = new THREE.MeshStandardMaterial({ color: 0x101412, metalness: 1, roughness: 0.05, transparent: true, opacity: 0.6 });
-    [0.63, -0.63].forEach((z) => {
-      const win = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.42, 0.02), winMat);
-      win.position.set(-0.05, 0.86, z);
-      carGroup.add(win);
+    // ======= Three rotating neon torus rings =======
+    const ringMat1 = new THREE.MeshStandardMaterial({
+      color: 0x00ff66,
+      emissive: 0x00ff66,
+      emissiveIntensity: 1.6,
+      metalness: 0.4,
+      roughness: 0.2,
+      toneMapped: false,
     });
+    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.025, 18, 96), ringMat1);
+    ring1.position.copy(coreGroup.position);
+    scene.add(ring1);
 
-    // Wheels
-    const wheelMat = new THREE.MeshStandardMaterial({ color: 0x0a0a0a, metalness: 0.5, roughness: 0.7 });
-    const wheels = [];
-    const wheelPos = [
-      [1.05, 0.0, 0.78],
-      [-1.05, 0.0, 0.78],
-      [1.05, 0.0, -0.78],
-      [-1.05, 0.0, -0.78],
-    ];
-    wheelPos.forEach((p) => {
-      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.22, 28), wheelMat);
-      wheel.rotation.z = Math.PI / 2;
-      wheel.position.set(p[0], p[1], p[2]);
-      carGroup.add(wheel);
-      wheels.push(wheel);
-    });
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.7, 0.018, 18, 96), ringMat1.clone());
+    ring2.position.copy(coreGroup.position);
+    ring2.material.emissiveIntensity = 1.2;
+    ring2.material.opacity = 0.85;
+    ring2.material.transparent = true;
+    scene.add(ring2);
 
-    // Underglow
-    const underLight = new THREE.PointLight(0x00ff66, 1.4, 4);
-    underLight.position.set(0, -0.2, 0);
-    carGroup.add(underLight);
+    const ring3 = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.014, 18, 96), ringMat1.clone());
+    ring3.position.copy(coreGroup.position);
+    ring3.material.emissiveIntensity = 0.8;
+    ring3.material.opacity = 0.55;
+    ring3.material.transparent = true;
+    ring3.material.color = new THREE.Color(0x66ccff);
+    ring3.material.emissive = new THREE.Color(0x66ccff);
+    scene.add(ring3);
 
-    const underglow = new THREE.Mesh(
-      new THREE.PlaneGeometry(3.2, 1.4),
-      new THREE.MeshBasicMaterial({ color: 0x00ff66, transparent: true, opacity: 0.18 })
-    );
-    underglow.rotation.x = -Math.PI / 2;
-    underglow.position.y = -0.05;
-    carGroup.add(underglow);
-
-    scene.add(carGroup);
-
-    // ===== Charger =====
-    const chargerGroup = new THREE.Group();
-    chargerGroup.position.set(-2.2, -0.55, 0);
-
-    const base = new THREE.Mesh(
-      new THREE.BoxGeometry(0.7, 0.1, 0.7),
-      new THREE.MeshStandardMaterial({ color: 0x1a1c1a, metalness: 0.8, roughness: 0.4 })
-    );
-    base.position.y = 0.05;
-    chargerGroup.add(base);
-
-    const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1.6, 0.45), matBodyDarker);
-    pillar.position.y = 0.85;
-    chargerGroup.add(pillar);
-
-    const screen = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.32, 0.4),
-      new THREE.MeshStandardMaterial({ color: 0x00ff66, emissive: 0x00ff66, emissiveIntensity: 1.2, toneMapped: false })
-    );
-    screen.position.set(0, 1.25, 0.231);
-    chargerGroup.add(screen);
-
-    const ringMat = new THREE.MeshStandardMaterial({ color: 0x00ff66, emissive: 0x00ff66, emissiveIntensity: 2, toneMapped: false });
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.025, 16, 64), ringMat);
-    ring.position.y = 1.7;
-    ring.rotation.x = Math.PI / 2;
-    chargerGroup.add(ring);
-
-    const chargerLight = new THREE.PointLight(0x00ff66, 2, 3);
-    chargerLight.position.set(0, 1.4, 0.4);
-    chargerGroup.add(chargerLight);
-
-    // Cable
-    const from = new THREE.Vector3(0.25, 1.05, 0);
-    const to = new THREE.Vector3(2.4, 0.55, 0);
-    const mid = from.clone().lerp(to, 0.5);
-    mid.y -= 0.55;
-    const curve = new THREE.QuadraticBezierCurve3(from, mid, to);
-    const cableGeo = new THREE.TubeGeometry(curve, 48, 0.04, 12, false);
-    const cableMat = new THREE.MeshStandardMaterial({ color: 0x00ff66, emissive: 0x00ff66, emissiveIntensity: 1.4, toneMapped: false });
-    const cable = new THREE.Mesh(cableGeo, cableMat);
-    chargerGroup.add(cable);
-
-    scene.add(chargerGroup);
-
-    // ===== Particles =====
-    const particleCount = 80;
+    // ======= Floating energy bars =======
+    const barsGroup = new THREE.Group();
+    const barCount = 18;
+    for (let i = 0; i < barCount; i++) {
+      const angle = (i / barCount) * Math.PI * 2;
+      const r = 3.4 + Math.random() * 0.6;
+      const height = 0.3 + Math.random() * 0.7;
+      const bar = new THREE.Mesh(
+        new THREE.BoxGeometry(0.035, height, 0.035),
+        new THREE.MeshStandardMaterial({
+          color: 0x00ff66,
+          emissive: 0x00ff66,
+          emissiveIntensity: 0.7,
+          toneMapped: false,
+          transparent: true,
+          opacity: 0.45,
+        })
+      );
+      bar.position.set(Math.cos(angle) * r, -0.6, Math.sin(angle) * r);
+      bar.userData.baseHeight = height;
+      bar.userData.phase = Math.random() * Math.PI * 2;
+      barsGroup.add(bar);
+    }
+    barsGroup.position.x = 1.6;
+    scene.add(barsGroup);
+    const particleCount = 140;
     const partArr = new Float32Array(particleCount * 3);
+    const partVel = new Float32Array(particleCount);
     for (let i = 0; i < particleCount; i++) {
       partArr[i * 3] = (Math.random() - 0.5) * 14;
-      partArr[i * 3 + 1] = Math.random() * 4;
-      partArr[i * 3 + 2] = (Math.random() - 0.5) * 6;
+      partArr[i * 3 + 1] = Math.random() * 5 - 1;
+      partArr[i * 3 + 2] = (Math.random() - 0.5) * 8;
+      partVel[i] = 0.08 + Math.random() * 0.25;
     }
     const partGeo = new THREE.BufferGeometry();
     partGeo.setAttribute("position", new THREE.Float32BufferAttribute(partArr, 3));
     const particles = new THREE.Points(
       partGeo,
-      new THREE.PointsMaterial({ color: 0x00ff66, size: 0.05, transparent: true, opacity: 0.85, sizeAttenuation: true })
+      new THREE.PointsMaterial({
+        color: 0x00ff66,
+        size: 0.045,
+        transparent: true,
+        opacity: 0.9,
+        sizeAttenuation: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      })
     );
     scene.add(particles);
 
-    // Mouse tracking
+    // ======= Vertical energy beam (subtle) =======
+    const beamGeo = new THREE.CylinderGeometry(0.04, 0.04, 5, 16, 1, true);
+    const beamMat = new THREE.MeshBasicMaterial({
+      color: 0x00ff66,
+      transparent: true,
+      opacity: 0.18,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    const beam = new THREE.Mesh(beamGeo, beamMat);
+    beam.position.set(1.6, 0.6, 0);
+    scene.add(beam);
+
+    // Mouse parallax
     const onMove = (e) => {
       const rect = container.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -226,44 +227,63 @@ export default function HeroCanvas() {
     };
     window.addEventListener("resize", onResize);
 
-    // Animation
+    // Animate
     const clock = new THREE.Clock();
     let raf;
     const animate = () => {
       const t = clock.getElapsedTime();
       const dt = clock.getDelta();
 
-      // Spin wheels
-      wheels.forEach((wh) => { wh.rotation.x += dt * 0.8; });
+      // Rings rotate on different axes
+      ring1.rotation.x = t * 0.6;
+      ring1.rotation.y = t * 0.4;
 
-      // Float car
-      carGroup.position.y = -0.55 + Math.sin(t * 0.7) * 0.04;
-      carGroup.rotation.y = Math.sin(t * 0.3) * 0.05;
+      ring2.rotation.y = t * 0.3;
+      ring2.rotation.z = t * 0.5;
 
-      // Pulse ring + cable
-      ringMat.emissiveIntensity = 1.4 + Math.sin(t * 2) * 0.6;
-      cableMat.emissiveIntensity = 1 + Math.sin(t * 3) * 0.5;
+      ring3.rotation.x = -t * 0.25;
+      ring3.rotation.z = t * 0.15;
 
-      // Animate particles
+      // Core pulse
+      const pulse = 1 + Math.sin(t * 2) * 0.12;
+      core.scale.setScalar(pulse);
+      halo.scale.setScalar(1 + Math.sin(t * 2) * 0.18);
+      shell.rotation.x += dt * 0.15;
+      shell.rotation.y += dt * 0.2;
+
+      // Energy bars - animate height
+      barsGroup.rotation.y += dt * 0.08;
+      barsGroup.children.forEach((b, i) => {
+        const newHeight = b.userData.baseHeight * (0.6 + 0.4 * Math.abs(Math.sin(t * 2 + b.userData.phase)));
+        b.scale.y = newHeight / b.userData.baseHeight;
+      });
+
+      // Particles flow up
       const arr = partGeo.attributes.position.array;
       for (let i = 0; i < particleCount; i++) {
-        arr[i * 3 + 1] += dt * 0.25;
-        if (arr[i * 3 + 1] > 4.5) arr[i * 3 + 1] = 0;
+        arr[i * 3 + 1] += dt * partVel[i];
+        if (arr[i * 3 + 1] > 4.2) {
+          arr[i * 3 + 1] = -1.2;
+          arr[i * 3] = (Math.random() - 0.5) * 14;
+          arr[i * 3 + 2] = (Math.random() - 0.5) * 8;
+        }
       }
       partGeo.attributes.position.needsUpdate = true;
 
-      // Camera mouse parallax
+      // Beam shimmer
+      beamMat.opacity = 0.12 + Math.abs(Math.sin(t * 3)) * 0.18;
+
+      // Subtle camera parallax
       const { x: mx, y: my } = mouseRef.current;
-      camera.position.x = THREE.MathUtils.lerp(camera.position.x, mx * 0.7, 0.04);
-      camera.position.y = THREE.MathUtils.lerp(camera.position.y, 1.1 + my * 0.3, 0.04);
-      camera.lookAt(0, 0.4, 0);
+      camera.position.x += (mx * 0.5 - camera.position.x) * 0.04;
+      camera.position.y += (1.4 + my * 0.25 - camera.position.y) * 0.04;
+      camera.lookAt(1.0, 0.6, 0);
 
       renderer.render(scene, camera);
       raf = requestAnimationFrame(animate);
     };
     raf = requestAnimationFrame(animate);
 
-    // Cleanup
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
@@ -272,7 +292,6 @@ export default function HeroCanvas() {
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }
-      // Dispose geometries/materials
       scene.traverse((obj) => {
         if (obj.geometry) obj.geometry.dispose?.();
         if (obj.material) {

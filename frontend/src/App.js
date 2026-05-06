@@ -18,9 +18,11 @@ import WhyChoose from "@/components/sections/WhyChoose";
 import FinalCTA from "@/components/sections/FinalCTA";
 import Footer from "@/components/sections/Footer";
 import GridBackground from "@/components/GridBackground";
+import useLenis from "@/hooks/useLenis";
 
 function App() {
   const [loading, setLoading] = useState(true);
+  useLenis();
 
   useEffect(() => {
     const t = setTimeout(() => setLoading(false), 2400);
