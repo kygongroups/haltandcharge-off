@@ -101,6 +101,8 @@ body {
   -webkit-background-clip: text;
           background-clip: text;
   -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
 }
 
 .text-gradient-neon {
@@ -109,6 +111,8 @@ body {
   -webkit-background-clip: text;
           background-clip: text;
   -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
   animation: flow 6s linear infinite;
 }
 
@@ -142,6 +146,7 @@ body {
   font-size: 13px;
   border: none;
   cursor: pointer;
+  overflow: hidden;
   transition: transform 250ms ease, box-shadow 250ms ease, background 250ms ease;
   box-shadow: 0 0 0 rgba(0,255,102,0);
 }
@@ -221,8 +226,8 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  line-height: 1;
-  padding: 7px 10px;
+  line-height: 1.25;
+  padding: 6px 10px;
   border: 1px solid rgba(0,255,102,0.22);
   border-top: 0;
   border-radius: 2px;
@@ -279,6 +284,25 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* Enquiry form inputs */
+.form-input {
+  width: 100%;
+  background: transparent;
+  color: #fff;
+  border: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+  border-radius: 0;
+  padding: 12px 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 200ms ease;
+}
+.form-input:focus { border-bottom-color: #00FF66; }
+.form-input::placeholder { color: rgba(255,255,255,0.3); }
+select.form-input { background: #0A0C0A; }
+select.form-input option { background: #0A0C0A; color: #fff; }
 
 /* Hide scrollbar utility */
 .no-scrollbar::-webkit-scrollbar { display: none; }

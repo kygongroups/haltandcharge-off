@@ -1,9 +1,19 @@
 import React, { useRef, useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowRight, Zap, BatteryCharging, Activity } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Zap, BatteryCharging, ScanSearch, Cable, PlugZap, MonitorCog, Wrench } from "lucide-react";
+import { ROUTES, contactHref } from "@/lib/site";
 
 const HERO_IMG = "https://customer-assets.emergentagent.com/job_ev-franchise-hub-2/artifacts/67p3zwhm_PHOTO-2026-05-03-23-51-45.jpg";
 const HERO_VIDEO = `${process.env.PUBLIC_URL}/hero-background.mp4?v=2`;
+
+const scope = [
+  { icon: ScanSearch, label: "Site feasibility" },
+  { icon: Cable, label: "Electrical infrastructure" },
+  { icon: PlugZap, label: "Charger deployment" },
+  { icon: MonitorCog, label: "Software integration" },
+  { icon: Wrench, label: "Ongoing operational support" },
+];
 
 export default function Hero() {
   const sectionRef = useRef(null);
@@ -163,30 +173,27 @@ export default function Hero() {
             transition={{ delay: 0.4, duration: 0.8 }}
             className="overline mb-5"
           >
-            EV infrastructure for franchise owners
+            EV Charging Infrastructure Development & Managed Services
           </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
-            className="font-display text-[42px] sm:text-[56px] lg:text-[66px] xl:text-[72px] leading-[1] font-extrabold drop-shadow-[0_4px_30px_rgba(0,0,0,0.8)]"
+            className="font-display text-[40px] sm:text-[52px] lg:text-[60px] xl:text-[64px] leading-[1.02] font-extrabold drop-shadow-[0_4px_30px_rgba(0,0,0,0.8)]"
           >
-            <span className="text-gradient-metal">EV Charging Station</span>
-            <br />
-            <span className="text-gradient-metal">Franchise &</span>{" "}
-            <span className="text-gradient-neon neon-glow-text">Lifestyle Hubs</span>
-            <br />
-            <span className="text-gradient-metal">in India</span>
+            <span className="text-gradient-metal">Building the Infrastructure That Powers</span>{" "}
+            <span className="text-gradient-neon neon-glow-text">Electric Mobility</span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7, duration: 0.8 }}
-            className="mt-6 max-w-[520px] text-base md:text-lg text-white/78 font-body leading-relaxed"
+            className="mt-6 max-w-[580px] text-base md:text-lg text-white/78 font-body leading-relaxed"
           >
-            Start your EV charging business with premium hubs, smart technology, and complete end-to-end support — engineered for tomorrow's mobility.
+            Halt & Charge is an EV Charging Infrastructure Development & Managed Services company helping businesses,
+            entrepreneurs, property owners and fleet operators develop EV charging infrastructure across South India.
           </motion.p>
 
           <motion.div
@@ -195,24 +202,24 @@ export default function Hero() {
             transition={{ delay: 0.9, duration: 0.8 }}
             className="mt-8 flex flex-col sm:flex-row gap-3"
           >
-            <a href="#contact" data-testid="hero-apply-btn" className="btn-primary">
+            <Link to={ROUTES.franchise} data-testid="hero-franchise-btn" className="btn-primary">
               <Zap className="w-3.5 h-3.5" />
-              Apply for Franchise
+              Explore Franchise Opportunities
               <ArrowRight className="w-4 h-4" />
-            </a>
-            <a href="#about" data-testid="hero-details-btn" className="btn-secondary">
-              Get Details
-            </a>
+            </Link>
+            <Link to={contactHref("infrastructure")} data-testid="hero-project-btn" className="btn-secondary">
+              Discuss Your Project
+            </Link>
           </motion.div>
 
-          {/* Mini feature pills */}
+          {/* Supporting line */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.1, duration: 0.7 }}
             className="mt-7 hidden sm:flex flex-wrap gap-2"
           >
-            {["AC + DC chargers", "30-day setup", "App + software"].map((t) => (
+            {["Infrastructure Development", "EPC Solutions", "Managed Charging Services", "Business Partnerships"].map((t) => (
               <span
                 key={t}
                 className="font-mono text-[10px] uppercase px-3 py-2 border border-white/12 bg-white/[0.035] backdrop-blur-md text-white/70"
@@ -223,51 +230,45 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Right: subtle proof panel (only on roomy desktop screens) */}
+        {/* Right: scope panel (only on roomy desktop screens) */}
         <div className="hidden xl:flex justify-end">
           <motion.div
             initial={{ opacity: 0, y: 18, x: 16 }}
             animate={{ opacity: 1, y: 0, x: 0 }}
             transition={{ delay: 0.95, duration: 0.9 }}
-            className="w-[320px] metallic-border bg-ink-900/58 backdrop-blur-xl p-5 shadow-[0_28px_80px_rgba(0,0,0,0.32)]"
+            className="w-[340px] metallic-border bg-ink-900/58 backdrop-blur-xl p-6 shadow-[0_28px_80px_rgba(0,0,0,0.32)]"
+            data-testid="hero-scope-panel"
           >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <span className="w-9 h-9 bg-neon/12 border border-neon/35 flex items-center justify-center">
-                  <BatteryCharging className="w-4 h-4 text-neon" />
-                </span>
-                <span className="font-mono text-[10px] uppercase text-white/55">Live station</span>
-              </div>
-              <span className="font-mono text-[10px] text-neon flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-neon animate-pulse" />ONLINE
+            <div className="flex items-center gap-3">
+              <span className="w-9 h-9 bg-neon/12 border border-neon/35 flex items-center justify-center">
+                <BatteryCharging className="w-4 h-4 text-neon" />
               </span>
+              <span className="font-mono text-[10px] uppercase text-white/55">Idea → Commissioned facility</span>
             </div>
-
-            <div className="mt-6 flex items-end justify-between gap-5">
-              <div>
-                <p className="font-display text-4xl font-bold ticker leading-none">12 <span className="text-white/38 text-2xl">/ 14</span></p>
-                <p className="text-xs text-white/55 mt-2">Active chargers today</p>
-              </div>
-              <div className="text-right">
-                <p className="font-mono text-sm text-neon">78%</p>
-                <p className="text-xs text-white/45">utilization</p>
-              </div>
-            </div>
-
-            <div className="mt-5 h-1 bg-white/10 overflow-hidden">
+            <p className="mt-5 font-display text-xl font-semibold leading-snug">
+              The essential elements of EV charging infrastructure, brought together.
+            </p>
+            <ul className="mt-5 space-y-3">
+              {scope.map((s, i) => (
+                <motion.li
+                  key={s.label}
+                  initial={{ opacity: 0, x: 10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 1.15 + i * 0.1, duration: 0.5 }}
+                  className="flex items-center gap-3 text-sm text-white/75"
+                >
+                  <s.icon className="w-4 h-4 text-neon flex-shrink-0" />
+                  {s.label}
+                </motion.li>
+              ))}
+            </ul>
+            <div className="mt-6 h-1 bg-white/10 overflow-hidden">
               <motion.div
                 initial={{ width: 0 }}
-                animate={{ width: "85%" }}
+                animate={{ width: "100%" }}
                 transition={{ delay: 1.1, duration: 1.6 }}
                 className="h-full bg-gradient-to-r from-neon/70 to-neon shadow-[0_0_14px_#00FF66]"
               />
-            </div>
-
-            <div className="mt-6 border-t border-white/10 pt-4">
-              <div className="flex items-center gap-3">
-                <Activity className="w-4 h-4 text-neon" />
-                <p className="font-mono text-[10px] uppercase text-white/50">486 kWh handled in 24h</p>
-              </div>
             </div>
           </motion.div>
         </div>
@@ -278,14 +279,14 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.4, duration: 1 }}
-        className="absolute left-5 right-5 md:left-10 md:right-10 bottom-6 md:bottom-8 hidden lg:flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] text-white/45 z-10"
+        className="absolute left-5 right-5 md:left-10 md:right-32 bottom-6 md:bottom-8 hidden lg:flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] text-white/45 z-10"
       >
         <span className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-neon animate-pulse" />
           SCROLL TO EXPLORE
         </span>
-        <span className="hidden md:inline">CHENNAI · TAMIL NADU · INDIA</span>
-        <span className="text-neon">[ AC + DC · APP · SOFTWARE · SETUP ]</span>
+        <span className="hidden md:inline">ACROSS SOUTH INDIA</span>
+        <span className="text-neon">[ INFRASTRUCTURE · EPC · SOFTWARE · MANAGED SERVICES ]</span>
       </motion.div>
     </section>
   );

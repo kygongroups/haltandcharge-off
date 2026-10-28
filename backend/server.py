@@ -5,8 +5,8 @@ from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from pydantic import BaseModel, Field, ConfigDict, EmailStr, field_validator
+from typing import Dict, List, Literal, Optional
 import uuid
 from datetime import datetime, timezone
 
@@ -37,6 +37,32 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+EnquiryType = Literal["franchise", "property", "epc", "fleet", "infrastructure", "managed", "general"]
+
+class EnquiryCreate(BaseModel):
+    full_name: str = Field(min_length=1, max_length=120)
+    mobile: str = Field(min_length=10, max_length=20)
+    email: Optional[EmailStr] = None
+    enquiry_type: EnquiryType
+    city: str = Field(min_length=1, max_length=120)
+    timeline: str = Field(default="", max_length=60)
+    requirements: str = Field(default="", max_length=4000)
+    details: Dict[str, str] = Field(default_factory=dict)
+    consent: bool
+    source_page: str = Field(default="", max_length=200)
+    attribution: Dict[str, str] = Field(default_factory=dict)
+
+    @field_validator("consent")
+    @classmethod
+    def consent_required(cls, v: bool) -> bool:
+        if not v:
+            raise ValueError("Consent is required to submit an enquiry")
+        return v
+
+class Enquiry(EnquiryCreate):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
@@ -65,6 +91,16 @@ async def get_status_checks():
             check['timestamp'] = datetime.fromisoformat(check['timestamp'])
     
     return status_checks
+
+# Website enquiries. Write-only: leads are read from the database/CRM, never exposed publicly.
+@api_router.post("/enquiries", status_code=201)
+async def create_enquiry(input: EnquiryCreate):
+    enquiry = Enquiry(**input.model_dump())
+    doc = enquiry.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    await db.enquiries.insert_one(doc)
+    logger.info("Enquiry %s received: type=%s page=%s", enquiry.id, enquiry.enquiry_type, enquiry.source_page)
+    return {"id": enquiry.id}
 
 # Include the router in the main app
 app.include_router(api_router)

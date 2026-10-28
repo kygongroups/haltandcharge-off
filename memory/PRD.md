@@ -1,35 +1,41 @@
-# Halt & Charge — Premium EV Franchise Landing Page
+# Halt & Charge — Company Website
 
-## Problem Statement
-Build a futuristic, premium, highly animated landing website for "Halt & Charge", an EV Charging Station Franchise & Lifestyle Hub brand in India. Target audience: entrepreneurs, landowners, investors, developers, business owners interested in starting an EV charging hub. No backend (frontend-only landing).
+## Positioning
+- **Identity**: EV Charging Infrastructure Development & Managed Services company
+- **Tagline**: Redefining the Way You Recharge.
+- **Coverage**: Across South India. Do not publish specific city or station locations until stations are live and verified.
+- **Goal**: Qualified franchise, property-partnership, EPC, fleet/corporate and infrastructure enquiries.
+- **Contact**: Phone / WhatsApp +91 93809 05060 · www.haltandcharge.com
+
+## Content rules
+- No guaranteed income, ROI or revenue figures. Franchise outcomes depend on utilization, pricing and costs.
+- Franchise package (₹23L early-bird / ₹25L standard, 120 kW DC) is "proposed", subject to quotation and agreement.
+- No unverified testimonials, partner names, certifications, photos or live-station stats.
+- Projects must carry an accurate status: Operational / Under Development / Planned. Show locations only for operational stations.
 
 ## Architecture
-- **Stack**: React 19 (CRA + craco), TailwindCSS, framer-motion, GSAP + ScrollTrigger, imperative Three.js
-- **No backend**: Form submission is local (setTimeout success state)
-- **Theme**: Dark cyber-tech (#050505 ink) + neon green (#00FF66) + metallic grey gradients
-- **Fonts**: Outfit (display), Manrope (body), JetBrains Mono (labels/stats)
+- **Stack**: React 19 (CRA + craco), react-router-dom 7, TailwindCSS, framer-motion, Lenis (+ GSAP ticker)
+- **Theme**: Dark cyber-tech (#050505 ink) + neon green (#00FF66) + metallic gradients; fonts Outfit / Manrope / JetBrains Mono
+- **Pages** (`frontend/src/pages`): Home `/`, About `/about`, Solutions `/solutions`, Franchise `/franchise`,
+  Partner `/partner-with-us`, EPC `/charger-installation-epc`, Fleet `/fleet-corporate-solutions`, Projects `/projects`,
+  Resources `/resources`, Contact `/contact?type=<enquiry type>`, Legal `/legal#privacy|terms|cookies|franchise-disclaimer|website-disclaimer`
+- **Shared building blocks**: `frontend/src/components/site/` (PageHero, SectionHeader, EnquiryForm, EnquirySection, CtaBand, FAQ, Steps, StickyContact, Seo, ScrollManager)
+- **Site constants** (phone, routes, nav, enquiry types): `frontend/src/lib/site.js`
+- Hosting must serve `index.html` for all routes (SPA fallback).
+- HeroCanvas uses imperative Three.js (unused) to bypass the `@emergentbase/visual-edits` babel plugin.
 
-## Key Notes
-- HeroCanvas uses **imperative Three.js** (not R3F JSX) to bypass `@emergentbase/visual-edits` babel plugin which injects `x-line-number` attributes that R3F can't apply to Three.js objects.
-- All sections use `data-testid` for testing.
-- Loading screen fades after 2.4s.
+## Lead capture
+- `EnquiryForm` has conditional fields per enquiry type (franchise, property, epc, fleet, infrastructure, managed, general), consent checkbox, and a WhatsApp/call fallback if submission fails.
+- Submits to `POST {REACT_APP_BACKEND_URL}/api/enquiries` (FastAPI → MongoDB `enquiries` collection). Records service category, source page and UTM/gclid/fbclid attribution. No public read endpoint.
+- If `REACT_APP_BACKEND_URL` is not set, the form goes straight to the WhatsApp fallback.
 
-## Implemented (Iteration 1)
-- 16 sections: Hero (3D), About, HubConcept (bento), SetupTimeline, Solutions (tilt cards), FranchiseHorizontal (GSAP pin), Technology (dashboard mockup), Investment (3 pricing tiers), Revenue (animated counters), Operations, Locations (map), HowItWorks, Partnership, WhyChoose (marquee bg), FinalCTA (lead form), Footer
-- Loading screen with logo, scan line, progress bar
-- Sticky glassmorphic navbar with mobile menu
-- Imperative Three.js hero: stylized EV car + charger with animated cable, particles, neon grid floor, mouse parallax
-- Lead form (Name, Phone, Email, City, Owns Land, Investment Range, Message) with success state
-- 100% testing pass (testing_agent_v3 iteration 1)
+## Environment variables
+- `REACT_APP_BACKEND_URL` (frontend): enquiry API base URL
+- `REACT_APP_GA_ID` (frontend, optional): GA4 measurement ID; enables page_view, `generate_lead`, `click_to_call`, `whatsapp_click` events
+- `MONGO_URL`, `DB_NAME`, `CORS_ORIGINS` (backend)
 
 ## Backlog
-- P2: Add Lenis smooth scrolling for buttery feel
-- P2: Add fal.ai or stock EV imagery for Solutions/Hub Concept richer visuals
-- P2: Add backend (Resend email or MongoDB) for actual lead capture
-- P2: Add testimonials / founder story section
-- P2: Add WhatsApp / live chat widget
-- P2: SEO optimization with sitemap, OG meta tags
-
-## Brand Contact
-Mars Venue, 5/577, Velachery Main Rd, VGP Layout, Medavakkam, Chennai, Tamil Nadu – 600100
-+91 99440 00198 | www.haltandcharge.com
+- Phase 2: Write the 10 Resources guides; CRM/email forwarding for enquiries; campaign landing variants; conversion reporting
+- Phase 3: Verified station directory, real project photos, operational status
+- About page: leadership/team section once real names and photos are provided
+- Legal page copy is a draft and needs review by the company's legal advisor

@@ -1,15 +1,16 @@
 import React from "react";
 import Marquee from "react-fast-marquee";
 import { motion } from "framer-motion";
-import { Layers, Plug, Smartphone, Wrench, Map, TrendingUp } from "lucide-react";
+import { Workflow, ScanSearch, Layers, MonitorCog, FileSignature, Handshake } from "lucide-react";
+import SectionHeader from "@/components/site/SectionHeader";
 
 const reasons = [
-  { icon: Layers, t: "EV Charging + Hub Model", d: "Multi-revenue lifestyle hubs, not just charging points." },
-  { icon: Plug, t: "Own AC/DC Chargers", d: "In-house brand hardware, controlled supply chain." },
-  { icon: Smartphone, t: "In-house App & Software", d: "No third-party dependency. Full control." },
-  { icon: Wrench, t: "End-to-End Execution", d: "From site analysis to go-live, handled." },
-  { icon: Map, t: "Expert Location Analysis", d: "Data-driven feasibility for higher ROI." },
-  { icon: TrendingUp, t: "Scalable Franchise Model", d: "Multi-hub partnerships supported." },
+  { icon: Workflow, t: "End-to-end coordination", d: "We help bring together site assessment, electrical infrastructure, charger deployment and software integration." },
+  { icon: ScanSearch, t: "Solutions tailored to the site", d: "Infrastructure requirements differ by property, vehicle type, utilization, power availability and budget. We assess these factors before recommending a configuration." },
+  { icon: Layers, t: "Flexible business models", d: "Explore franchise opportunities, turnkey projects, property partnerships and business charging solutions." },
+  { icon: MonitorCog, t: "Technology-enabled operations", d: "Integrate compatible charging equipment with the selected software platform for charging-session management and operational visibility." },
+  { icon: FileSignature, t: "Defined project scope", d: "We explain the proposed equipment, implementation responsibilities, commercial terms, exclusions and ongoing support before the project proceeds." },
+  { icon: Handshake, t: "Long-term partnership approach", d: "We aim to support customers beyond equipment deployment through agreed operational and maintenance services." },
 ];
 
 export default function WhyChoose() {
@@ -28,13 +29,13 @@ export default function WhyChoose() {
       </div>
 
       <div className="relative max-w-[1400px] mx-auto px-5 md:px-10">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <p className="overline justify-center inline-flex mb-5">Why choose us</p>
-          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
-            <span className="text-gradient-metal">Why</span>{" "}
-            <span className="text-gradient-neon">Halt & Charge.</span>
-          </h2>
-        </div>
+        <SectionHeader
+          align="center"
+          className="mb-16"
+          overline="Why Halt & Charge?"
+          title="Infrastructure Expertise."
+          highlight="Business-Focused Execution."
+        />
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {reasons.map((r, i) => (

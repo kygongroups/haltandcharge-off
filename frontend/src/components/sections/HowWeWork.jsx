@@ -1,53 +1,27 @@
 import React, { useRef } from "react";
+import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { MapPin, HardHat, FileCheck2, Rocket } from "lucide-react";
+import { MessagesSquare, ScanSearch, ClipboardCheck, HardHat, BadgeCheck } from "lucide-react";
+import SectionHeader from "@/components/site/SectionHeader";
+import { ROUTES } from "@/lib/site";
 
 const steps = [
-  {
-    icon: MapPin,
-    n: "01",
-    title: "Location Analysis",
-    points: ["Feasibility & traffic study", "EV demand assessment", "Site suitability check"],
-  },
-  {
-    icon: HardHat,
-    n: "02",
-    title: "Infrastructure Development",
-    points: ["Electrical setup & load planning", "Civil work guidance", "Charger installation"],
-  },
-  {
-    icon: FileCheck2,
-    n: "03",
-    title: "Approvals & Permissions",
-    points: ["EB / load approvals", "Local compliance support", "Documentation handled"],
-  },
-  {
-    icon: Rocket,
-    n: "04",
-    title: "Deployment & Go-Live",
-    points: ["Installation & testing", "Software integration", "System activation"],
-  },
+  { icon: MessagesSquare, n: "01", title: "Understand", desc: "We understand your business objectives, site details, budget and intended charging requirements." },
+  { icon: ScanSearch, n: "02", title: "Assess", desc: "We evaluate site suitability, electrical infrastructure, power availability and potential charging demand." },
+  { icon: ClipboardCheck, n: "03", title: "Plan", desc: "We propose a suitable infrastructure configuration and explain the technical and commercial scope." },
+  { icon: HardHat, n: "04", title: "Develop", desc: "Following approvals and agreement, we coordinate the agreed infrastructure implementation and charger deployment." },
+  { icon: BadgeCheck, n: "05", title: "Commission & Support", desc: "We coordinate the applicable testing, commissioning and handover, followed by the services defined in the agreement." },
 ];
 
-export default function SetupTimeline() {
+export default function HowWeWork() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 30%"] });
   const lineH = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
-    <section data-testid="section-setup-timeline" className="relative py-28 md:py-40 border-t border-white/5">
+    <section data-testid="section-how-we-work" className="relative py-28 md:py-40 border-t border-white/5">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <p className="overline mb-5 justify-center inline-flex">End-to-end execution</p>
-          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
-            <span className="text-gradient-metal">Complete Setup &</span>{" "}
-            <span className="text-gradient-neon">Execution Support.</span>
-          </h2>
-          <p className="mt-6 text-white/65 font-body max-w-xl mx-auto">
-            We don't just supply chargers — we handle the entire project from start to finish.
-            You get a ready-to-run EV charging business, without complexity.
-          </p>
-        </div>
+        <SectionHeader align="center" className="mb-20" overline="How we work" title="From Concept to" highlight="Commissioning." />
 
         <div ref={ref} className="relative pl-10 md:pl-0">
           {/* Vertical track */}
@@ -57,7 +31,7 @@ export default function SetupTimeline() {
             className="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-0 w-px bg-gradient-to-b from-neon via-neon to-neon/0 shadow-[0_0_18px_#00FF66]"
           />
 
-          <div className="space-y-16 md:space-y-24">
+          <div className="space-y-12 md:space-y-16">
             {steps.map((s, i) => {
               const flip = i % 2 === 1;
               return (
@@ -82,15 +56,8 @@ export default function SetupTimeline() {
                         </div>
                         <span className="font-mono text-[11px] tracking-[0.32em] text-white/50">STEP {s.n}</span>
                       </div>
-                      <h3 className="font-display text-2xl md:text-3xl font-semibold mb-4">{s.title}</h3>
-                      <ul className="space-y-2">
-                        {s.points.map((p) => (
-                          <li key={p} className="text-sm text-white/65 flex items-start gap-3">
-                            <span className="mt-2 w-1.5 h-1.5 bg-neon rounded-full flex-shrink-0" />
-                            {p}
-                          </li>
-                        ))}
-                      </ul>
+                      <h3 className="font-display text-2xl md:text-3xl font-semibold mb-3">{s.title}</h3>
+                      <p className="text-sm md:text-base text-white/65 leading-relaxed">{s.desc}</p>
                     </div>
                   </div>
                 </motion.div>
@@ -100,9 +67,9 @@ export default function SetupTimeline() {
         </div>
 
         <div className="mt-16 text-center">
-          <a href="#contact" className="btn-primary" data-testid="setup-cta">
-            Start Your Project
-          </a>
+          <Link to={ROUTES.contact} className="btn-primary" data-testid="how-we-work-cta">
+            Start the Conversation
+          </Link>
         </div>
       </div>
     </section>

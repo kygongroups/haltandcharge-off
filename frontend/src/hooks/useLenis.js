@@ -5,6 +5,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+let lenisInstance = null;
+export const getLenis = () => lenisInstance;
+
+export const NAV_OFFSET = -96;
+
 export default function useLenis() {
   useEffect(() => {
     const lenis = new Lenis({
@@ -15,15 +20,17 @@ export default function useLenis() {
       wheelMultiplier: 1,
       touchMultiplier: 1.6,
     });
+    lenisInstance = lenis;
 
     // Sync with GSAP ScrollTrigger
     lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add((time) => {
+    const tick = (time) => {
       lenis.raf(time * 1000);
-    });
+    };
+    gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    // Hash anchor support
+    // Same-page hash anchor support
     const handleAnchor = (e) => {
       const target = e.target.closest('a[href^="#"]');
       if (!target) return;
@@ -32,14 +39,16 @@ export default function useLenis() {
       const el = document.querySelector(id);
       if (el) {
         e.preventDefault();
-        lenis.scrollTo(el, { offset: -60, duration: 1.5 });
+        lenis.scrollTo(el, { offset: NAV_OFFSET, duration: 1.5 });
       }
     };
     document.addEventListener("click", handleAnchor);
 
     return () => {
       document.removeEventListener("click", handleAnchor);
+      gsap.ticker.remove(tick);
       lenis.destroy();
+      lenisInstance = null;
     };
   }, []);
 }

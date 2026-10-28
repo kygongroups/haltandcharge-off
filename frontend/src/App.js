@@ -1,58 +1,72 @@
 import React, { useState, useEffect } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import LoadingScreen from "@/components/LoadingScreen";
 import Navbar from "@/components/Navbar";
-import Hero from "@/components/sections/Hero";
-import About from "@/components/sections/About";
-import HubConcept from "@/components/sections/HubConcept";
-import SetupTimeline from "@/components/sections/SetupTimeline";
-import Solutions from "@/components/sections/Solutions";
-import FranchiseHorizontal from "@/components/sections/FranchiseHorizontal";
-import Technology from "@/components/sections/Technology";
-import Investment from "@/components/sections/Investment";
-import Revenue from "@/components/sections/Revenue";
-import Operations from "@/components/sections/Operations";
-import Locations from "@/components/sections/Locations";
-import HowItWorks from "@/components/sections/HowItWorks";
-import Partnership from "@/components/sections/Partnership";
-import WhyChoose from "@/components/sections/WhyChoose";
-import FinalCTA from "@/components/sections/FinalCTA";
-import Footer from "@/components/sections/Footer";
 import GridBackground from "@/components/GridBackground";
+import Footer from "@/components/sections/Footer";
+import ScrollManager from "@/components/site/ScrollManager";
+import StickyContact from "@/components/site/StickyContact";
+import Home from "@/pages/Home";
+import About from "@/pages/About";
+import Solutions from "@/pages/Solutions";
+import Franchise from "@/pages/Franchise";
+import Partner from "@/pages/Partner";
+import EPC from "@/pages/EPC";
+import Fleet from "@/pages/Fleet";
+import Projects from "@/pages/Projects";
+import Resources from "@/pages/Resources";
+import Contact from "@/pages/Contact";
+import Legal from "@/pages/Legal";
+import NotFound from "@/pages/NotFound";
 import useLenis from "@/hooks/useLenis";
+import { ROUTES } from "@/lib/site";
 
-function App() {
-  const [loading, setLoading] = useState(true);
+function Shell() {
+  // The brand intro plays only when landing on the homepage, so campaign landing pages open instantly.
+  const [loading, setLoading] = useState(() => window.location.pathname === ROUTES.home);
   useLenis();
 
   useEffect(() => {
+    if (!loading) return;
     const t = setTimeout(() => setLoading(false), 2400);
     return () => clearTimeout(t);
-  }, []);
+  }, [loading]);
 
   return (
     <div className="App relative bg-ink text-white min-h-screen overflow-x-hidden">
       <LoadingScreen show={loading} />
       <GridBackground />
+      <ScrollManager />
       <Navbar />
-      <main className="relative z-10">
-        <Hero />
-        <About />
-        <HubConcept />
-        <SetupTimeline />
-        <Solutions />
-        <FranchiseHorizontal />
-        <Technology />
-        <Investment />
-        <Revenue />
-        <Operations />
-        <Locations />
-        <HowItWorks />
-        <Partnership />
-        <WhyChoose />
-        <FinalCTA />
+      <div className="relative z-10">
+        <main>
+          <Routes>
+            <Route path={ROUTES.home} element={<Home />} />
+            <Route path={ROUTES.about} element={<About />} />
+            <Route path={ROUTES.solutions} element={<Solutions />} />
+            <Route path={ROUTES.franchise} element={<Franchise />} />
+            <Route path={ROUTES.partner} element={<Partner />} />
+            <Route path={ROUTES.epc} element={<EPC />} />
+            <Route path={ROUTES.fleet} element={<Fleet />} />
+            <Route path={ROUTES.projects} element={<Projects />} />
+            <Route path={ROUTES.resources} element={<Resources />} />
+            <Route path={ROUTES.contact} element={<Contact />} />
+            <Route path={ROUTES.legal} element={<Legal />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
         <Footer />
-      </main>
+      </div>
+      <StickyContact />
     </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Shell />
+    </BrowserRouter>
   );
 }
 
