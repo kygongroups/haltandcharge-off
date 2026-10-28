@@ -1,4 +1,11 @@
-export const LOGO = "https://customer-assets.emergentagent.com/job_2f9dd385-cbe8-4e64-8d0d-0b7281bdf415/artifacts/17ohlebd_Halt_Charger_Logo.jpg";
+import logoMark from "@/assets/brand/logo-mark.png";
+import logoWordmark from "@/assets/brand/logo-wordmark.png";
+import logoLockup from "@/assets/brand/logo-lockup.png";
+
+// Cut from the master logo (transparent background): icon only, "HALT & CHARGE" text only, and both stacked.
+export const LOGO_MARK = logoMark;
+export const LOGO_WORDMARK = logoWordmark;
+export const LOGO_LOCKUP = logoLockup;
 
 export const BRAND = "Halt & Charge";
 export const IDENTITY = "EV Charging Infrastructure Development & Managed Services";
@@ -13,6 +20,12 @@ const WHATSAPP_NUMBER = "919380905060";
 
 export const whatsappLink = (text) =>
   `https://wa.me/${WHATSAPP_NUMBER}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+
+export const SOCIAL_LINKS = [
+  { network: "instagram", label: "Instagram", href: "https://www.instagram.com/halt_and_charge/" },
+  { network: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/halt-and-charge/" },
+  { network: "facebook", label: "Facebook", href: "https://www.facebook.com/share/19iaHNKndL/" },
+];
 
 export const ROUTES = {
   home: "/",

@@ -1,20 +1,19 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { BRAND, FOOTER_LINKS, IDENTITY, LEGAL_LINKS, LOGO, PHONE_DISPLAY, PHONE_TEL, SERVICE_FOCUS, SITE_URL, TAGLINE, WEBSITE, whatsappLink } from "@/lib/site";
+import { BRAND, FOOTER_LINKS, IDENTITY, LEGAL_LINKS, LOGO_LOCKUP, PHONE_DISPLAY, PHONE_TEL, SERVICE_FOCUS, SITE_URL, TAGLINE, WEBSITE, whatsappLink } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
+import SocialLinks from "@/components/site/SocialLinks";
 
 export default function Footer() {
   return (
     <footer data-testid="site-footer" className="relative border-t border-white/5 pt-16 pb-28 md:pb-14 bg-ink">
       <div className="max-w-[1400px] mx-auto px-5 md:px-10">
         <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-4 flex items-start gap-4">
-            <img src={LOGO} alt="Halt & Charge" className="w-14 h-14 object-cover rounded-sm ring-1 ring-white/10" />
-            <div>
-              <p className="font-display font-bold text-lg">HALT & CHARGE</p>
-              <p className="text-sm text-white/55 mt-2 max-w-xs">{IDENTITY}</p>
-              <p className="font-mono text-[10px] tracking-[0.32em] text-neon mt-3 uppercase">{TAGLINE}</p>
-            </div>
+          <div className="lg:col-span-4">
+            <img src={LOGO_LOCKUP} alt="Halt & Charge" className="w-52 h-auto" />
+            <p className="text-sm text-white/55 mt-6 max-w-xs">{IDENTITY}</p>
+            <p className="font-mono text-[10px] tracking-[0.32em] text-neon mt-3 uppercase">{TAGLINE}</p>
+            <SocialLinks location="footer" className="mt-6" />
           </div>
 
           <div className="lg:col-span-3">

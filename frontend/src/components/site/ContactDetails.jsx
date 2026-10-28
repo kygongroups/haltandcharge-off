@@ -2,6 +2,7 @@ import React from "react";
 import { Phone, Globe, MessageCircle, Compass } from "lucide-react";
 import { BRAND, IDENTITY, PHONE_DISPLAY, PHONE_TEL, SERVICE_FOCUS, SITE_URL, WEBSITE, whatsappLink } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
+import SocialLinks from "@/components/site/SocialLinks";
 
 export default function ContactDetails({ location = "contact_details", showBrand = false }) {
   return (
@@ -50,6 +51,10 @@ export default function ContactDetails({ location = "contact_details", showBrand
         >
           <MessageCircle className="w-4 h-4" /> WhatsApp
         </a>
+      </div>
+      <div>
+        <p className="text-xs text-white/45 mb-3">Follow us</p>
+        <SocialLinks location={location} />
       </div>
     </div>
   );

@@ -6,10 +6,11 @@
 - **Coverage**: Across South India. Do not publish specific city or station locations until stations are live and verified.
 - **Goal**: Qualified franchise, property-partnership, EPC, fleet/corporate and infrastructure enquiries.
 - **Contact**: Phone / WhatsApp +91 93809 05060 · www.haltandcharge.com
+- **Social** (`SOCIAL_LINKS` in `site.js`): Instagram @halt_and_charge, LinkedIn /company/halt-and-charge, Facebook (share link)
 
 ## Content rules
 - No guaranteed income, ROI or revenue figures. Franchise outcomes depend on utilization, pricing and costs.
-- Franchise package (₹23L early-bird / ₹25L standard, 120 kW DC) is "proposed", subject to quotation and agreement.
+- Franchise package (₹25L, 120 kW DC) is "proposed", subject to quotation and agreement. No early-bird offer.
 - No unverified testimonials, partner names, certifications, photos or live-station stats.
 - Projects must carry an accurate status: Operational / Under Development / Planned. Show locations only for operational stations.
 
@@ -20,7 +21,9 @@
   Partner `/partner-with-us`, EPC `/charger-installation-epc`, Fleet `/fleet-corporate-solutions`, Projects `/projects`,
   Resources `/resources`, Contact `/contact?type=<enquiry type>`, Legal `/legal#privacy|terms|cookies|franchise-disclaimer|website-disclaimer`
 - **Shared building blocks**: `frontend/src/components/site/` (PageHero, SectionHeader, EnquiryForm, EnquirySection, CtaBand, FAQ, Steps, StickyContact, Seo, ScrollManager)
-- **Site constants** (phone, routes, nav, enquiry types): `frontend/src/lib/site.js`
+- **Site constants** (phone, routes, nav, enquiry types, logos): `frontend/src/lib/site.js`
+- **Logo**: transparent cut-outs of the master PNG in `frontend/src/assets/brand/` (mark → navbar, wordmark → navbar, lockup → footer + loading screen); `public/` holds `favicon.ico`, `apple-touch-icon.png` and `og-image.png` (1200×630 social preview)
+- **Home geo visual** (`GeoFocus.jsx`): South India state map (`frontend/src/lib/southIndiaMap.js`, DataMeet boundaries via geoBoundaries, CC BY 2.5 IN — keep the on-map credit) under a CSS radar sweep; each state's highlight is timed to the sweep angle. No station pins until sites are live.
 - Hosting must serve `index.html` for all routes (SPA fallback).
 - HeroCanvas uses imperative Three.js (unused) to bypass the `@emergentbase/visual-edits` babel plugin.
 

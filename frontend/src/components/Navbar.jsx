@@ -2,8 +2,9 @@ import React, { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Menu, X, Zap, ChevronDown, Phone, MessageCircle } from "lucide-react";
-import { LOGO, NAV_LINKS, ROUTES, PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/site";
+import { LOGO_MARK, LOGO_WORDMARK, NAV_LINKS, ROUTES, PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
+import SocialLinks from "@/components/site/SocialLinks";
 
 const slug = (label) => label.toLowerCase().replace(/[^a-z]+/g, "-");
 
@@ -34,12 +35,14 @@ export default function Navbar() {
     >
       <div className="max-w-[1400px] mx-auto px-5 md:px-10 h-20 flex items-center justify-between gap-6">
         <Link to={ROUTES.home} data-testid="navbar-logo" className="flex items-center gap-3 group flex-shrink-0">
-          <div className="relative w-10 h-10 rounded-sm overflow-hidden ring-1 ring-white/10 group-hover:ring-neon/50 transition">
-            <img src={LOGO} alt="Halt & Charge" className="w-full h-full object-cover" />
-          </div>
-          <div className="hidden sm:flex flex-col leading-tight">
-            <span className="font-display font-bold tracking-tight text-white text-sm">HALT & CHARGE</span>
-            <span className="font-mono text-[9px] text-neon">Redefining the way you recharge</span>
+          <img
+            src={LOGO_MARK}
+            alt=""
+            className="h-11 w-auto transition group-hover:drop-shadow-[0_0_12px_rgba(0,255,102,0.45)]"
+          />
+          <div className="flex flex-col gap-1.5 leading-tight">
+            <img src={LOGO_WORDMARK} alt="Halt & Charge" className="h-[18px] w-auto self-start" />
+            <span className="hidden sm:block font-mono text-[9px] text-neon">Redefining the way you recharge</span>
           </div>
         </Link>
 
@@ -144,6 +147,7 @@ export default function Navbar() {
             <Zap className="w-3.5 h-3.5" /> Get a Consultation
           </Link>
           <p className="text-center font-mono text-[10px] text-white/40">{PHONE_DISPLAY}</p>
+          <SocialLinks location="mobile_menu" className="justify-center" />
         </div>
       </motion.div>
     </motion.header>

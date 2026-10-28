@@ -62,7 +62,7 @@ export default function Franchise() {
     <>
       <Seo
         title="EV Charging Franchise Opportunity | Halt & Charge"
-        description="Start your EV charging business with Halt & Charge. Proposed early-bird 120 kW DC franchise package at ₹23 lakh including charger, canopy, panel, installation and software integration. Subject to quotation and agreement."
+        description="Start your EV charging business with Halt & Charge. Proposed 120 kW DC franchise package at ₹25 lakh including charger, canopy, panel, installation and software integration. Subject to quotation and agreement."
       />
       <PageHero
         testid="franchise-hero"
@@ -80,17 +80,14 @@ export default function Franchise() {
         watermark="FRANCHISE"
         aside={
           <div className="metallic-border bg-ink-900/80 backdrop-blur-xl p-7 max-w-md lg:ml-auto">
-            <p className="meta-label mb-5">Proposed early-bird package</p>
-            <p className="font-display text-6xl font-extrabold tracking-tight text-gradient-neon leading-none">₹23 Lakh</p>
-            <p className="mt-3 text-sm text-white/55">
-              Standard package price <span className="line-through">₹25 lakh</span>
-            </p>
+            <p className="meta-label mb-5">Proposed franchise package</p>
+            <p className="font-display text-6xl font-extrabold tracking-tight text-gradient-neon leading-none">₹25 Lakh</p>
             <div className="mt-6 pt-6 border-t border-white/10 space-y-3 text-sm text-white/75">
               <p className="flex items-center gap-3"><Zap className="w-4 h-4 text-neon" /> Standard 120 kW DC configuration</p>
               <p className="flex items-center gap-3"><Check className="w-4 h-4 text-neon" /> Charger, canopy, panel & installation</p>
               <p className="flex items-center gap-3"><Check className="w-4 h-4 text-neon" /> Software integration & maintenance support</p>
             </div>
-            <p className="mt-6 text-[11px] text-white/40 leading-relaxed">Subject to current availability and the final commercial agreement.</p>
+            <p className="mt-6 text-[11px] text-white/40 leading-relaxed">Subject to the final quotation and commercial agreement.</p>
           </div>
         }
       />
@@ -105,15 +102,13 @@ export default function Franchise() {
             <div className="grid lg:grid-cols-12">
               <div className="lg:col-span-5 p-8 md:p-12 border-b lg:border-b-0 lg:border-r border-white/10">
                 <span className="inline-block font-mono text-[10px] tracking-[0.32em] text-neon px-2 py-1 border border-neon/40 bg-neon/10 mb-8">
-                  EARLY-BIRD PACKAGE
+                  FRANCHISE PACKAGE
                 </span>
-                <p className="font-display text-6xl md:text-7xl font-extrabold tracking-tight text-gradient-neon leading-none">₹23 Lakh</p>
-                <p className="mt-4 font-mono text-xs tracking-[0.15em] text-white/50">
-                  STANDARD PRICE <span className="line-through">₹25 LAKH</span>
-                </p>
+                <p className="font-display text-6xl md:text-7xl font-extrabold tracking-tight text-gradient-neon leading-none">₹25 Lakh</p>
+                <p className="mt-4 font-mono text-xs tracking-[0.15em] text-white/50">120 KW DC CONFIGURATION</p>
                 <p className="mt-8 text-white/65 leading-relaxed">
-                  A proposed early-bird offer against a standard package price of ₹25 lakh, subject to current availability
-                  and the final commercial agreement.
+                  The proposed package price for the standard 120 kW DC configuration, subject to the final quotation and
+                  commercial agreement.
                 </p>
                 <a href="#enquiry" className="btn-primary mt-10 w-full" data-testid="package-cta">
                   Request the Information Pack

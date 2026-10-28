@@ -1,7 +1,6 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-
-const LOGO = "https://customer-assets.emergentagent.com/job_2f9dd385-cbe8-4e64-8d0d-0b7281bdf415/artifacts/17ohlebd_Halt_Charger_Logo.jpg";
+import { LOGO_LOCKUP } from "@/lib/site";
 
 export default function LoadingScreen({ show }) {
   return (
@@ -32,13 +31,13 @@ export default function LoadingScreen({ show }) {
               initial={{ scale: 0.85, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
-              className="relative w-44 h-44 md:w-56 md:h-56"
+              className="relative w-64 md:w-80"
             >
               <div className="absolute inset-0 rounded-full bg-neon/10 blur-2xl animate-pulse-glow" />
               <img
-                src={LOGO}
+                src={LOGO_LOCKUP}
                 alt="Halt & Charge"
-                className="relative w-full h-full object-contain drop-shadow-[0_0_30px_rgba(0,255,102,0.5)]"
+                className="relative w-full h-auto drop-shadow-[0_0_30px_rgba(0,255,102,0.35)]"
               />
             </motion.div>
 

@@ -280,9 +280,19 @@ body {
   font-feature-settings: 'tnum';
 }
 
+/* Geo radar: sweep + state pings share one duration (set inline) and start together */
+@keyframes radar-sweep { to { transform: rotate(360deg); } }
+.radar-sweep { animation: radar-sweep 14s linear infinite; }
+@keyframes radar-ping {
+  0% { fill-opacity: 0.32; stroke-opacity: 1; }
+  35%, 100% { fill-opacity: 0.07; stroke-opacity: 0.55; }
+}
+.radar-ping { animation: radar-ping 14s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .radar-sweep, .radar-ping { animation: none; }
 }
 
 /* Enquiry form inputs */
