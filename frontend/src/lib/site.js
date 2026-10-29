@@ -37,6 +37,7 @@ export const ROUTES = {
   fleet: "/fleet-corporate-solutions",
   projects: "/projects",
   resources: "/resources",
+  drivers: "/ev-drivers",
   contact: "/contact",
   legal: "/legal",
 };
@@ -48,6 +49,7 @@ export const ENQUIRY_TYPES = [
   { value: "fleet", label: "Fleet & Corporate Charging" },
   { value: "infrastructure", label: "Infrastructure Development" },
   { value: "managed", label: "Managed Charging Services" },
+  { value: "driver", label: "EV Driver: Suggest a Location or Get Updates" },
   { value: "general", label: "General Enquiry" },
 ];
 
@@ -57,20 +59,20 @@ export const enquiryLabel = (value) =>
 export const contactHref = (type) => `${ROUTES.contact}?type=${type}`;
 
 export const NAV_LINKS = [
-  { label: "Home", to: ROUTES.home },
   { label: "About Us", to: ROUTES.about },
   {
-    label: "Solutions",
+    label: "Services",
     to: ROUTES.solutions,
     children: [
-      { label: "All Solutions", to: ROUTES.solutions, desc: "Planning, deployment & ongoing support" },
-      { label: "Charger Installation & EPC", to: ROUTES.epc, desc: "Turnkey installation projects" },
-      { label: "Fleet & Corporate", to: ROUTES.fleet, desc: "Depots, offices & business charging" },
+      { label: "All Services", to: ROUTES.solutions, desc: "Planning, setup, software and support" },
+      { label: "Charger Installation", to: ROUTES.epc, desc: "We install chargers at your site" },
+      { label: "Fleet & Office Charging", to: ROUTES.fleet, desc: "For company vehicles and staff parking" },
     ],
   },
   { label: "Franchise", to: ROUTES.franchise },
   { label: "Partner With Us", to: ROUTES.partner },
   { label: "Projects", to: ROUTES.projects },
+  { label: "EV Drivers", to: ROUTES.drivers },
   { label: "Resources", to: ROUTES.resources },
   { label: "Contact", to: ROUTES.contact },
 ];
@@ -78,13 +80,14 @@ export const NAV_LINKS = [
 export const FOOTER_LINKS = [
   { label: "Home", to: ROUTES.home },
   { label: "About Us", to: ROUTES.about },
-  { label: "Our Solutions", to: ROUTES.solutions },
-  { label: "Franchise Opportunities", to: ROUTES.franchise },
+  { label: "Our Services", to: ROUTES.solutions },
+  { label: "Franchise", to: ROUTES.franchise },
   { label: "Partner With Us", to: ROUTES.partner },
-  { label: "Charger Installation & EPC", to: ROUTES.epc },
-  { label: "Fleet & Corporate Solutions", to: ROUTES.fleet },
-  { label: "Projects & Case Studies", to: ROUTES.projects },
-  { label: "Resources", to: ROUTES.resources },
+  { label: "Charger Installation", to: ROUTES.epc },
+  { label: "Fleet & Office Charging", to: ROUTES.fleet },
+  { label: "Projects", to: ROUTES.projects },
+  { label: "For EV Drivers", to: ROUTES.drivers },
+  { label: "Resources & FAQs", to: ROUTES.resources },
   { label: "Contact Us", to: ROUTES.contact },
 ];
 

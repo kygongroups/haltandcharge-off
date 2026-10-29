@@ -1,95 +1,73 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { BookOpen, ArrowUpRight } from "lucide-react";
+import { BookOpen, ArrowRight } from "lucide-react";
 import Seo from "@/components/site/Seo";
 import PageHero from "@/components/site/PageHero";
 import SectionHeader from "@/components/site/SectionHeader";
 import FAQ from "@/components/site/FAQ";
 import Note from "@/components/site/Note";
+import Reveal from "@/components/site/Reveal";
 import CtaBand from "@/components/site/CtaBand";
 import { ROUTES, contactHref } from "@/lib/site";
 
 const guides = [
-  "How to Start an EV Charging Franchise: A Practical Guide",
-  "What Does It Cost to Develop an EV Charging Station?",
-  "Understanding AC and DC EV Chargers",
-  "How to Evaluate a Property for an EV Charging Station",
-  "Understanding Electricity Costs for EV Charging Businesses",
-  "What Businesses Should Know Before Installing EV Chargers",
-  "EV Charging Infrastructure for Commercial Fleets",
-  "Understanding Charging Station Operating Costs",
-  "Key Questions to Ask Before Investing in an EV Charging Franchise",
-  "How Software Integration Supports Charging Station Operations",
+  "How to start an EV charging franchise: a practical guide",
+  "What does it cost to build an EV charging station?",
+  "AC and DC chargers explained",
+  "How to tell if your property suits EV charging",
+  "Electricity costs for EV charging businesses",
+  "What to know before installing EV chargers at your business",
+  "EV charging for company fleets",
+  "The running costs of a charging station",
+  "Questions to ask before investing in an EV charging franchise",
+  "How charging software helps run a station",
 ];
 
 const faqs = [
-  { q: "What does Halt & Charge do?", a: "We develop EV charging infrastructure and provide related implementation and managed services for businesses and partners." },
-  { q: "Do you provide complete installation services?", a: "We coordinate the agreed infrastructure scope, including equipment deployment, electrical implementation and commissioning." },
-  { q: "Can you help identify suitable charging locations?", a: "We can assess proposed locations and discuss site suitability. Commercial viability is not guaranteed." },
-  { q: "Do you offer charging software integration?", a: "We support integration with compatible charging software and backend platforms, subject to the equipment and agreed service scope." },
-  { q: "Do you provide maintenance?", a: "Maintenance support is available according to the applicable package, warranty conditions and service agreement." },
-  { q: "Where does Halt & Charge provide services?", a: "Our business focus is across South India. Specific project availability depends on technical feasibility and commercial requirements." },
+  { q: "What does Halt & Charge do?", a: "We build EV charging stations and install chargers for businesses and partners, and help run them once they're open." },
+  { q: "Do you handle the full installation?", a: "Yes. We handle the agreed work, including the chargers, electrical work and switching everything on." },
+  { q: "Can you help me find a good location?", a: "We can check locations you have in mind and tell you how suitable they are. We can't guarantee how well a site will do commercially." },
+  { q: "Do you set up the charging software?", a: "Yes. We set up compatible chargers with the charging software, as agreed in your package." },
+  { q: "Do you provide maintenance?", a: "Yes, according to your package, the warranty and your service agreement." },
+  { q: "Where do you work?", a: "Across South India. Whether we can take on a particular project depends on the site and the commercial details." },
+];
+
+const links = [
+  { label: "Electricity and transformer questions", to: `${ROUTES.franchise}#power` },
+  { label: "Franchise questions", to: `${ROUTES.franchise}#faqs` },
+  { label: "Questions from EV drivers", to: ROUTES.drivers },
 ];
 
 export default function Resources() {
   return (
     <>
       <Seo
-        title="EV Charging Resources & FAQs | Halt & Charge"
-        description="Guides and answers for entrepreneurs, property owners and businesses on EV charging franchises, AC vs DC chargers, site evaluation, costs and software integration."
+        title="EV Charging Guides & FAQs | Halt & Charge"
+        description="Simple answers about EV charging franchises, AC and DC chargers, choosing a site, electricity connections, costs and charging software."
       />
       <PageHero
         testid="resources-hero"
-        overline="Resources & FAQs"
-        title="EV Charging"
-        highlight="Knowledge Centre."
-        subtitle="Understand the Infrastructure Behind Electric Mobility"
-        intro={["Our resource centre helps entrepreneurs, property owners and businesses understand EV charging infrastructure and make better-informed project decisions."]}
+        overline="Guides and FAQs"
+        title="EV charging,"
+        highlight="explained simply."
+        intro={["Straightforward answers for landowners, business owners and investors who want to understand EV charging before making a decision."]}
         primary={{ label: "Read the FAQs", to: "#faqs" }}
-        watermark="LEARN"
       />
 
-      <section className="relative py-24 md:py-32 border-t border-white/5" data-testid="resources-guides">
-        <div className="max-w-[1400px] mx-auto px-5 md:px-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
-            <SectionHeader overline="Guides" title="Upcoming" highlight="guides." />
-            <Note className="max-w-md">
-              Our guides distinguish general guidance from site-specific estimates. For figures that apply to your site,
-              speak to our team.
-            </Note>
-          </div>
-          <div className="grid md:grid-cols-2 gap-4">
-            {guides.map((g, i) => (
-              <motion.div
-                key={g}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ delay: (i % 2) * 0.06, duration: 0.5 }}
-                className="flex items-start gap-5 p-6 metallic-border bg-ink-900/60"
-                data-testid={`guide-${i}`}
-              >
-                <span className="font-mono text-[11px] text-white/30 pt-1">{String(i + 1).padStart(2, "0")}</span>
-                <div className="flex-1">
-                  <h3 className="font-display text-lg font-semibold leading-snug">{g}</h3>
-                  <p className="mt-3 inline-flex items-center gap-2 font-mono text-[10px] uppercase text-white/45">
-                    <BookOpen className="w-3.5 h-3.5 text-neon" /> In preparation
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="faqs" className="relative py-24 md:py-32 border-t border-white/5 scroll-mt-20" data-testid="resources-faqs">
-        <div className="max-w-[1400px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-12">
+      <section id="faqs" className="scroll-mt-20 py-16 md:py-24" data-testid="resources-faqs">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
-            <SectionHeader overline="General FAQs" title="Frequently asked" highlight="questions." />
-            <Link to={`${ROUTES.franchise}#faqs`} className="mt-8 inline-flex items-center gap-2 font-mono text-[12px] uppercase text-neon hover:text-white transition">
-              Franchise FAQs <ArrowUpRight className="w-4 h-4" />
-            </Link>
+            <SectionHeader overline="FAQs" title="Common" highlight="questions." />
+            <p className="mt-8 text-base font-medium text-fg">More answers</p>
+            <ul className="mt-3 space-y-3">
+              {links.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to} className="inline-flex items-center gap-2 text-base font-medium text-brand hover:text-brand-dark">
+                    {l.label} <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="lg:col-span-8">
             <FAQ items={faqs} testid="general-faq" />
@@ -97,13 +75,34 @@ export default function Resources() {
         </div>
       </section>
 
+      <section className="bg-soft py-16 md:py-24" data-testid="resources-guides">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <SectionHeader overline="Guides" title="Guides" highlight="coming soon." />
+            <Note className="max-w-md">These guides cover general advice. For figures that apply to your own site, talk to our team.</Note>
+          </div>
+          <div className="mt-10 grid md:grid-cols-2 gap-4">
+            {guides.map((g, i) => (
+              <Reveal key={g} delay={(i % 2) * 0.04} className="card flex items-start gap-4 p-5" data-testid={`guide-${i}`}>
+                <span className="icon-tile !w-10 !h-10">
+                  <BookOpen className="w-5 h-5" />
+                </span>
+                <div>
+                  <h3 className="text-lg font-normal leading-snug text-fg">{g}</h3>
+                  <p className="mt-1 text-[15px] text-fg-subtle">Coming soon</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <CtaBand
         testid="resources-cta"
         overline="Still have questions?"
-        title="Ask Our Team"
-        highlight="a Question."
-        text="Can't find what you're looking for? Send us your question and our team will get back to you."
-        primary={{ label: "Ask Our Team a Question", to: contactHref("general") }}
+        title="Ask our team."
+        text="Can't find what you're looking for? Send us your question and we'll get back to you."
+        primary={{ label: "Ask a question", to: contactHref("general") }}
       />
     </>
   );

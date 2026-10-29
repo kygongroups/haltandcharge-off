@@ -37,7 +37,7 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
-EnquiryType = Literal["franchise", "property", "epc", "fleet", "infrastructure", "managed", "general"]
+EnquiryType = Literal["franchise", "property", "epc", "fleet", "infrastructure", "managed", "driver", "general"]
 
 class EnquiryCreate(BaseModel):
     full_name: str = Field(min_length=1, max_length=120)

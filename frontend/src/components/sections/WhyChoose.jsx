@@ -1,59 +1,83 @@
 import React from "react";
-import Marquee from "react-fast-marquee";
-import { motion } from "framer-motion";
-import { Workflow, ScanSearch, Layers, MonitorCog, FileSignature, Handshake } from "lucide-react";
+import { Check, LandPlot, Wallet, Store, ScanSearch, FileSignature, Handshake } from "lucide-react";
 import SectionHeader from "@/components/site/SectionHeader";
+import Reveal from "@/components/site/Reveal";
 
-const reasons = [
-  { icon: Workflow, t: "End-to-end coordination", d: "We help bring together site assessment, electrical infrastructure, charger deployment and software integration." },
-  { icon: ScanSearch, t: "Solutions tailored to the site", d: "Infrastructure requirements differ by property, vehicle type, utilization, power availability and budget. We assess these factors before recommending a configuration." },
-  { icon: Layers, t: "Flexible business models", d: "Explore franchise opportunities, turnkey projects, property partnerships and business charging solutions." },
-  { icon: MonitorCog, t: "Technology-enabled operations", d: "Integrate compatible charging equipment with the selected software platform for charging-session management and operational visibility." },
-  { icon: FileSignature, t: "Defined project scope", d: "We explain the proposed equipment, implementation responsibilities, commercial terms, exclusions and ongoing support before the project proceeds." },
-  { icon: Handshake, t: "Long-term partnership approach", d: "We aim to support customers beyond equipment deployment through agreed operational and maintenance services." },
+// Who does what on a franchise station, in the same terms as the Franchise page.
+const YOU = [
+  { icon: LandPlot, text: "Provide a suitable site, owned or leased" },
+  { icon: Wallet, text: "Pay for the package and the electricity bills" },
+  { icon: Store, text: "Run the station day to day, with our guidance" },
+];
+
+const US = [
+  "Check the site and plan the layout",
+  "Prepare the electricity board (EB) paperwork and follow it up",
+  "Supply and install the charger, canopy and panel",
+  "Set up the charging software for payments and monitoring",
+  "Test everything and switch the station on",
+  "Maintenance support and guidance after launch, as agreed",
+];
+
+const PROMISES = [
+  { icon: FileSignature, title: "Clear costs, no surprises", desc: "Before work starts, we explain what's included, what isn't, who pays for what and what support you get." },
+  { icon: ScanSearch, title: "Planned for your site", desc: "Every site is different. We look at your space, power supply, traffic and budget before suggesting anything." },
+  { icon: Handshake, title: "Support after launch", desc: "We stay with you after the station opens, with the maintenance and support agreed in your contract." },
 ];
 
 export default function WhyChoose() {
   return (
-    <section data-testid="section-why-choose" className="relative py-28 md:py-40 border-t border-white/5 overflow-hidden">
-      {/* Marquee outline text bg */}
-      <div className="absolute inset-0 flex items-center pointer-events-none select-none opacity-[0.07]">
-        <Marquee speed={40} gradient={false}>
-          <span
-            className="font-display font-black tracking-tighter text-[18vw] leading-none whitespace-nowrap pr-12"
-            style={{ color: "transparent", WebkitTextStroke: "1.5px rgba(255,255,255,0.3)" }}
-          >
-            HALT & CHARGE · REDEFINING THE WAY YOU RECHARGE ·{" "}
-          </span>
-        </Marquee>
-      </div>
-
-      <div className="relative max-w-[1400px] mx-auto px-5 md:px-10">
+    <section id="why-us" data-testid="section-why-choose" className="py-20 md:py-28">
+      <div className="max-w-[1280px] mx-auto px-5 md:px-10">
         <SectionHeader
-          align="center"
-          className="mb-16"
-          overline="Why Halt & Charge?"
-          title="Infrastructure Expertise."
-          highlight="Business-Focused Execution."
+          overline="Why Halt & Charge"
+          title="You bring the site."
+          highlight="We take care of the rest."
+          intro="A charging station usually means dealing with a charger supplier, an electrical contractor, the electricity board, a software company and a maintenance team. With us, it's one team and one number to call."
         />
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {reasons.map((r, i) => (
-            <motion.div
-              key={r.t}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ delay: i * 0.07, duration: 0.6 }}
-              whileHover={{ y: -6 }}
-              className="relative p-7 metallic-border bg-ink-900/80 backdrop-blur group"
-              data-testid={`why-card-${i}`}
-            >
-              <div className="absolute top-0 left-0 w-0 h-px bg-neon group-hover:w-full transition-all duration-700" />
-              <r.icon className="w-7 h-7 text-neon mb-5" strokeWidth={1.4} />
-              <h3 className="font-display text-xl font-semibold mb-2">{r.t}</h3>
-              <p className="text-sm text-white/60 leading-relaxed">{r.d}</p>
-            </motion.div>
+        <Reveal className="mt-12 card overflow-hidden grid lg:grid-cols-12" data-testid="who-does-what">
+          <div className="lg:col-span-5 p-6 md:p-10 border-b lg:border-b-0 lg:border-r border-line">
+            <p className="text-sm font-medium uppercase tracking-[0.08em] text-fg-subtle">What you do</p>
+            <ul className="mt-6 space-y-5">
+              {YOU.map((item) => (
+                <li key={item.text} className="flex items-start gap-4">
+                  <span className="icon-tile">
+                    <item.icon className="w-5 h-5" />
+                  </span>
+                  <span className="pt-2 text-base md:text-lg text-fg leading-snug">{item.text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-7 p-6 md:p-10 bg-brand-light/60">
+            <p className="text-sm font-medium uppercase tracking-[0.08em] text-brand-dark">What we do</p>
+            <ul className="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-5">
+              {US.map((text) => (
+                <li key={text} className="flex items-start gap-3">
+                  <span className="mt-0.5 w-6 h-6 rounded-full bg-brand text-white flex items-center justify-center flex-shrink-0">
+                    <Check className="w-3.5 h-3.5" strokeWidth={3} />
+                  </span>
+                  <span className="text-base text-fg leading-snug">{text}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 pt-5 border-t border-brand-soft text-sm text-fg-muted">
+              Shown for a franchise station. The exact split is set out in your agreement.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="mt-12 grid md:grid-cols-3 gap-8 md:gap-10">
+          {PROMISES.map((p, i) => (
+            <Reveal key={p.title} delay={i * 0.05} className="flex gap-4" data-testid={`why-card-${i}`}>
+              <p.icon className="w-6 h-6 mt-0.5 text-brand flex-shrink-0" strokeWidth={1.8} />
+              <div>
+                <h3 className="text-lg text-fg">{p.title}</h3>
+                <p className="mt-1.5 text-base text-fg-muted leading-relaxed">{p.desc}</p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -7,27 +7,40 @@ module.exports = {
   ],
   theme: {
     extend: {
+      // One family everywhere. Supabase uses Circular (licensed); Figtree is the closest free match.
       fontFamily: {
-        display: ['Outfit', 'sans-serif'],
-        body: ['Manrope', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        sans: ['Figtree', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
       colors: {
-        // Brand
+        // Logo surfaces (navbar, footer, loading screen). Always black: the logo is never recoloured.
         ink: {
           DEFAULT: '#050505',
           900: '#0A0C0A',
           800: '#121513',
           700: '#1A1C1A',
         },
+        // Logo green. Only on dark surfaces: it is unreadable as text on white.
         neon: {
           DEFAULT: '#00FF66',
           400: '#33FF85',
           500: '#00FF66',
           600: '#00CC52',
         },
-        electric: '#00F0FF',
-        metal: '#8A938E',
+        // Light reading surfaces in Supabase's neutral palette, with the site's own deep green. brand passes WCAG AA as text on page and soft.
+        brand: {
+          DEFAULT: '#0B7A3B',
+          dark: '#075C2C',
+          light: '#E9F7EF',
+          soft: '#CDEBDB',
+        },
+        fg: {
+          DEFAULT: '#171717',
+          muted: '#666666',
+          subtle: '#707070',
+        },
+        line: '#E5E5E5',
+        page: '#FCFCFC',
+        soft: '#F8F8F8',
 
         // Shadcn passthrough
         background: 'hsl(var(--background))',
@@ -51,33 +64,24 @@ module.exports = {
       keyframes: {
         'accordion-down': { from: { height: '0' }, to: { height: 'var(--radix-accordion-content-height)' } },
         'accordion-up': { from: { height: 'var(--radix-accordion-content-height)' }, to: { height: '0' } },
+        'charge-ring': {
+          '0%': { transform: 'scale(0.7)', opacity: '0' },
+          '25%': { opacity: '1' },
+          '100%': { transform: 'scale(1.3)', opacity: '0' },
+        },
         'pulse-glow': {
           '0%, 100%': { boxShadow: '0 0 20px rgba(0,255,102,0.25), 0 0 40px rgba(0,255,102,0.12)' },
           '50%': { boxShadow: '0 0 35px rgba(0,255,102,0.55), 0 0 70px rgba(0,255,102,0.25)' },
-        },
-        'flow': {
-          '0%': { backgroundPosition: '0% 50%' },
-          '100%': { backgroundPosition: '200% 50%' },
-        },
-        'scan': {
-          '0%': { transform: 'translateY(-100%)' },
-          '100%': { transform: 'translateY(100%)' },
         },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'pulse-glow': 'pulse-glow 2.4s ease-in-out infinite',
-        'flow': 'flow 8s linear infinite',
-        'scan': 'scan 4s linear infinite',
+        'charge-ring': 'charge-ring 3.6s ease-out infinite',
       },
       backgroundImage: {
-        'grid-neon': "linear-gradient(rgba(0,255,102,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,102,0.08) 1px, transparent 1px)",
         'radial-fade': 'radial-gradient(ellipse at center, rgba(0,255,102,0.18) 0%, transparent 60%)',
-      },
-      backgroundSize: {
-        'grid-lg': '64px 64px',
-        'grid-md': '40px 40px',
       },
     }
   },

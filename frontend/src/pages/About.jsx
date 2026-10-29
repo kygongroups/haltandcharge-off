@@ -9,17 +9,17 @@ import CtaBand from "@/components/site/CtaBand";
 import { ROUTES } from "@/lib/site";
 
 const approach = [
-  { icon: ClipboardCheck, title: "Practical planning", desc: "Every project starts with an understanding of the site, customer objectives, power requirements and commercial considerations." },
-  { icon: Workflow, title: "Integrated execution", desc: "We coordinate the relevant infrastructure components and service partners needed to implement the agreed solution." },
-  { icon: Handshake, title: "Transparent partnerships", desc: "We aim to establish clear expectations around investment, responsibilities, costs, implementation and support." },
-  { icon: TrendingUp, title: "Long-term value", desc: "We focus on infrastructure that meets the customer's requirements today while allowing for suitable future expansion." },
+  { icon: ClipboardCheck, title: "Practical planning", desc: "Every project starts with understanding your site, your goals, your power supply and your budget." },
+  { icon: Workflow, title: "One team, start to finish", desc: "We bring together the people and parts needed to build your station, so you don't have to." },
+  { icon: Handshake, title: "Honest and clear", desc: "We're upfront about costs, responsibilities and what support you'll get, before anything starts." },
+  { icon: TrendingUp, title: "Built to grow", desc: "We plan for what you need today, with room to add more chargers later." },
 ];
 
 const models = [
-  { icon: Network, label: "Infrastructure development" },
-  { icon: HardHat, label: "Turnkey EPC projects" },
+  { icon: Network, label: "Building charging stations" },
+  { icon: HardHat, label: "Installing chargers for businesses" },
   { icon: Briefcase, label: "Franchise partnerships" },
-  { icon: MonitorCog, label: "Managed charging services" },
+  { icon: MonitorCog, label: "Running and maintaining stations" },
 ];
 
 export default function About() {
@@ -27,94 +27,87 @@ export default function About() {
     <>
       <Seo
         title="About Us | Halt & Charge"
-        description="Halt & Charge is an EV Charging Infrastructure Development & Managed Services company helping businesses and partners participate in the electric mobility ecosystem across South India."
+        description="Halt & Charge builds and runs EV charging stations across South India, working with landowners, businesses and franchise partners."
       />
       <PageHero
         testid="about-hero"
         overline="About Halt & Charge"
-        title="Building the Infrastructure"
-        highlight="Behind Electric Mobility."
+        title="We build the charging stations"
+        highlight="electric vehicles need."
         intro={[
-          "Halt & Charge is an EV Charging Infrastructure Development & Managed Services company focused on helping businesses and partners participate in the growing electric mobility ecosystem.",
+          "Halt & Charge helps landowners, businesses and investors take part in electric mobility by building and running EV charging stations across South India.",
         ]}
-        watermark="ABOUT"
       />
 
-      <section className="relative py-24 md:py-32 border-t border-white/5" data-testid="about-story">
-        <div className="max-w-[1400px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-12">
+      <section className="py-16 md:py-24" data-testid="about-story">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-10">
           <Reveal className="lg:col-span-5">
-            <p className="font-display text-3xl md:text-4xl font-semibold leading-tight">
-              <span className="text-gradient-metal">The expansion of electric mobility requires</span>{" "}
-              <span className="text-gradient-neon">more than charging hardware.</span>
+            <p className="text-3xl md:text-4xl font-normal leading-tight text-fg">
+              Electric vehicles need more than chargers. <span className="text-brand">They need the right places to charge.</span>
             </p>
           </Reveal>
-          <Reveal className="lg:col-span-7 space-y-6 text-white/65 leading-relaxed text-base md:text-lg" delay={0.1}>
+          <Reveal className="lg:col-span-7 space-y-5 text-lg text-fg-muted leading-relaxed" delay={0.05}>
             <p>
-              We believe that the expansion of electric mobility requires more than charging hardware. It requires the right
-              infrastructure, suitable locations, dependable power arrangements, compatible technology and effective
-              operational support.
+              A good charging station needs the right location, a reliable electricity supply, suitable chargers, software that
+              works and someone to look after it.
             </p>
             <p>
-              Our business brings these elements together through infrastructure development, engineering and procurement
-              coordination, software integration, franchise partnerships and managed charging services.
+              We bring all of this together: site planning, electrical work, chargers, software, franchise partnerships and
+              day-to-day support.
             </p>
-            <p>
-              We work with customers at different stages of their EV charging journey, from evaluating a new opportunity to
-              deploying and supporting charging infrastructure.
-            </p>
+            <p>Whether you're just exploring the idea or ready to build, we work with you at every stage.</p>
           </Reveal>
         </div>
       </section>
 
-      <section className="relative py-24 md:py-32 border-t border-white/5" data-testid="about-vision-mission">
-        <div className="max-w-[1400px] mx-auto px-5 md:px-10 grid md:grid-cols-2 gap-6">
+      <section className="bg-soft py-16 md:py-24" data-testid="about-vision-mission">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid md:grid-cols-2 gap-5">
           {[
-            { icon: Eye, tag: "Our vision", text: "To contribute to a reliable, accessible and scalable EV charging ecosystem across South India." },
-            { icon: Target, tag: "Our mission", text: "To simplify EV charging infrastructure development by combining technical planning, equipment deployment, technology integration and business partnerships." },
+            { icon: Eye, tag: "Our vision", text: "Reliable, easy-to-find EV charging across South India." },
+            { icon: Target, tag: "Our mission", text: "To make building an EV charging station simple, by combining planning, equipment, technology and partnerships." },
           ].map((v, i) => (
-            <Reveal key={v.tag} delay={i * 0.1} className="relative p-8 md:p-12 metallic-border bg-ink-900/70 overflow-hidden">
-              <div className="absolute -top-1/3 -right-1/4 w-2/3 h-2/3 rounded-full bg-neon/10 blur-3xl pointer-events-none" />
-              <v.icon className="w-8 h-8 text-neon mb-8" strokeWidth={1.4} />
-              <p className="meta-label mb-4">{v.tag}</p>
-              <p className="font-display text-2xl md:text-3xl font-semibold leading-snug">{v.text}</p>
+            <Reveal key={v.tag} delay={i * 0.05} className="card p-7 md:p-10">
+              <span className="icon-tile mb-6">
+                <v.icon className="w-6 h-6" strokeWidth={1.8} />
+              </span>
+              <p className="text-base font-medium text-brand mb-2">{v.tag}</p>
+              <p className="text-2xl md:text-[28px] font-normal leading-snug text-fg">{v.text}</p>
             </Reveal>
           ))}
         </div>
       </section>
 
-      <section className="relative py-24 md:py-32 border-t border-white/5" data-testid="about-approach">
-        <div className="max-w-[1400px] mx-auto px-5 md:px-10">
-          <SectionHeader className="mb-14" overline="Our approach" title="How we" highlight="work with customers." />
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <section className="py-16 md:py-24" data-testid="about-approach">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <SectionHeader overline="How we work" title="How we work" highlight="with you." />
+          <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
             {approach.map((a, i) => (
-              <FeatureCard key={a.title} {...a} index={i} delay={i * 0.08} testid={`approach-card-${i}`} />
+              <FeatureCard key={a.title} {...a} delay={i * 0.05} testid={`approach-card-${i}`} />
             ))}
           </div>
         </div>
       </section>
 
-      <section className="relative py-24 md:py-32 border-t border-white/5" data-testid="about-business-model">
-        <div className="max-w-[1400px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-12 items-center">
+      <section className="bg-soft py-16 md:py-24" data-testid="about-business-model">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6">
             <SectionHeader
-              overline="Our business model"
+              overline="What we do"
               title="Four ways we"
-              highlight="deliver infrastructure."
+              highlight="work with customers."
               intro={[
-                "Halt & Charge operates through a combination of infrastructure development, turnkey EPC projects, franchise partnerships and managed charging services.",
-                "Depending on the project, we coordinate charger procurement, electrical and civil implementation, software integration, commissioning and ongoing support.",
-                "The scope, investment structure and responsibilities are established individually for each project.",
+                "We build charging stations, install chargers for businesses, offer franchise partnerships and help run stations once they're open.",
+                "What we do, how it's paid for and who is responsible for what are agreed separately for every project.",
               ]}
             />
           </div>
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">
             {models.map((m, i) => (
-              <Reveal key={m.label} delay={i * 0.08} className="aspect-square p-6 metallic-border bg-ink-900/70 flex flex-col justify-between">
-                <span className="font-mono text-[10px] tracking-[0.3em] text-white/30">0{i + 1}</span>
-                <div>
-                  <m.icon className="w-8 h-8 text-neon mb-4" strokeWidth={1.4} />
-                  <p className="font-display text-lg md:text-xl font-semibold leading-snug">{m.label}</p>
-                </div>
+              <Reveal key={m.label} delay={i * 0.05} className="card p-6 flex flex-col gap-4">
+                <span className="icon-tile">
+                  <m.icon className="w-6 h-6" strokeWidth={1.8} />
+                </span>
+                <p className="text-lg font-normal leading-snug text-fg">{m.label}</p>
               </Reveal>
             ))}
           </div>
@@ -123,12 +116,11 @@ export default function About() {
 
       <CtaBand
         testid="about-cta"
-        overline="Our commitment"
-        title="Professional partnerships."
-        highlight="Clearly defined scopes."
-        text="We are committed to building professional partnerships, delivering clearly defined project scopes and helping customers make informed decisions about EV charging infrastructure."
-        primary={{ label: "Partner With Halt & Charge", to: ROUTES.partner }}
-        secondary={{ label: "Explore Our Solutions", to: ROUTES.solutions }}
+        overline="Our promise"
+        title="Clear agreements. Honest advice."
+        text="We build long-term partnerships, agree clearly what's included, and help you make an informed decision about EV charging."
+        primary={{ label: "Partner with Halt & Charge", to: ROUTES.partner }}
+        secondary={{ label: "See our services", to: ROUTES.solutions }}
       />
     </>
   );

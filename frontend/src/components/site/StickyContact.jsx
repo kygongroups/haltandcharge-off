@@ -10,20 +10,20 @@ export default function StickyContact() {
   return (
     <>
       {/* Mobile: persistent action bar */}
-      <div data-testid="mobile-action-bar" className="md:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-3 bg-ink/95 backdrop-blur-xl border-t border-white/10">
-        <a href={PHONE_TEL} onClick={() => trackEvent("click_to_call", { location: "mobile_bar" })} className="flex flex-col items-center gap-1 py-3 text-[11px] font-semibold text-white/80">
-          <Phone className="w-5 h-5 text-neon" /> Call
+      <div data-testid="mobile-action-bar" className="md:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-3 bg-white border-t border-line shadow-[0_-4px_16px_rgba(18,24,21,0.08)]">
+        <a href={PHONE_TEL} onClick={() => trackEvent("click_to_call", { location: "mobile_bar" })} className="flex flex-col items-center gap-1 py-2.5 text-sm font-medium text-fg">
+          <Phone className="w-5 h-5 text-brand" /> Call
         </a>
         <a
           href={whatsappLink(WA_TEXT)}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackEvent("whatsapp_click", { location: "mobile_bar" })}
-          className="flex flex-col items-center gap-1 py-3 text-[11px] font-semibold text-white/80 border-x border-white/10"
+          className="flex flex-col items-center gap-1 py-2.5 text-sm font-medium text-fg border-x border-line"
         >
-          <MessageCircle className="w-5 h-5 text-neon" /> WhatsApp
+          <MessageCircle className="w-5 h-5 text-brand" /> WhatsApp
         </a>
-        <Link to={ROUTES.contact} className="flex flex-col items-center gap-1 py-3 text-[11px] font-semibold bg-neon text-black">
+        <Link to={ROUTES.contact} className="flex flex-col items-center gap-1 py-2.5 text-sm font-medium bg-brand text-white">
           <Send className="w-5 h-5" /> Enquire
         </Link>
       </div>
@@ -38,10 +38,10 @@ export default function StickyContact() {
         data-testid="floating-whatsapp"
         className="hidden md:flex fixed bottom-8 right-8 z-40 items-center gap-3 group"
       >
-        <span className="opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition font-mono text-[11px] uppercase px-3 py-2 bg-ink-900/90 border border-white/10 text-white/80">
+        <span className="opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition text-sm font-medium px-3 py-2 rounded-lg bg-white border border-line text-fg shadow-md">
           Chat on WhatsApp
         </span>
-        <span className="w-14 h-14 rounded-full bg-neon text-black flex items-center justify-center shadow-[0_0_30px_rgba(0,255,102,0.45)] group-hover:scale-105 transition">
+        <span className="w-14 h-14 rounded-full bg-brand text-white flex items-center justify-center shadow-lg group-hover:bg-brand-dark transition">
           <MessageCircle className="w-6 h-6" />
         </span>
       </a>

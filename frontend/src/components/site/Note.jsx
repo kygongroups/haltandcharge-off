@@ -3,10 +3,10 @@ import { Info } from "lucide-react";
 
 export default function Note({ children, title, className = "" }) {
   return (
-    <div className={`flex items-start gap-3 border-l-2 border-neon/50 bg-neon/[0.04] px-4 py-3 ${className}`}>
-      <Info className="w-4 h-4 text-neon mt-0.5 flex-shrink-0" />
-      <p className="text-sm text-white/65 leading-relaxed">
-        {title && <strong className="text-white/90 font-semibold">{title} </strong>}
+    <div className={`flex items-start gap-3 rounded-xl border border-brand-soft bg-brand-light px-4 py-3.5 ${className}`}>
+      <Info className="w-5 h-5 text-brand mt-0.5 flex-shrink-0" />
+      <p className="text-[15px] text-fg-muted leading-relaxed">
+        {title && <strong className="text-fg font-medium">{title} </strong>}
         {children}
       </p>
     </div>

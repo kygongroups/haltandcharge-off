@@ -13,8 +13,6 @@ export default function LoadingScreen({ show }) {
           transition={{ duration: 0.9, ease: [0.83, 0, 0.17, 1] }}
           className="fixed inset-0 z-[100] bg-ink flex flex-col items-center justify-center overflow-hidden"
         >
-          {/* Grid background */}
-          <div className="absolute inset-0 bg-cyber-grid opacity-60" />
           {/* Radial glow */}
           <div className="absolute inset-0 bg-radial-fade opacity-40" />
 
@@ -47,8 +45,8 @@ export default function LoadingScreen({ show }) {
               transition={{ delay: 0.4 }}
               className="mt-10 w-64 md:w-80"
             >
-              <div className="flex items-center justify-between text-[10px] font-mono text-white/60 mb-3">
-                <span>INITIALIZING</span>
+              <div className="flex items-center justify-between text-sm text-white/70 mb-3">
+                <span>Loading</span>
                 <motion.span
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -66,8 +64,8 @@ export default function LoadingScreen({ show }) {
                   className="absolute inset-y-0 left-0 bg-gradient-to-r from-neon/60 via-neon to-neon shadow-[0_0_18px_#00FF66]"
                 />
               </div>
-              <p className="mt-4 text-center font-mono text-[10px] text-white/40">
-                REDEFINING THE WAY YOU RECHARGE
+              <p className="mt-4 text-center text-sm text-white/70">
+                Redefining the way you recharge
               </p>
             </motion.div>
           </div>

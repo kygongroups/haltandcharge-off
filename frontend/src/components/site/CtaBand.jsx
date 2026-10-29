@@ -7,23 +7,16 @@ import { trackEvent } from "@/lib/analytics";
 
 export default function CtaBand({ overline = "Next step", title, highlight, text, primary, secondary, testid = "cta-band" }) {
   return (
-    <section data-testid={testid} className="relative py-24 md:py-32 border-t border-white/5 overflow-hidden">
-      <div className="absolute inset-0 bg-cyber-grid opacity-30" />
-      <div className="absolute -top-40 -right-40 w-[60vw] h-[60vw] bg-neon/10 blur-[140px] rounded-full" />
-      <div className="relative max-w-[1400px] mx-auto px-5 md:px-10">
-        <Reveal className="metallic-border bg-ink-900/80 backdrop-blur-xl p-8 md:p-14 grid lg:grid-cols-12 gap-10 items-center">
+    <section data-testid={testid} className="py-16 md:py-24 border-t border-line">
+      <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+        <Reveal className="card p-8 md:p-12 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-8">
-            <p className="overline mb-5">{overline}</p>
-            <h2 className="font-display text-[34px] md:text-5xl font-extrabold leading-[1.02] tracking-tight">
-              <span className="text-gradient-metal">{title}</span>
-              {highlight && (
-                <>
-                  {" "}
-                  <span className="text-gradient-neon">{highlight}</span>
-                </>
-              )}
+            <p className="eyebrow mb-4">{overline}</p>
+            <h2 className="text-3xl md:text-4xl font-normal leading-tight tracking-tight text-fg">
+              {title}
+              {highlight && <span className="block text-brand">{highlight}</span>}
             </h2>
-            {text && <p className="mt-6 text-white/65 max-w-2xl leading-relaxed">{text}</p>}
+            {text && <p className="mt-5 text-lg text-fg-muted max-w-2xl leading-relaxed">{text}</p>}
           </div>
           <div className="lg:col-span-4 flex flex-col gap-3">
             {primary && (
@@ -40,9 +33,9 @@ export default function CtaBand({ overline = "Next step", title, highlight, text
             <a
               href={PHONE_TEL}
               onClick={() => trackEvent("click_to_call", { location: testid })}
-              className="mt-2 inline-flex items-center justify-center gap-2 text-sm text-white/60 hover:text-neon transition"
+              className="mt-1 inline-flex items-center justify-center gap-2 text-[15px] text-fg-muted hover:text-fg"
             >
-              <Phone className="w-4 h-4 text-neon" /> Or call {PHONE_DISPLAY}
+              <Phone className="w-4 h-4" /> Or call {PHONE_DISPLAY}
             </a>
           </div>
         </Reveal>

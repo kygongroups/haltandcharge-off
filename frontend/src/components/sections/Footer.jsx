@@ -1,62 +1,58 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { BRAND, FOOTER_LINKS, IDENTITY, LEGAL_LINKS, LOGO_LOCKUP, PHONE_DISPLAY, PHONE_TEL, SERVICE_FOCUS, SITE_URL, TAGLINE, WEBSITE, whatsappLink } from "@/lib/site";
+import { Phone, MessageCircle } from "lucide-react";
+import { BRAND, FOOTER_LINKS, IDENTITY, LEGAL_LINKS, LOGO_LOCKUP, PHONE_DISPLAY, PHONE_TEL, SERVICE_FOCUS, whatsappLink } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import SocialLinks from "@/components/site/SocialLinks";
 
+// Contact details appear once here; pages only repeat the phone/WhatsApp buttons next to their forms.
 export default function Footer() {
   return (
-    <footer data-testid="site-footer" className="relative border-t border-white/5 pt-16 pb-28 md:pb-14 bg-ink">
-      <div className="max-w-[1400px] mx-auto px-5 md:px-10">
+    <footer data-testid="site-footer" className="bg-ink text-white pt-16 pb-28 md:pb-12">
+      <div className="max-w-[1280px] mx-auto px-5 md:px-10">
         <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-4">
-            <img src={LOGO_LOCKUP} alt="Halt & Charge" className="w-52 h-auto" />
-            <p className="text-sm text-white/55 mt-6 max-w-xs">{IDENTITY}</p>
-            <p className="font-mono text-[10px] tracking-[0.32em] text-neon mt-3 uppercase">{TAGLINE}</p>
-            <SocialLinks location="footer" className="mt-6" />
+            <img src={LOGO_LOCKUP} alt="Halt & Charge" className="w-48 h-auto" />
+            <p className="text-base text-white/80 mt-6 max-w-xs leading-relaxed">
+              {IDENTITY}. We set up and run EV charging stations {SERVICE_FOCUS.replace("Across", "across")}.
+            </p>
+            <SocialLinks location="footer" tone="dark" className="mt-6" />
           </div>
 
-          <div className="lg:col-span-3">
-            <p className="font-mono text-[10px] tracking-[0.32em] text-white/45 mb-4">QUICK LINKS</p>
-            <ul className="space-y-2 text-sm text-white/70">
+          <nav className="lg:col-span-4" aria-label="Footer">
+            <p className="text-base font-medium text-white mb-4">Quick links</p>
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[15px] text-white/80">
               {FOOTER_LINKS.map((l) => (
                 <li key={l.to}>
                   <Link to={l.to} className="hover:text-neon transition">{l.label}</Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          <div className="lg:col-span-3">
-            <p className="font-mono text-[10px] tracking-[0.32em] text-white/45 mb-4">CONTACT</p>
-            <ul className="space-y-2 text-sm text-white/70">
-              <li>
-                Phone / WhatsApp:{" "}
-                <a href={PHONE_TEL} onClick={() => trackEvent("click_to_call", { location: "footer" })} className="hover:text-neon transition">
-                  {PHONE_DISPLAY}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={whatsappLink()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackEvent("whatsapp_click", { location: "footer" })}
-                  className="hover:text-neon transition"
-                >
-                  Chat on WhatsApp
-                </a>
-              </li>
-              <li>
-                Website: <a href={SITE_URL} className="hover:text-neon transition">{WEBSITE}</a>
-              </li>
-              <li>Service focus: {SERVICE_FOCUS}</li>
-            </ul>
+          <div className="lg:col-span-2">
+            <p className="text-base font-medium text-white mb-4">Talk to us</p>
+            <a
+              href={PHONE_TEL}
+              onClick={() => trackEvent("click_to_call", { location: "footer" })}
+              className="flex items-center gap-2 text-[15px] text-white/80 hover:text-neon transition"
+            >
+              <Phone className="w-4 h-4 text-neon" /> {PHONE_DISPLAY}
+            </a>
+            <a
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent("whatsapp_click", { location: "footer" })}
+              className="mt-3 flex items-center gap-2 text-[15px] text-white/80 hover:text-neon transition"
+            >
+              <MessageCircle className="w-4 h-4 text-neon" /> Chat on WhatsApp
+            </a>
           </div>
 
           <div className="lg:col-span-2">
-            <p className="font-mono text-[10px] tracking-[0.32em] text-white/45 mb-4">LEGAL</p>
-            <ul className="space-y-2 text-sm text-white/70">
+            <p className="text-base font-medium text-white mb-4">Legal</p>
+            <ul className="space-y-2.5 text-[15px] text-white/80">
               {LEGAL_LINKS.map((l) => (
                 <li key={l.to}>
                   <Link to={l.to} className="hover:text-neon transition">{l.label}</Link>
@@ -66,25 +62,20 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-white/5" data-testid="footer-disclaimer">
-          <p className="font-mono text-[10px] tracking-[0.32em] text-white/45 mb-3">WEBSITE DISCLAIMER</p>
-          <div className="grid md:grid-cols-2 gap-4 text-xs text-white/45 leading-relaxed">
-            <p>
-              Information published on this website is for general informational purposes. Package prices, services,
-              technical specifications, inclusions and commercial terms are subject to the applicable quotation and agreement.
-            </p>
-            <p>
-              Charging station revenue and investment outcomes depend on site-specific conditions, utilization, electricity
-              costs, pricing and operating expenses. No fixed return is guaranteed unless expressly established in a valid
-              written agreement.
-            </p>
-          </div>
+        <div className="mt-12 pt-8 border-t border-white/10 grid md:grid-cols-2 gap-4 text-sm text-white/65 leading-relaxed" data-testid="footer-disclaimer">
+          <p>
+            Prices, services, specifications and inclusions shown on this website are for general information and are
+            confirmed in the applicable quotation and agreement.
+          </p>
+          <p>
+            Charging station earnings depend on the site, how often chargers are used, electricity costs, pricing and running
+            costs. No fixed return is guaranteed unless set out in a signed written agreement.
+          </p>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-3 font-mono text-[10px] tracking-[0.32em] text-white/35">
-          <span>© {new Date().getFullYear()} {BRAND.toUpperCase()} · ALL RIGHTS RESERVED</span>
-          <span>EV CHARGING INFRASTRUCTURE · {SERVICE_FOCUS.toUpperCase()}</span>
-        </div>
+        <p className="mt-8 pt-6 border-t border-white/10 text-sm text-white/60">
+          © {new Date().getFullYear()} {BRAND}. All rights reserved.
+        </p>
       </div>
     </footer>
   );

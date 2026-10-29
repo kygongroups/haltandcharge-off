@@ -1,5 +1,4 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { ScanSearch, HardHat, BadgeCheck, Car, Gauge, Clock, Zap, LayoutGrid, TrendingUp } from "lucide-react";
 import Seo from "@/components/site/Seo";
 import PageHero from "@/components/site/PageHero";
@@ -12,106 +11,95 @@ import EnquirySection from "@/components/site/EnquirySection";
 const phases = [
   {
     icon: ScanSearch,
-    title: "Assessment & Engineering",
-    items: ["Site assessment", "Charger placement and layout planning", "Power requirement assessment", "Electrical infrastructure planning", "Equipment selection"],
+    title: "Check and plan",
+    items: ["Site visit", "Where the chargers and parking will go", "How much power you need", "Electrical planning", "Choosing the right chargers"],
   },
   {
     icon: HardHat,
-    title: "Procurement & Implementation",
+    title: "Buy and install",
     items: [
-      "Charger procurement coordination",
-      "Electrical panel and cabling coordination",
-      "Civil works coordination, where included",
-      "Charger installation",
-      "Power connection coordination",
-      "Software integration",
+      "Buying the chargers",
+      "Electrical panel and cabling",
+      "Civil work, where included",
+      "Installing the chargers",
+      "Electricity connection work",
+      "Software set-up",
     ],
   },
   {
     icon: BadgeCheck,
-    title: "Testing & Handover",
-    items: ["Applicable installation checks", "Configuration and integration checks", "Commissioning coordination", "Documentation and handover"],
+    title: "Test and hand over",
+    items: ["Safety and installation checks", "Checking the software works", "Switching on (commissioning)", "Documents and handover"],
   },
 ];
 
 const factors = [
-  { icon: Car, label: "Vehicle type and compatibility" },
-  { icon: Gauge, label: "Expected daily utilization" },
-  { icon: Clock, label: "Charging time requirements" },
-  { icon: Zap, label: "Available sanctioned power" },
-  { icon: LayoutGrid, label: "Site layout" },
-  { icon: TrendingUp, label: "Budget and future expansion plans" },
+  { icon: Car, label: "Which vehicles will charge" },
+  { icon: Gauge, label: "How many will charge each day" },
+  { icon: Clock, label: "How quickly they need to charge" },
+  { icon: Zap, label: "Electricity available at the site" },
+  { icon: LayoutGrid, label: "Site layout and parking" },
+  { icon: TrendingUp, label: "Budget and future plans" },
 ];
 
 export default function EPC() {
   return (
     <>
       <Seo
-        title="EV Charger Installation & EPC Services | Halt & Charge"
-        description="Turnkey EV charger installation and EPC: site assessment, power planning, charger procurement, electrical and civil coordination, software integration, commissioning and handover."
+        title="EV Charger Installation | Halt & Charge"
+        description="Get EV chargers installed at your business or property. Halt & Charge plans, buys, installs, tests and hands over complete charging set-ups, including electricals and software."
       />
       <PageHero
         testid="epc-hero"
-        overline="Charger installation & EPC"
-        title="Professional EV Charger Installation and"
-        highlight="Infrastructure Development."
-        subtitle="A Coordinated Approach to Charging Infrastructure"
+        overline="Charger installation"
+        title="EV chargers installed at your site,"
+        highlight="start to finish."
         intro={[
-          "Halt & Charge supports businesses and property owners who want to install EV charging equipment as part of a commercial or operational project.",
-          "Whether you are developing a new charging facility or adding chargers to an existing property, we help evaluate the requirements and coordinate the agreed implementation scope.",
+          "Want chargers at your business, office or property? We plan the set-up, buy the equipment, handle the electrical work, install the chargers and hand everything over ready to use.",
+          "This is often called EPC: engineering, procurement and construction. In short, we take care of the whole job.",
         ]}
-        primary={{ label: "Request an EPC Consultation", to: "#enquiry", testid: "epc-hero-cta" }}
-        secondary={{ label: "Our EPC Services", to: "#services" }}
-        watermark="EPC"
+        primary={{ label: "Request an installation quote", to: "#enquiry", testid: "epc-hero-cta" }}
+        secondary={{ label: "What we do", to: "#services" }}
       />
 
-      <section id="services" className="relative py-24 md:py-32 border-t border-white/5 scroll-mt-20" data-testid="epc-services">
-        <div className="max-w-[1400px] mx-auto px-5 md:px-10">
-          <SectionHeader className="mb-14" overline="Our EPC services" title="Engineering, procurement &" highlight="commissioning." />
-          <div className="relative grid lg:grid-cols-3 gap-5">
-            <div className="hidden lg:block absolute top-[52px] left-[16%] right-[16%] h-px bg-gradient-to-r from-neon/0 via-neon/50 to-neon/0" />
+      <section id="services" className="scroll-mt-20 py-16 md:py-24" data-testid="epc-services">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <SectionHeader overline="What we do" title="Three stages," highlight="one team." />
+          <div className="mt-10 grid lg:grid-cols-3 gap-5">
             {phases.map((p, i) => (
-              <motion.div
-                key={p.title}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ delay: i * 0.12, duration: 0.7 }}
-                className="relative metallic-border bg-ink-900/80 backdrop-blur p-8 md:p-10"
-                data-testid={`epc-phase-${i}`}
-              >
-                <div className="flex items-center justify-between mb-8">
-                  <span className="w-14 h-14 flex items-center justify-center bg-neon/10 border border-neon/30">
-                    <p.icon className="w-6 h-6 text-neon" strokeWidth={1.4} />
+              <Reveal key={p.title} delay={i * 0.05} className="card p-7 md:p-8" data-testid={`epc-phase-${i}`}>
+                <div className="flex items-center justify-between mb-6">
+                  <span className="icon-tile">
+                    <p.icon className="w-6 h-6" strokeWidth={1.8} />
                   </span>
-                  <span className="font-mono text-[11px] tracking-[0.32em] text-white/40">PHASE 0{i + 1}</span>
+                  <span className="text-base font-medium text-fg-subtle">Stage {i + 1}</span>
                 </div>
-                <h3 className="font-display text-2xl font-semibold mb-6">{p.title}</h3>
+                <h3 className="text-2xl font-normal text-fg mb-5">{p.title}</h3>
                 <BulletList items={p.items} check />
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="relative py-24 md:py-32 border-t border-white/5" data-testid="epc-configurations">
-        <div className="max-w-[1400px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-12 items-start">
+      <section className="bg-soft py-16 md:py-24" data-testid="epc-configurations">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5">
             <SectionHeader
-              overline="Charging configurations"
-              title="AC charging and"
-              highlight="DC fast charging."
-              intro="We can assess suitable AC charging and DC fast charging configurations based on the factors that matter for your site."
+              overline="Which chargers?"
+              title="Slow (AC) or"
+              highlight="fast (DC) charging?"
+              intro="AC chargers are slower and cost less, which suits places where cars park for hours. DC fast chargers suit quick stops. We recommend the right mix based on:"
             />
-            <Note className="mt-8">The final charger rating and equipment configuration are determined after technical assessment.</Note>
+            <Note className="mt-6">The final charger size and set-up are confirmed after a site visit.</Note>
           </div>
           <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
             {factors.map((f, i) => (
-              <Reveal key={f.label} delay={(i % 2) * 0.08} className="flex items-center gap-4 p-5 metallic-border bg-ink-900/60">
-                <span className="w-11 h-11 flex-shrink-0 flex items-center justify-center bg-neon/10 border border-neon/30">
-                  <f.icon className="w-5 h-5 text-neon" strokeWidth={1.5} />
+              <Reveal key={f.label} delay={(i % 2) * 0.05} className="card flex items-center gap-4 p-5">
+                <span className="icon-tile">
+                  <f.icon className="w-6 h-6" strokeWidth={1.8} />
                 </span>
-                <span className="font-display text-base font-semibold">{f.label}</span>
+                <span className="text-base font-medium text-fg">{f.label}</span>
               </Reveal>
             ))}
           </div>
@@ -120,13 +108,13 @@ export default function EPC() {
 
       <EnquirySection
         testid="epc-enquiry"
-        overline="EPC proposal"
-        title="Request an"
-        highlight="EPC Proposal."
-        text="Tell us about the site, project scope, desired charger capacity, available power and expected implementation timeline. Our team will review your requirements and discuss the next steps."
-        formTitle="EPC consultation request"
+        overline="Installation quote"
+        title="Tell us about"
+        highlight="your project."
+        text="Share where the site is, what you'd like installed, how much power is available and when you'd like it done. We'll review it and call you to discuss the next steps."
+        formTitle="Installation enquiry"
         defaultType="epc"
-        submitLabel="Request an EPC Consultation"
+        submitLabel="Request an Installation Quote"
       />
     </>
   );

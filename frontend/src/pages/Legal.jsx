@@ -4,7 +4,7 @@ import Seo from "@/components/site/Seo";
 import PageHero from "@/components/site/PageHero";
 import { LEGAL_LINKS, PHONE_DISPLAY, PHONE_TEL, ROUTES } from "@/lib/site";
 
-const UPDATED = "28 October 2026";
+const UPDATED = "29 October 2026";
 
 const sections = [
   {
@@ -12,7 +12,7 @@ const sections = [
     title: "Privacy Policy",
     body: [
       "This policy explains how Halt & Charge uses the information you submit through this website.",
-      "What we collect: when you submit an enquiry, we collect the details you provide, such as your name, mobile number, email address, city or district, enquiry type, timeline and the requirements you describe. We also record the page you enquired from and, where available, the campaign or referral source that brought you to the website.",
+      "What we collect: when you submit an enquiry, we collect the details you provide, such as your name, mobile number, email address, city or district, enquiry type, timeline and the requirements you describe. For site enquiries this can include the type of property, plot size, electricity supply and the site location, including a map link or, only if you choose to share it, your device's current location. For driver enquiries this can include your vehicle and the locations where you need charging. We also record the page you enquired from and, where available, the campaign or referral source that brought you to the website.",
       "How we use it: we use these details to respond to your enquiry, contact you by phone, WhatsApp or email about that enquiry, prepare relevant information or proposals, and understand which of our services and campaigns are useful to visitors.",
       "Sharing: we do not sell your personal information. We may share it with service providers who help us operate the website, store enquiries or manage customer communication, and only for those purposes.",
       "Retention and your choices: we keep enquiry details for as long as needed to respond to and follow up on your enquiry, or as required by law. You can ask us to access, correct or delete your details by contacting us using the details below.",
@@ -65,30 +65,30 @@ export default function Legal() {
       <Seo title="Legal | Halt & Charge" description="Privacy Policy, Terms & Conditions, Cookie Policy, Franchise Disclaimer and Website Disclaimer for Halt & Charge." />
       <PageHero testid="legal-hero" overline="Legal" title="Policies &" highlight="Disclaimers." intro={[`Last updated: ${UPDATED}`]} />
 
-      <section className="relative pb-24 md:pb-36" data-testid="legal-content">
-        <div className="max-w-[1400px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-12">
+      <section className="py-16 md:py-24" data-testid="legal-content">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-10">
           <nav className="hidden lg:block lg:col-span-3" aria-label="Legal">
-            <div className="sticky top-32 space-y-1">
+            <div className="sticky top-28 space-y-1">
               {LEGAL_LINKS.map((l) => (
-                <a key={l.to} href={l.to.slice(l.to.indexOf("#"))} className="block py-2 text-sm text-white/55 hover:text-neon transition">
+                <a key={l.to} href={l.to.slice(l.to.indexOf("#"))} className="block py-2 text-base text-fg-muted hover:text-brand">
                   {l.label}
                 </a>
               ))}
             </div>
           </nav>
-          <div className="lg:col-span-9 max-w-3xl space-y-16">
+          <div className="lg:col-span-9 max-w-3xl space-y-14">
             {sections.map((s) => (
               <article key={s.id} id={s.id} className="scroll-mt-28" data-testid={`legal-${s.id}`}>
-                <h2 className="font-display text-2xl md:text-3xl font-semibold mb-6">{s.title}</h2>
-                <div className="space-y-4 text-white/65 leading-relaxed">
+                <h2 className="text-2xl md:text-3xl font-normal text-fg mb-5">{s.title}</h2>
+                <div className="space-y-4 text-base md:text-lg text-fg-muted leading-relaxed">
                   {s.body.map((p) => <p key={p}>{p}</p>)}
                 </div>
               </article>
             ))}
-            <p className="pt-8 border-t border-white/10 text-sm text-white/55">
+            <p className="pt-8 border-t border-line text-base text-fg-muted">
               Questions about these policies? Call or WhatsApp{" "}
-              <a href={PHONE_TEL} className="text-neon hover:underline">{PHONE_DISPLAY}</a> or{" "}
-              <Link to={ROUTES.contact} className="text-neon hover:underline">send us a message</Link>.
+              <a href={PHONE_TEL} className="font-medium text-brand underline">{PHONE_DISPLAY}</a> or{" "}
+              <Link to={ROUTES.contact} className="font-medium text-brand underline">send us a message</Link>.
             </p>
           </div>
         </div>

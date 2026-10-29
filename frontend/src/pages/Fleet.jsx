@@ -1,6 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { Truck, Building2, Warehouse, SquareParking, Building, Route, Car, CalendarClock, Zap, Clock, ArrowRight } from "lucide-react";
+import { Truck, Building2, Warehouse, SquareParking, Building, Route, Car, CalendarClock, Zap, Clock, ArrowRight, ArrowDown } from "lucide-react";
 import Seo from "@/components/site/Seo";
 import PageHero from "@/components/site/PageHero";
 import SectionHeader from "@/components/site/SectionHeader";
@@ -12,112 +11,100 @@ const audiences = [
   { icon: Truck, label: "Commercial fleet operators" },
   { icon: Building2, label: "Corporate offices" },
   { icon: Warehouse, label: "Logistics and delivery businesses" },
-  { icon: SquareParking, label: "Employee parking facilities" },
+  { icon: SquareParking, label: "Staff parking areas" },
   { icon: Building, label: "Commercial property operators" },
-  { icon: Route, label: "Institutions and businesses transitioning to electric mobility" },
+  { icon: Route, label: "Any business switching to electric vehicles" },
 ];
 
 const services = [
-  "Fleet charging requirement assessment",
-  "Depot and parking infrastructure planning",
-  "Charger selection and deployment",
-  "Electrical infrastructure coordination",
-  "Charging software integration",
-  "Operational monitoring and reporting, where supported",
-  "Maintenance and support services under agreed terms",
+  "Working out how much charging your fleet needs",
+  "Planning chargers at your depot or parking area",
+  "Choosing and installing the chargers",
+  "Electrical work and electricity connection",
+  "Charging software set-up",
+  "Usage reports and monitoring, where supported",
+  "Maintenance and support, as agreed",
 ];
 
 const inputs = [
-  { icon: Car, label: "Number and type of vehicles" },
-  { icon: Route, label: "Daily travel requirements" },
-  { icon: SquareParking, label: "Parking arrangements" },
-  { icon: Clock, label: "Charging windows" },
-  { icon: Zap, label: "Available electrical capacity" },
+  { icon: Car, label: "How many vehicles, and which types" },
+  { icon: Route, label: "How far they travel each day" },
+  { icon: SquareParking, label: "Where they park" },
+  { icon: Clock, label: "When they can charge" },
+  { icon: Zap, label: "Electricity available" },
 ];
 
 export default function Fleet() {
   return (
     <>
       <Seo
-        title="Fleet & Corporate EV Charging Solutions | Halt & Charge"
-        description="Charging infrastructure for commercial fleets, corporate offices, logistics businesses and employee parking — planned around your vehicles, schedules and electrical capacity."
+        title="Fleet & Office EV Charging | Halt & Charge"
+        description="EV charging for company fleets, delivery vehicles, offices and staff parking, planned around your vehicles, working hours and electricity supply."
       />
       <PageHero
         testid="fleet-hero"
-        overline="Fleet & corporate solutions"
-        title="Charging Infrastructure"
-        highlight="for Your Business."
-        subtitle="Plan Charging Around Your Operations"
+        overline="Fleet and office charging"
+        title="Charging for your"
+        highlight="business vehicles."
         intro={[
-          "Businesses operating electric vehicles need charging arrangements that fit their vehicle schedules, parking locations, operating hours and energy requirements.",
-          "Halt & Charge helps organizations evaluate charging infrastructure for fleets, workplaces, commercial properties and other business operations.",
+          "If your business runs electric vehicles, they need to be charged at the right place and time, without disrupting work.",
+          "We plan and install charging for fleets, offices and staff parking, built around how your vehicles are actually used.",
         ]}
-        primary={{ label: "Request a Fleet Consultation", to: "#enquiry", testid: "fleet-hero-cta" }}
-        secondary={{ label: "Our Approach", to: "#approach" }}
-        watermark="FLEET"
+        primary={{ label: "Request a fleet consultation", to: "#enquiry", testid: "fleet-hero-cta" }}
+        secondary={{ label: "How we plan it", to: "#approach" }}
       />
 
-      <section className="relative py-24 md:py-32 border-t border-white/5" data-testid="fleet-who">
-        <div className="max-w-[1400px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-12 items-start">
+      <section className="py-16 md:py-24" data-testid="fleet-who">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5">
-            <SectionHeader overline="Who we support" title="Built for" highlight="business operations." />
+            <SectionHeader overline="Who it's for" title="Built for" highlight="businesses." />
           </div>
           <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
             {audiences.map((a, i) => (
-              <Reveal key={a.label} delay={(i % 2) * 0.08} className="flex items-center gap-4 p-5 metallic-border bg-ink-900/60" data-testid={`fleet-audience-${i}`}>
-                <span className="w-11 h-11 flex-shrink-0 flex items-center justify-center bg-neon/10 border border-neon/30">
-                  <a.icon className="w-5 h-5 text-neon" strokeWidth={1.5} />
+              <Reveal key={a.label} delay={(i % 2) * 0.05} className="card flex items-center gap-4 p-5" data-testid={`fleet-audience-${i}`}>
+                <span className="icon-tile">
+                  <a.icon className="w-6 h-6" strokeWidth={1.8} />
                 </span>
-                <span className="font-display text-base font-semibold leading-snug">{a.label}</span>
+                <span className="text-base font-medium leading-snug text-fg">{a.label}</span>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="relative py-24 md:py-32 border-t border-white/5" data-testid="fleet-services">
-        <div className="max-w-[1400px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-12 items-center">
+      <section className="bg-soft py-16 md:py-24" data-testid="fleet-services">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5">
-            <SectionHeader overline="Our services" title="From assessment to" highlight="ongoing support." />
+            <SectionHeader overline="What we do" title="From planning to" highlight="ongoing support." />
           </div>
-          <Reveal className="lg:col-span-7 metallic-border bg-ink-900/70 p-7 md:p-10" delay={0.1}>
+          <Reveal className="lg:col-span-7 card p-6 md:p-9" delay={0.05}>
             <BulletList items={services} check />
           </Reveal>
         </div>
       </section>
 
-      <section id="approach" className="relative py-24 md:py-32 border-t border-white/5 scroll-mt-20" data-testid="fleet-approach">
-        <div className="max-w-[1400px] mx-auto px-5 md:px-10">
+      <section id="approach" className="scroll-mt-20 py-16 md:py-24" data-testid="fleet-approach">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
           <SectionHeader
-            className="mb-14"
-            overline="Our approach"
+            overline="How we plan it"
             title="We start with"
-            highlight="your operations."
-            intro={[
-              "We begin by understanding the number and type of vehicles, daily travel requirements, parking arrangements, charging windows and available electrical capacity.",
-              "Based on these details, we assess the appropriate charging configuration and infrastructure scope.",
-            ]}
+            highlight="how you work."
+            intro="We ask about your vehicles and routines first. Then we suggest the right chargers and set-up."
           />
-          <div className="grid lg:grid-cols-[1fr_auto_280px] gap-6 items-center">
+          <div className="mt-10 grid lg:grid-cols-[1fr_auto_280px] gap-5 items-center">
             <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
               {inputs.map((x, i) => (
-                <motion.div
-                  key={x.label}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ delay: i * 0.07, duration: 0.5 }}
-                  className="p-5 metallic-border bg-ink-900/60 flex flex-col gap-4 h-full"
-                >
-                  <x.icon className="w-5 h-5 text-neon" strokeWidth={1.5} />
-                  <span className="text-sm font-semibold leading-snug">{x.label}</span>
-                </motion.div>
+                <Reveal key={x.label} delay={i * 0.04} className="card p-5 flex flex-col gap-3 h-full">
+                  <x.icon className="w-6 h-6 text-brand" strokeWidth={1.8} />
+                  <span className="text-base font-medium leading-snug text-fg">{x.label}</span>
+                </Reveal>
               ))}
             </div>
-            <ArrowRight className="hidden lg:block w-6 h-6 text-neon mx-auto" />
-            <Reveal delay={0.35} className="p-6 bg-neon text-black">
-              <CalendarClock className="w-6 h-6 mb-4" />
-              <p className="font-display text-lg font-bold leading-snug">Charging configuration & infrastructure scope</p>
+            <ArrowRight className="hidden lg:block w-7 h-7 text-brand mx-auto" />
+            <ArrowDown className="lg:hidden w-7 h-7 text-brand mx-auto" />
+            <Reveal delay={0.2} className="rounded-2xl p-6 bg-brand text-white">
+              <CalendarClock className="w-7 h-7 mb-3" />
+              <p className="text-lg font-normal leading-snug">Your charging plan: the right chargers, in the right place</p>
             </Reveal>
           </div>
         </div>
@@ -126,9 +113,9 @@ export default function Fleet() {
       <EnquirySection
         testid="fleet-enquiry"
         overline="Fleet consultation"
-        title="Discuss Your Fleet"
-        highlight="Requirements."
-        text="Share your fleet size, vehicle types, operating pattern and intended project timeline."
+        title="Tell us about"
+        highlight="your fleet."
+        text="Share how many vehicles you have, what types, how they're used and when you'd like to start."
         formTitle="Fleet consultation request"
         defaultType="fleet"
         submitLabel="Request a Fleet Consultation"

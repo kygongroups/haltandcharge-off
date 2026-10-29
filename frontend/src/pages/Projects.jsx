@@ -1,106 +1,108 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { PlugZap, HardHat, FileText, MessagesSquare, MapPinned, CircleDashed, ArrowRight } from "lucide-react";
+import { PlugZap, FileText, MessagesSquare, MapPinned, Construction, ArrowRight, MapPin, Zap, Car } from "lucide-react";
 import Seo from "@/components/site/Seo";
 import PageHero from "@/components/site/PageHero";
 import SectionHeader from "@/components/site/SectionHeader";
 import FeatureCard from "@/components/site/FeatureCard";
 import Reveal from "@/components/site/Reveal";
 import CtaBand from "@/components/site/CtaBand";
+import StationMap from "@/components/site/StationMap";
 import { contactHref } from "@/lib/site";
+import { STATIONS, STATION_STATUS } from "@/lib/stations";
 
-const STATUS = {
-  operational: { label: "Operational", cls: "text-neon border-neon/40 bg-neon/10" },
-  development: { label: "Under Development", cls: "text-amber-300 border-amber-300/40 bg-amber-300/10" },
-  planned: { label: "Planned", cls: "text-white/70 border-white/20 bg-white/5" },
-};
-
-// Publish only verified, authorized projects. Shape:
-// { title, status: "operational" | "development" | "planned", summary, config, image?, location? }
-// Show `location` only for operational stations.
-const projects = [];
+// Stations come from lib/stations.js, which also drives the network maps. Publish only sites the client has approved.
+const projects = STATIONS;
 
 const showcase = [
-  { icon: PlugZap, title: "Completed Installations", desc: "Project scope, charger configuration, implementation details and verified photographs." },
-  { icon: HardHat, title: "Infrastructure Development", desc: "Approved projects currently undergoing implementation, clearly labelled as in progress." },
-  { icon: FileText, title: "Technical Case Studies", desc: "Project challenges, infrastructure requirements, decisions made and lessons learned." },
-  { icon: MessagesSquare, title: "Partner Success Stories", desc: "Verified experiences and feedback from customers and business partners, published with their permission." },
-  { icon: MapPinned, title: "Commissioned Charging Stations", desc: "Once stations are live, we will publish their verified location, available charging facilities, operating status and other relevant information." },
+  { icon: PlugZap, title: "Finished installations", desc: "What we built, which chargers were used, and real photos of the site." },
+  { icon: FileText, title: "Project stories", desc: "The challenges on each site, what we decided and what we learned." },
+  { icon: MessagesSquare, title: "Partner experiences", desc: "Real feedback from our customers and partners, shared with their permission." },
+  { icon: MapPinned, title: "Open charging stations", desc: "Once stations are open, their location, chargers and opening hours." },
 ];
 
 export default function Projects() {
   return (
     <>
       <Seo
-        title="Projects & Case Studies | Halt & Charge"
-        description="Verified EV charging infrastructure projects, installations and case studies by Halt & Charge, each labelled with its accurate status."
+        title="Projects | Halt & Charge"
+        description="EV charging projects and installations by Halt & Charge, each clearly labelled as open, being built or planned."
       />
       <PageHero
         testid="projects-hero"
-        overline="Projects & case studies"
-        title="Our Infrastructure"
-        highlight="Journey."
-        subtitle="Turning EV Charging Opportunities Into Real Infrastructure"
+        overline="Our projects"
+        title="Our work,"
+        highlight="shown honestly."
         intro={[
-          "This section showcases verified projects, installations and infrastructure developments undertaken by Halt & Charge.",
-          "Our objective is to demonstrate the work involved in developing charging infrastructure, from planning and implementation to commissioning.",
+          "The charging stations we're building and running, each with its real status. Photos and details are added as each station is finished.",
         ]}
-        watermark="PROJECTS"
       />
 
-      <section className="relative py-24 md:py-32 border-t border-white/5" data-testid="projects-list">
-        <div className="max-w-[1400px] mx-auto px-5 md:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
-            <SectionHeader overline="Project status" title="Every project," highlight="accurately labelled." />
+      <section className="py-16 md:py-24" data-testid="projects-list">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <SectionHeader overline="Project status" title="Every project," highlight="clearly labelled." />
             <div className="flex flex-wrap gap-2" data-testid="status-legend">
-              {Object.values(STATUS).map((s) => (
-                <span key={s.label} className={`font-mono text-[10px] uppercase px-3 py-2 border ${s.cls}`}>{s.label}</span>
+              {Object.values(STATION_STATUS).map((s) => (
+                <span key={s.label} className={`text-sm font-medium px-3 py-1.5 rounded-full border ${s.cls}`}>{s.label}</span>
               ))}
             </div>
           </div>
 
           {projects.length ? (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {projects.map((p, i) => (
-                <Reveal key={p.title} delay={(i % 3) * 0.08} className="metallic-border bg-ink-900/70 overflow-hidden" data-testid={`project-${i}`}>
-                  {p.image && <img src={p.image} alt={p.title} className="w-full aspect-[16/10] object-cover" loading="lazy" />}
-                  <div className="p-7">
-                    <span className={`inline-block font-mono text-[10px] uppercase px-3 py-1.5 border mb-5 ${STATUS[p.status].cls}`}>
-                      {STATUS[p.status].label}
-                    </span>
-                    <h3 className="font-display text-xl font-semibold mb-2">{p.title}</h3>
-                    {p.status === "operational" && p.location && <p className="text-sm text-neon mb-2">{p.location}</p>}
-                    <p className="text-sm text-white/60 leading-relaxed">{p.summary}</p>
-                    {p.config && <p className="mt-4 font-mono text-[11px] text-white/45">{p.config}</p>}
-                  </div>
-                </Reveal>
-              ))}
+            <div className="mt-10 grid lg:grid-cols-12 gap-6 items-start">
+              <ul className="lg:col-span-7 space-y-4">
+                {projects.map((p, i) => (
+                  <Reveal as="li" key={p.id} delay={i * 0.05} className="card p-6 md:p-7" data-testid={`project-${i}`}>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <h3 className="text-xl md:text-2xl font-normal text-fg">{p.name}</h3>
+                      <span className={`text-sm font-medium px-3 py-1 rounded-full border ${STATION_STATUS[p.status].cls}`}>
+                        {STATION_STATUS[p.status].label}
+                      </span>
+                    </div>
+                    <p className="mt-2 flex items-start gap-2 text-base text-fg-muted">
+                      <MapPin className="w-4 h-4 mt-1 text-brand flex-shrink-0" /> {p.place}
+                    </p>
+                    <p className="mt-4 text-base text-fg leading-relaxed">{p.summary}</p>
+                    <div className="mt-5 pt-5 border-t border-line flex flex-wrap gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-soft border border-line px-3 py-1 text-[15px] text-fg">
+                        <Zap className="w-4 h-4 text-brand" /> {p.power}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-soft border border-line px-3 py-1 text-[15px] text-fg">
+                        <Car className="w-4 h-4 text-brand" /> {p.bays} cars charge at once
+                      </span>
+                    </div>
+                  </Reveal>
+                ))}
+              </ul>
+              <Reveal className="lg:col-span-5 lg:sticky lg:top-28" delay={0.1}>
+                <StationMap showList={false} />
+              </Reveal>
             </div>
           ) : (
-            <Reveal className="relative metallic-border bg-ink-900/60 p-10 md:p-16 text-center overflow-hidden" data-testid="projects-empty">
-              <div className="absolute inset-0 bg-cyber-grid opacity-40" />
-              <div className="relative">
-                <CircleDashed className="w-12 h-12 text-neon mx-auto mb-6 animate-[spin_12s_linear_infinite]" strokeWidth={1.2} />
-                <h3 className="font-display text-2xl md:text-3xl font-semibold mb-4">Our first verified projects will be published here.</h3>
-                <p className="text-white/60 max-w-xl mx-auto leading-relaxed">
-                  We publish projects only once they are verified and authorized, each with an accurate status. Proposed
-                  locations are never listed as operating stations.
-                </p>
-                <Link to={contactHref("infrastructure")} className="btn-primary mt-8">
-                  Discuss Your Project <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
+            <Reveal className="mt-10 card p-8 md:p-14 text-center" data-testid="projects-empty">
+              <span className="icon-tile mx-auto">
+                <Construction className="w-6 h-6" />
+              </span>
+              <h3 className="mt-5 text-2xl md:text-3xl font-normal text-fg">Our first projects will appear here soon.</h3>
+              <p className="mt-3 text-lg text-fg-muted max-w-xl mx-auto leading-relaxed">
+                We only show projects once they're verified and approved for publishing, each with its real status. We never
+                show a planned site as an open station.
+              </p>
+              <Link to={contactHref("infrastructure")} className="btn-primary mt-8">
+                Discuss your project <ArrowRight className="w-4 h-4" />
+              </Link>
             </Reveal>
           )}
         </div>
       </section>
 
-      <section className="relative py-24 md:py-32 border-t border-white/5" data-testid="projects-showcase">
-        <div className="max-w-[1400px] mx-auto px-5 md:px-10">
-          <SectionHeader className="mb-14" overline="What we will showcase" title="Evidence of" highlight="real infrastructure." />
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <section className="bg-soft py-16 md:py-24" data-testid="projects-showcase">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <SectionHeader overline="Coming to this page" title="What you'll" highlight="find here." />
+          <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
             {showcase.map((s, i) => (
-              <FeatureCard key={s.title} {...s} index={i} delay={(i % 3) * 0.08} testid={`showcase-${i}`} />
+              <FeatureCard key={s.title} {...s} delay={(i % 3) * 0.05} testid={`showcase-${i}`} />
             ))}
           </div>
         </div>
@@ -108,10 +110,9 @@ export default function Projects() {
 
       <CtaBand
         testid="projects-cta"
-        title={projects.length ? "Discuss a" : "Discuss Your"}
-        highlight={projects.length ? "Similar Project." : "Project."}
-        text="Planning a charging facility, an installation at your property or fleet infrastructure? Our team is ready to understand your requirements."
-        primary={{ label: projects.length ? "Discuss a Similar Project" : "Discuss Your Project", to: contactHref("infrastructure") }}
+        title={projects.length ? "Planning something similar?" : "Planning a charging project?"}
+        text="Whether it's a charging station, chargers at your property or fleet charging, our team is happy to talk it through."
+        primary={{ label: "Discuss your project", to: contactHref("infrastructure") }}
       />
     </>
   );

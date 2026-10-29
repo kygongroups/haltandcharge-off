@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import LoadingScreen from "@/components/LoadingScreen";
-import Navbar from "@/components/Navbar";
 import GridBackground from "@/components/GridBackground";
+import Navbar from "@/components/Navbar";
 import Footer from "@/components/sections/Footer";
 import ScrollManager from "@/components/site/ScrollManager";
 import StickyContact from "@/components/site/StickyContact";
@@ -15,6 +15,7 @@ import EPC from "@/pages/EPC";
 import Fleet from "@/pages/Fleet";
 import Projects from "@/pages/Projects";
 import Resources from "@/pages/Resources";
+import Drivers from "@/pages/Drivers";
 import Contact from "@/pages/Contact";
 import Legal from "@/pages/Legal";
 import NotFound from "@/pages/NotFound";
@@ -33,7 +34,7 @@ function Shell() {
   }, [loading]);
 
   return (
-    <div className="App relative bg-ink text-white min-h-screen overflow-x-hidden">
+    <div className="App relative bg-page text-fg min-h-screen overflow-x-hidden">
       <LoadingScreen show={loading} />
       <GridBackground />
       <ScrollManager />
@@ -50,6 +51,7 @@ function Shell() {
             <Route path={ROUTES.fleet} element={<Fleet />} />
             <Route path={ROUTES.projects} element={<Projects />} />
             <Route path={ROUTES.resources} element={<Resources />} />
+            <Route path={ROUTES.drivers} element={<Drivers />} />
             <Route path={ROUTES.contact} element={<Contact />} />
             <Route path={ROUTES.legal} element={<Legal />} />
             <Route path="*" element={<NotFound />} />
