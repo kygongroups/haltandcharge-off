@@ -23,6 +23,11 @@ if (config.enableHealthCheck) {
 }
 
 let webpackConfig = {
+  jest: {
+    configure: {
+      moduleNameMapper: { "^@/(.*)$": "<rootDir>/src/$1" },
+    },
+  },
   eslint: {
     configure: {
       extends: ["plugin:react-hooks/recommended"],
@@ -61,6 +66,19 @@ let webpackConfig = {
 };
 
 webpackConfig.devServer = (devServerConfig) => {
+  // ResizeObserver reports deferred notifications as window error events.
+  // Layout transitions and injected autofill UI can trigger these notifications;
+  // keep them in the console without covering the form with the dev overlay.
+  devServerConfig.client = {
+    ...devServerConfig.client,
+    overlay: {
+      ...((typeof devServerConfig.client?.overlay === "object" && devServerConfig.client.overlay) || {}),
+      runtimeErrors: (error) =>
+        error.message !== "ResizeObserver loop completed with undelivered notifications." &&
+        error.message !== "ResizeObserver loop limit exceeded",
+    },
+  };
+
   // Add health check endpoints if enabled
   if (config.enableHealthCheck && setupHealthEndpoints && healthPluginInstance) {
     const originalSetupMiddlewares = devServerConfig.setupMiddlewares;

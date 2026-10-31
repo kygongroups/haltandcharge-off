@@ -1,6 +1,10 @@
-import { enquiryLabel } from "@/lib/site";
+import { enquiryLabel } from "./site";
 
 const API = process.env.REACT_APP_BACKEND_URL;
+const EMAILJS_SERVICE = process.env.REACT_APP_EMAILJS_SERVICE_ID;
+const EMAILJS_TEMPLATE = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
+const EMAILJS_PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
+const emailjsEnabled = Boolean(EMAILJS_SERVICE && EMAILJS_TEMPLATE && EMAILJS_PUBLIC_KEY);
 const ATTRIBUTION_KEY = "hc_attribution";
 const ATTRIBUTION_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid"];
 
@@ -32,9 +36,44 @@ function getAttribution() {
   }
 }
 
-export const leadsEnabled = Boolean(API);
+export const leadsEnabled = emailjsEnabled || Boolean(API);
+
+// EmailJS templates use flat parameters; optional fields stay empty so their
+// conditional sections are hidden. Only the public browser key is used here.
+export function enquiryToEmailParams(enquiry) {
+  return {
+    ...enquiry.details,
+    name: enquiry.full_name,
+    mobile: enquiry.mobile,
+    email: enquiry.email || "",
+    city: enquiry.city,
+    enquiry_type: enquiryLabel(enquiry.enquiry_type),
+    timeline: enquiry.timeline || "",
+    message: [enquiry.requirements, enquiry.details?.quick_check].filter(Boolean).join("\n\n"),
+    consent: enquiry.consent ? "Yes" : "No",
+    source_page: window.location.href,
+    submitted_at: new Date().toISOString(),
+    attribution: JSON.stringify(getAttribution()),
+  };
+}
 
 export async function submitEnquiry(enquiry) {
+  if (!enquiry.consent) throw new Error("Contact consent is required");
+  if (emailjsEnabled) {
+    const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        service_id: EMAILJS_SERVICE,
+        template_id: EMAILJS_TEMPLATE,
+        user_id: EMAILJS_PUBLIC_KEY,
+        template_params: enquiryToEmailParams(enquiry),
+      }),
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!res.ok) throw new Error(`Enquiry email failed (${res.status})`);
+    return { status: "sent" };
+  }
   if (!API) throw new Error("Enquiry endpoint is not configured");
   const res = await fetch(`${API}/api/enquiries`, {
     method: "POST",

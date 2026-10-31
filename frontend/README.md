@@ -68,3 +68,30 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+## Enquiry email testing (EmailJS)
+
+The shared enquiry form supports all eight enquiry types through one reusable
+EmailJS template. Local testing uses the ignored `frontend/.env.local`:
+
+```dotenv
+REACT_APP_EMAILJS_SERVICE_ID=your_service_id
+REACT_APP_EMAILJS_TEMPLATE_ID=template_halt_contact
+REACT_APP_EMAILJS_PUBLIC_KEY=your_public_key
+```
+
+Restart the dev server after changing these values. Only the EmailJS public key
+belongs in the frontend; never add a private key or dashboard access token.
+The payload follows the [EmailJS send API](https://www.emailjs.com/docs/rest-api/send/).
+
+When all three EmailJS values are present, submissions use EmailJS. Otherwise,
+`REACT_APP_BACKEND_URL` retains the existing backend submission flow. Failed
+submissions show the existing WhatsApp fallback. No automatic second-provider
+retry is made, to avoid duplicate enquiries after an uncertain delivery.
+
+Test `/contact` and the specialised forms with clearly marked dummy details.
+Confirm delivery in EmailJS Email History and in the template's configured
+recipient inbox. Email is optional; a submission with no visitor email should
+still send. The template controls recipients and CC. Local setup does not change
+the deployed website; production requires these same public configuration values
+in its build environment.
