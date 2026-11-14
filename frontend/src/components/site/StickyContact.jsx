@@ -10,7 +10,7 @@ export default function StickyContact() {
   return (
     <>
       {/* Mobile: persistent action bar */}
-      <div data-testid="mobile-action-bar" className="md:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-3 bg-white border-t border-line shadow-[0_-4px_16px_rgba(18,24,21,0.08)]">
+      <div data-testid="mobile-action-bar" className="md:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-3 bg-surface border-t border-line shadow-[0_-4px_16px_rgba(18,24,21,0.08)]">
         <a href={PHONE_TEL} onClick={() => trackEvent("click_to_call", { location: "mobile_bar" })} className="flex flex-col items-center gap-1 py-2.5 text-sm font-medium text-fg">
           <Phone className="w-5 h-5 text-brand" /> Call
         </a>
@@ -23,7 +23,7 @@ export default function StickyContact() {
         >
           <MessageCircle className="w-5 h-5 text-brand" /> WhatsApp
         </a>
-        <Link to={ROUTES.contact} className="flex flex-col items-center gap-1 py-2.5 text-sm font-medium bg-brand text-white">
+        <Link to={ROUTES.contact} className="flex flex-col items-center gap-1 py-2.5 text-sm font-medium bg-brand text-on-brand">
           <Send className="w-5 h-5" /> Enquire
         </Link>
       </div>
@@ -38,10 +38,10 @@ export default function StickyContact() {
         data-testid="floating-whatsapp"
         className="hidden md:flex fixed bottom-8 right-8 z-40 items-center gap-3 group"
       >
-        <span className="opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition text-sm font-medium px-3 py-2 rounded-lg bg-white border border-line text-fg shadow-md">
+        <span className="opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition text-sm font-medium px-3 py-2 rounded-lg bg-surface border border-line text-fg shadow-md">
           Chat on WhatsApp
         </span>
-        <span className="w-14 h-14 rounded-full bg-brand text-white flex items-center justify-center shadow-lg group-hover:bg-brand-dark transition">
+        <span className="w-14 h-14 rounded-full bg-brand text-on-brand flex items-center justify-center shadow-lg group-hover:bg-brand-dark transition">
           <MessageCircle className="w-6 h-6" />
         </span>
       </a>

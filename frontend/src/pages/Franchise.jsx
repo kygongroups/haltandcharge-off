@@ -113,8 +113,8 @@ export default function Franchise() {
             <div className="lg:col-span-7 p-7 md:p-10">
               <p className="text-lg font-normal text-fg mb-5">The standard package includes</p>
               <BulletList items={inclusions} columns={2} check />
-              <div className="mt-8 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-5" data-testid="package-important">
-                <TriangleAlert className="w-5 h-5 text-amber-700 flex-shrink-0 mt-0.5" />
+              <div className="mt-8 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 dark:border-amber-400/30 dark:bg-amber-400/10 p-5" data-testid="package-important">
+                <TriangleAlert className="w-5 h-5 text-amber-700 dark:text-amber-400 flex-shrink-0 mt-0.5" />
                 <p className="text-[15px] text-fg leading-relaxed">
                   <strong>Please note:</strong> your final quotation confirms GST, exactly what the electricity connection work
                   covers, any civil work or other items not included, the payment stages, maintenance terms and any extra costs
@@ -181,7 +181,7 @@ export default function Franchise() {
               <p className="text-base font-medium text-fg-subtle mb-4">Minus your costs</p>
               <div className="flex flex-wrap gap-2">
                 {costFactors.map((c) => (
-                  <span key={c} className="px-3 py-1.5 rounded-full border border-line bg-white text-[15px] text-fg">{c}</span>
+                  <span key={c} className="px-3 py-1.5 rounded-full border border-line bg-surface text-[15px] text-fg">{c}</span>
                 ))}
               </div>
             </Reveal>

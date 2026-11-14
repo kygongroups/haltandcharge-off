@@ -7,7 +7,7 @@ export default function Steps({ steps, testid = "step" }) {
     <ol className={`grid sm:grid-cols-2 ${cols} gap-4`}>
       {steps.map((s, i) => (
         <Reveal as="li" key={s.title} delay={i * 0.05} className="card p-6" data-testid={`${testid}-${i}`}>
-          <span className="w-10 h-10 mb-4 flex items-center justify-center rounded-full bg-brand text-white font-medium">
+          <span className="w-10 h-10 mb-4 flex items-center justify-center rounded-full bg-brand text-on-brand font-medium">
             {i + 1}
           </span>
           <h3 className="text-lg font-normal text-fg mb-2">{s.title}</h3>

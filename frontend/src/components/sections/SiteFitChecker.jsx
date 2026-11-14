@@ -38,7 +38,7 @@ function Option({ q, option, selected, onPick }) {
       onClick={() => onPick(option.value)}
       data-testid={`fit-${q.key}-${option.value}`}
       className={`group w-full h-full flex items-center gap-3 rounded-xl border-[1.5px] px-4 py-3.5 text-left text-base text-fg transition ${
-        selected ? "border-brand bg-brand-light" : "border-line bg-white hover:border-fg-subtle hover:bg-page"
+        selected ? "border-brand bg-brand-light" : "border-line bg-surface hover:border-fg-subtle hover:bg-page"
       }`}
     >
       {Icon && <Icon className={`w-5 h-5 flex-shrink-0 ${selected ? "text-brand" : "text-fg-muted group-hover:text-fg"}`} />}
@@ -48,9 +48,9 @@ function Option({ q, option, selected, onPick }) {
       </span>
       <span
         aria-hidden="true"
-        className={`w-5 h-5 rounded-full border-[1.5px] flex-shrink-0 flex items-center justify-center transition ${selected ? "border-brand bg-brand" : "border-[#C7C7C7] bg-white"}`}
+        className={`w-5 h-5 rounded-full border-[1.5px] flex-shrink-0 flex items-center justify-center transition ${selected ? "border-brand bg-brand" : "border-line-hover bg-surface"}`}
       >
-        {selected && <span className="w-2 h-2 rounded-full bg-white" />}
+        {selected && <span className="w-2 h-2 rounded-full bg-on-brand" />}
       </span>
     </button>
   );

@@ -102,7 +102,7 @@ export default function Fleet() {
             </div>
             <ArrowRight className="hidden lg:block w-7 h-7 text-brand mx-auto" />
             <ArrowDown className="lg:hidden w-7 h-7 text-brand mx-auto" />
-            <Reveal delay={0.2} className="rounded-2xl p-6 bg-brand text-white">
+            <Reveal delay={0.2} className="rounded-2xl p-6 bg-brand text-on-brand">
               <CalendarClock className="w-7 h-7 mb-3" />
               <p className="text-lg font-normal leading-snug">Your charging plan: the right chargers, in the right place</p>
             </Reveal>

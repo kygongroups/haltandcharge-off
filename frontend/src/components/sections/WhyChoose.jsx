@@ -56,7 +56,7 @@ export default function WhyChoose() {
             <ul className="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-5">
               {US.map((text) => (
                 <li key={text} className="flex items-start gap-3">
-                  <span className="mt-0.5 w-6 h-6 rounded-full bg-brand text-white flex items-center justify-center flex-shrink-0">
+                  <span className="mt-0.5 w-6 h-6 rounded-full bg-brand text-on-brand flex items-center justify-center flex-shrink-0">
                     <Check className="w-3.5 h-3.5" strokeWidth={3} />
                   </span>
                   <span className="text-base text-fg leading-snug">{text}</span>

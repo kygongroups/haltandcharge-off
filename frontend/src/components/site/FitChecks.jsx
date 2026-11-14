@@ -3,7 +3,7 @@ import { CircleCheck, CircleAlert, CircleHelp } from "lucide-react";
 
 const STATUS = {
   good: { Icon: CircleCheck, icon: "text-brand", pill: "bg-brand-light text-brand-dark", word: "Looks good" },
-  check: { Icon: CircleAlert, icon: "text-amber-600", pill: "bg-amber-50 text-amber-800", word: "To check" },
+  check: { Icon: CircleAlert, icon: "text-amber-600 dark:text-amber-400", pill: "bg-amber-50 text-amber-800 dark:bg-amber-400/10 dark:text-amber-300", word: "To check" },
   unknown: { Icon: CircleHelp, icon: "text-fg-subtle", pill: "bg-soft text-fg-muted", word: "Need info" },
 };
 

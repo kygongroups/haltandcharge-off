@@ -38,7 +38,7 @@ function SampleDashboard() {
     <div className="card p-5 md:p-7 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.25)]" aria-label="Example partner dashboard with sample data" data-testid="sample-dashboard">
       <div className="flex items-center justify-between gap-3 pb-4 border-b border-line">
         <p className="text-base font-medium text-fg">Partner dashboard</p>
-        <span className="text-sm font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-800">Example screen · sample data</span>
+        <span className="text-sm font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 dark:bg-amber-400/10 dark:text-amber-300">Example screen · sample data</span>
       </div>
 
       <div className="mt-5 grid grid-cols-3 gap-3">
@@ -57,8 +57,8 @@ function SampleDashboard() {
       <div className="mt-4 rounded-xl bg-soft p-3">
         <p className="text-sm text-fg-subtle mb-2">Sessions in the last 24 hours</p>
         <svg viewBox="0 0 400 90" preserveAspectRatio="none" className="w-full h-20" aria-hidden="true">
-          <path d="M0,72 L40,58 L80,64 L120,42 L160,52 L200,30 L240,40 L280,22 L320,36 L360,16 L400,24 L400,90 L0,90 Z" fill="#CDEBDB" />
-          <path d="M0,72 L40,58 L80,64 L120,42 L160,52 L200,30 L240,40 L280,22 L320,36 L360,16 L400,24" fill="none" stroke="#0B7A3B" strokeWidth="3" vectorEffect="non-scaling-stroke" />
+          <path d="M0,72 L40,58 L80,64 L120,42 L160,52 L200,30 L240,40 L280,22 L320,36 L360,16 L400,24 L400,90 L0,90 Z" className="fill-brand-soft" />
+          <path d="M0,72 L40,58 L80,64 L120,42 L160,52 L200,30 L240,40 L280,22 L320,36 L360,16 L400,24" fill="none" className="stroke-brand" strokeWidth="3" vectorEffect="non-scaling-stroke" />
         </svg>
       </div>
 
@@ -100,7 +100,7 @@ export default function Technology({ id = "technology" }) {
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -inset-6 md:-inset-10 rounded-[32px]"
-              style={{ background: "radial-gradient(60% 60% at 50% 50%, rgba(11,122,59,0.08), rgba(11,122,59,0))" }}
+              style={{ background: "radial-gradient(60% 60% at 50% 50%, rgb(var(--brand) / 0.08), rgb(var(--brand) / 0))" }}
             />
             <div className="relative">
               <SampleDashboard />

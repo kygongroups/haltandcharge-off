@@ -27,12 +27,12 @@ function Pin({ station, active, onHover }) {
     >
       <span className={`absolute inset-0 -m-2 rounded-full ${style.ring} motion-safe:animate-ping`} aria-hidden="true" />
       <span
-        className={`relative block rounded-full border-[3px] border-white shadow-md transition-transform ${style.dot} ${active ? "w-5 h-5 scale-110" : "w-4 h-4"}`}
+        className={`relative block rounded-full border-[3px] border-surface shadow-md transition-transform ${style.dot} ${active ? "w-5 h-5 scale-110" : "w-4 h-4"}`}
         aria-hidden="true"
       />
       <span
         className={`absolute left-full top-1/2 -translate-y-1/2 ml-2 whitespace-nowrap rounded-md border px-2 py-0.5 text-[11px] sm:text-[13px] leading-tight shadow-sm transition-colors ${
-          active ? "border-fg bg-fg text-white" : "border-line bg-white text-fg"
+          active ? "border-fg bg-fg text-page" : "border-line bg-surface text-fg"
         }`}
         aria-hidden="true"
       >
@@ -59,12 +59,12 @@ export default function StationMap({ showList = true }) {
             role="img"
             aria-label={`Map of South India${summary ? ` with Halt & Charge stations: ${summary}` : ""}`}
           >
-            <g fill="#F8F8F8" stroke="#E5E5E5" strokeWidth="1" strokeLinejoin="round">
+            <g className="fill-soft stroke-line" strokeWidth="1" strokeLinejoin="round">
               {CONTEXT_STATES.map((d, i) => (
                 <path key={i} d={d} vectorEffect="non-scaling-stroke" />
               ))}
             </g>
-            <g fill="#E9F7EF" stroke="#0B7A3B" strokeOpacity="0.6" strokeWidth="1.2" strokeLinejoin="round">
+            <g className="fill-brand-light stroke-brand" strokeOpacity="0.6" strokeWidth="1.2" strokeLinejoin="round">
               {SOUTH_STATES.map((s) => (
                 <path key={s.id} d={s.d} vectorEffect="non-scaling-stroke" data-testid={`geo-state-${s.id}`} />
               ))}
@@ -89,7 +89,7 @@ export default function StationMap({ showList = true }) {
           ))}
         </div>
 
-        <div className="absolute left-4 top-4 flex flex-wrap gap-x-4 gap-y-1 rounded-lg border border-line bg-white/95 px-3 py-2 text-[13px] text-fg-muted" data-testid="station-map-legend">
+        <div className="absolute left-4 top-4 flex flex-wrap gap-x-4 gap-y-1 rounded-lg border border-line bg-surface/95 px-3 py-2 text-[13px] text-fg-muted" data-testid="station-map-legend">
           <span className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-brand" aria-hidden="true" /> Open
           </span>

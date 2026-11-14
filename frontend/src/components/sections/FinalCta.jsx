@@ -9,17 +9,17 @@ import { trackEvent } from "@/lib/analytics";
 export default function FinalCta() {
   return (
     <section data-testid="home-final-cta" className="max-w-[1280px] mx-auto px-5 md:px-10 pb-20 md:pb-28">
-      <Reveal className="relative overflow-hidden rounded-2xl border border-line bg-white px-6 py-16 md:px-12 md:py-24 text-center">
+      <Reveal className="relative overflow-hidden rounded-2xl border border-line bg-surface px-6 py-16 md:px-12 md:py-24 text-center">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
-          style={{ background: "radial-gradient(55% 70% at 50% 100%, rgba(11,122,59,0.10) 0%, rgba(11,122,59,0) 70%)" }}
+          style={{ background: "radial-gradient(55% 70% at 50% 100%, rgb(var(--brand) / 0.10) 0%, rgb(var(--brand) / 0) 70%)" }}
         />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-60"
           style={{
-            backgroundImage: "radial-gradient(#E5E5E5 1px, transparent 1px)",
+            backgroundImage: "radial-gradient(rgb(var(--line)) 1px, transparent 1px)",
             backgroundSize: "22px 22px",
             maskImage: "radial-gradient(60% 60% at 50% 50%, #000 0%, transparent 100%)",
             WebkitMaskImage: "radial-gradient(60% 60% at 50% 50%, #000 0%, transparent 100%)",

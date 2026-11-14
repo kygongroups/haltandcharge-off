@@ -183,7 +183,7 @@ export default function EnquiryForm({
                 NEXT_STEP[sent?.enquiry_type] || "We talk through the next steps with you.",
               ].map((step, i) => (
                 <li key={step} className="flex items-start gap-4 text-base text-fg">
-                  <span className="w-8 h-8 flex-shrink-0 flex items-center justify-center rounded-full bg-brand text-white font-medium text-sm">{i + 1}</span>
+                  <span className="w-8 h-8 flex-shrink-0 flex items-center justify-center rounded-full bg-brand text-on-brand font-medium text-sm">{i + 1}</span>
                   <span className="pt-1">{step}</span>
                 </li>
               ))}
@@ -237,7 +237,7 @@ export default function EnquiryForm({
           <motion.form key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onSubmit={onSubmit} data-testid={testid}>
             <h3 className="text-2xl font-normal text-fg">{title}</h3>
             <p className="mt-2 text-base text-fg-muted">
-              Takes about two minutes. Fields marked <span className="text-red-700 font-medium">*</span> are required.
+              Takes about two minutes. Fields marked <span className="text-red-700 dark:text-red-400 font-medium">*</span> are required.
             </p>
 
             <Group heading="Your details">
@@ -354,7 +354,7 @@ export default function EnquiryForm({
                 type="checkbox"
                 checked={form.consent}
                 onChange={(e) => setForm({ ...form, consent: e.target.checked })}
-                className="mt-0.5 w-5 h-5 flex-shrink-0 accent-[#0B7A3B]"
+                className="mt-0.5 w-5 h-5 flex-shrink-0 accent-brand"
                 data-testid="input-consent"
               />
               <span className="text-[15px] text-fg-muted leading-relaxed">
@@ -389,7 +389,7 @@ function Field({ id, label, required, optional, hint, children }) {
     <div>
       <label htmlFor={id} className="form-label">
         {label}
-        {required && <span className="text-red-700" aria-hidden> *</span>}
+        {required && <span className="text-red-700 dark:text-red-400" aria-hidden> *</span>}
         {optional && <span className="font-normal text-fg-subtle"> (optional)</span>}
       </label>
       {children}

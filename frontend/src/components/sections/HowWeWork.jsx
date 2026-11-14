@@ -46,7 +46,7 @@ export default function HowWeWork() {
 
           {steps.map((s, i) => (
             <Reveal as="li" key={s.title} delay={0.15 + i * 0.12} className="relative flex lg:flex-col gap-5 lg:gap-0 pb-10 lg:pb-0 last:pb-0" data-testid={`timeline-step-${i}`}>
-              <span className="relative z-10 w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full bg-brand text-white text-[15px] font-medium ring-[6px] ring-soft">
+              <span className="relative z-10 w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full bg-brand text-on-brand text-[15px] font-medium ring-[6px] ring-soft">
                 {i + 1}
               </span>
               <div className="lg:mt-6">
@@ -55,7 +55,7 @@ export default function HowWeWork() {
                   {s.title}
                 </h3>
                 <p className="mt-2 text-base text-fg-muted leading-relaxed">{s.desc}</p>
-                <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-sm text-fg">
+                <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-sm text-fg">
                   <span className="w-1.5 h-1.5 rounded-full bg-brand" aria-hidden="true" />
                   <span className="sr-only">You get: </span>
                   {s.result}

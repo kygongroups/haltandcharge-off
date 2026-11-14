@@ -5,6 +5,7 @@ import { Menu, X, ChevronDown, Phone, MessageCircle } from "lucide-react";
 import { LOGO_MARK, LOGO_WORDMARK, NAV_LINKS, ROUTES, PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import SocialLinks from "@/components/site/SocialLinks";
+import ThemeToggle from "@/components/site/ThemeToggle";
 
 const slug = (label) => label.toLowerCase().replace(/[^a-z]+/g, "-");
 
@@ -50,7 +51,7 @@ export default function Navbar() {
                   )}
                 </NavLink>
                 <div className="absolute left-1/2 -translate-x-1/2 top-full pt-5 opacity-0 invisible group-hover/menu:opacity-100 group-hover/menu:visible group-focus-within/menu:opacity-100 group-focus-within/menu:visible transition">
-                  <div className="w-72 rounded-xl bg-white border border-line shadow-xl p-2">
+                  <div className="w-72 rounded-xl bg-surface border border-line shadow-xl p-2">
                     {l.children.map((c) => (
                       <Link key={c.to} to={c.to} className="block px-4 py-3 rounded-lg hover:bg-soft transition" data-testid={`navbar-sublink-${slug(c.label)}`}>
                         <span className="block text-base font-medium text-fg">{c.label}</span>
@@ -73,7 +74,8 @@ export default function Navbar() {
           )}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <ThemeToggle />
           <Link to={ROUTES.contact} data-testid="navbar-cta" className="!hidden sm:!inline-flex btn-primary">
             Get a Consultation
           </Link>

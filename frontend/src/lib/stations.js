@@ -42,6 +42,6 @@ export const STATIONS = [
 
 export const STATION_STATUS = {
   operational: { label: "Open", cls: "text-brand-dark bg-brand-light border-brand-soft" },
-  development: { label: "Being built", cls: "text-amber-800 bg-amber-50 border-amber-200" },
+  development: { label: "Being built", cls: "text-amber-800 bg-amber-50 border-amber-200 dark:text-amber-300 dark:bg-amber-400/10 dark:border-amber-400/30" },
   planned: { label: "Planned", cls: "text-fg-muted bg-soft border-line" },
 };

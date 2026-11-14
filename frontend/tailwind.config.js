@@ -26,21 +26,31 @@ module.exports = {
           500: '#00FF66',
           600: '#00CC52',
         },
-        // Light reading surfaces in Supabase's neutral palette, with the site's own deep green. brand passes WCAG AA as text on page and soft.
+        // Reading surfaces. Values live in src/index.css as CSS variables, one set for light and one for dark,
+        // so every class below follows the theme toggle. brand passes WCAG AA as text on page and soft in both themes.
         brand: {
-          DEFAULT: '#0B7A3B',
-          dark: '#075C2C',
-          light: '#E9F7EF',
-          soft: '#CDEBDB',
+          DEFAULT: 'rgb(var(--brand) / <alpha-value>)',
+          dark: 'rgb(var(--brand-dark) / <alpha-value>)',
+          light: 'rgb(var(--brand-light) / <alpha-value>)',
+          soft: 'rgb(var(--brand-soft) / <alpha-value>)',
         },
+        // Text and icons sitting on a solid brand fill
+        'on-brand': 'rgb(var(--on-brand) / <alpha-value>)',
         fg: {
-          DEFAULT: '#171717',
-          muted: '#666666',
-          subtle: '#707070',
+          DEFAULT: 'rgb(var(--fg) / <alpha-value>)',
+          soft: 'rgb(var(--fg-soft) / <alpha-value>)',
+          muted: 'rgb(var(--fg-muted) / <alpha-value>)',
+          subtle: 'rgb(var(--fg-subtle) / <alpha-value>)',
         },
-        line: '#E5E5E5',
-        page: '#FCFCFC',
-        soft: '#F8F8F8',
+        line: {
+          DEFAULT: 'rgb(var(--line) / <alpha-value>)',
+          strong: 'rgb(var(--line-strong) / <alpha-value>)',
+          hover: 'rgb(var(--line-hover) / <alpha-value>)',
+        },
+        page: 'rgb(var(--page) / <alpha-value>)',
+        soft: 'rgb(var(--soft) / <alpha-value>)',
+        // Cards, menus and other raised panels (white in the light theme)
+        surface: 'rgb(var(--surface) / <alpha-value>)',
 
         // Shadcn passthrough
         background: 'hsl(var(--background))',

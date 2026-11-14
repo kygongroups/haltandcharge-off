@@ -4,6 +4,12 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#000000" />
+        <!-- Apply a saved dark-mode choice before the page paints, so it never flashes light first. Key matches src/hooks/useTheme.js. -->
+        <script>
+            try {
+                if (localStorage.getItem("hc-theme") === "dark") document.documentElement.classList.add("dark");
+            } catch (e) {}
+        </script>
         <meta name="description" content="Halt &amp; Charge helps businesses, entrepreneurs, property owners and fleet operators develop EV charging infrastructure across South India — from site feasibility and EPC to software integration and managed services." />
         <link rel="canonical" href="https://www.haltandcharge.com" />
         <meta property="og:type" content="website" />

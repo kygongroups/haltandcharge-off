@@ -62,14 +62,14 @@ export default function Hero() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-0 top-0 w-[70%] h-[720px]"
-        style={{ background: "radial-gradient(60% 60% at 20% 20%, rgba(11,122,59,0.07) 0%, rgba(11,122,59,0) 70%)" }}
+        style={{ background: "radial-gradient(60% 60% at 20% 20%, rgb(var(--brand) / 0.07) 0%, rgb(var(--brand) / 0) 70%)" }}
       />
 
       {/* Text on the left, the charger on the right */}
       <div className="relative max-w-[1280px] mx-auto px-5 md:px-10 lg:grid lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] lg:gap-10 lg:h-[clamp(560px,calc(100svh_-_140px),760px)]">
         <div className="flex flex-col justify-center pt-10 md:pt-14 lg:py-6">
           {/* Audience switch */}
-          <div role="tablist" aria-label="Who is this for?" className="self-start inline-flex flex-col sm:flex-row gap-1 p-1 rounded-xl border border-line bg-white shadow-sm" data-testid="hero-path-toggle">
+          <div role="tablist" aria-label="Who is this for?" className="self-start inline-flex flex-col sm:flex-row gap-1 p-1 rounded-xl border border-line bg-surface shadow-sm" data-testid="hero-path-toggle">
             {Object.entries(PATHS).map(([key, item]) => {
               const active = key === path;
               return (
@@ -128,7 +128,7 @@ export default function Hero() {
           <div
             aria-hidden="true"
             className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] max-w-[700px] aspect-square rounded-full"
-            style={{ background: "radial-gradient(closest-side, rgba(11,122,59,0.16), rgba(11,122,59,0.05) 60%, rgba(11,122,59,0) 100%)" }}
+            style={{ background: "radial-gradient(closest-side, rgb(var(--brand) / 0.16), rgb(var(--brand) / 0.05) 60%, rgb(var(--brand) / 0) 100%)" }}
           />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid place-items-center">
             {[0, 1.2, 2.4].map((delay) => (

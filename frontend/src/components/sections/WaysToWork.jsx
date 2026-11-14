@@ -60,7 +60,7 @@ export default function WaysToWork() {
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -left-24 -top-32 w-96 h-96 rounded-full"
-                style={{ background: "radial-gradient(closest-side, rgba(11,122,59,0.08), rgba(11,122,59,0))" }}
+                style={{ background: "radial-gradient(closest-side, rgb(var(--brand) / 0.08), rgb(var(--brand) / 0))" }}
               />
               <div className="relative">
                 <p className="text-[15px] font-medium text-brand">EV charging franchise</p>
