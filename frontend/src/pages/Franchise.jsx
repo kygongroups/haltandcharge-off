@@ -16,10 +16,10 @@ const inclusions = [
   "120 kW DC fast charger",
   "Charging canopy",
   "Electrical panel",
-  "Help with the electricity (EB) connection",
+  "Help with the EB connection",
   "Installation",
   "Charging software set-up",
-  "Two years of maintenance support, as offered",
+  "2-year maintenance support, as offered",
   "Some paid digital marketing in the first six months, as set out in the offer",
 ];
 
@@ -36,7 +36,7 @@ const hcProvides = [
   "The charger and infrastructure package",
   "Installation and switching on (commissioning)",
   "Charging software set-up",
-  "Maintenance support, as agreed",
+  "2-year maintenance support, as agreed",
   "Guidance on running the station",
   "Some digital marketing support, as set out in the offer",
 ];
@@ -65,7 +65,7 @@ export default function Franchise() {
     <>
       <Seo
         title="EV Charging Franchise | Halt & Charge"
-        description="Start your own EV charging station with Halt & Charge. Proposed 120 kW DC franchise package at ₹25 lakh, including charger, canopy, panel, installation and software. Subject to quotation and agreement."
+        description="Start your own EV charging station with Halt & Charge. ₹25 lakh 120 kW DC franchise investment, including charger, canopy, panel, EB connection, installation, software and 2-year maintenance support. Subject to quotation and agreement."
       />
       <PageHero
         testid="franchise-hero"
@@ -73,19 +73,19 @@ export default function Franchise() {
         title="Start your own EV charging station"
         highlight="with Halt & Charge."
         intro={[
-          "More people are driving electric, and they need places to charge. Our franchise gives you a ready package: the charger, canopy, installation, software and maintenance support. You don't need to be an expert.",
+          "More people are driving electric, and they need places to charge. Our franchise gives you a ready package: the charger, canopy, EB connection, installation, software and 2-year maintenance support. You don't need to be an expert.",
           "We help you check your site, explain the investment clearly, and support you after the station opens.",
         ]}
         primary={{ label: "Get the franchise information pack", to: "#enquiry", testid: "franchise-hero-cta" }}
         secondary={{ label: "See what's included", to: "#package" }}
         aside={
           <div className="card p-7 max-w-md lg:ml-auto">
-            <p className="text-base font-medium text-fg-subtle">Proposed franchise package</p>
+            <p className="text-base font-medium text-fg-subtle">Franchise Investment</p>
             <p className="mt-2 text-5xl md:text-6xl font-normal tracking-tight text-brand">₹25 Lakh</p>
             <div className="mt-6 pt-6 border-t border-line space-y-3 text-base text-fg">
               <p className="flex items-center gap-3"><Zap className="w-5 h-5 text-brand flex-shrink-0" /> 120 kW DC fast charger set-up</p>
-              <p className="flex items-center gap-3"><Check className="w-5 h-5 text-brand flex-shrink-0" /> Charger, canopy, panel and installation</p>
-              <p className="flex items-center gap-3"><Check className="w-5 h-5 text-brand flex-shrink-0" /> Software and maintenance support</p>
+              <p className="flex items-center gap-3"><Check className="w-5 h-5 text-brand flex-shrink-0" /> Charger, canopy, panel, EB connection and installation</p>
+              <p className="flex items-center gap-3"><Check className="w-5 h-5 text-brand flex-shrink-0" /> Software and 2-year maintenance support</p>
             </div>
             <p className="mt-6 text-sm text-fg-subtle leading-relaxed">Subject to the final quotation and agreement.</p>
           </div>
