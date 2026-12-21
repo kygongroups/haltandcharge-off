@@ -19,7 +19,7 @@ const FAQS = [
   },
   {
     q: "How much does it cost to start?",
-    a: "Our proposed franchise package for a 120 kW DC fast-charging station is ₹25 lakh. It covers the charger, canopy, electrical panel, installation and software set-up. The final price, GST and any work specific to your site, such as a transformer, are confirmed in your quotation and agreement.",
+    a: "Our franchise investment for a 120 kW DC fast-charging station is ₹25 lakh. It covers the charger, canopy, electrical panel, EB connection, installation, software set-up and 2-year maintenance support. The final price, GST and any work specific to your site, such as a transformer, are confirmed in your quotation and agreement.",
   },
   {
     q: "Do I need technical knowledge?",

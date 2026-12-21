@@ -16,13 +16,13 @@ const US = [
   "Supply and install the charger, canopy and panel",
   "Set up the charging software for payments and monitoring",
   "Test everything and switch the station on",
-  "Maintenance support and guidance after launch, as agreed",
+  "2-year maintenance support and guidance after launch, as agreed",
 ];
 
 const PROMISES = [
   { icon: FileSignature, title: "Clear costs, no surprises", desc: "Before work starts, we explain what's included, what isn't, who pays for what and what support you get." },
   { icon: ScanSearch, title: "Planned for your site", desc: "Every site is different. We look at your space, power supply, traffic and budget before suggesting anything." },
-  { icon: Handshake, title: "Support after launch", desc: "We stay with you after the station opens, with the maintenance and support agreed in your contract." },
+  { icon: Handshake, title: "Support after launch", desc: "We stay with you after the station opens, with 2-year maintenance support and guidance as agreed in your contract." },
 ];
 
 export default function WhyChoose() {

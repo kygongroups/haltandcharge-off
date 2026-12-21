@@ -16,10 +16,10 @@ const inclusions = [
   "120 kW DC fast charger",
   "Charging canopy",
   "Electrical panel",
-  "Help with the EB connection",
+  "EB connection",
   "Installation",
   "Charging software set-up",
-  "2-year maintenance support, as offered",
+  "2-year maintenance support",
   "Some paid digital marketing in the first six months, as set out in the offer",
 ];
 
@@ -99,11 +99,11 @@ export default function Franchise() {
 
           <Reveal className="mt-10 card overflow-hidden grid lg:grid-cols-12">
             <div className="lg:col-span-5 p-7 md:p-10 bg-brand-light border-b lg:border-b-0 lg:border-r border-line">
-              <p className="text-base font-medium text-brand-dark">Franchise package (proposed)</p>
+              <p className="text-base font-medium text-brand-dark">Franchise Investment</p>
               <p className="mt-2 text-6xl font-normal tracking-tight text-brand">₹25 Lakh</p>
               <p className="mt-3 text-lg font-normal text-fg">120 kW DC fast charger set-up</p>
               <p className="mt-5 text-base text-fg-muted leading-relaxed">
-                The proposed price for the standard 120 kW DC set-up. The final price is confirmed in your quotation and
+                The franchise investment for the standard 120 kW DC set-up. The final price is confirmed in your quotation and
                 agreement.
               </p>
               <a href="#enquiry" className="btn-primary mt-8 w-full" data-testid="package-cta">

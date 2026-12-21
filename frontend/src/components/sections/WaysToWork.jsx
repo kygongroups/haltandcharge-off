@@ -10,9 +10,10 @@ const FRANCHISE_INCLUDES = [
   "120 kW DC fast charger",
   "Charging canopy",
   "Electrical panel",
-  "Help with the EB connection",
+  "EB connection",
   "Installation",
   "Charging software set-up",
+  "2-year maintenance support",
 ];
 
 const PROPERTY_OPTIONS = [
@@ -84,7 +85,7 @@ export default function WaysToWork() {
               <div className="relative mt-8 lg:mt-0 rounded-xl border border-line bg-page p-5 md:p-7">
                 <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 pb-5 border-b border-line">
                   <div>
-                    <p className="text-sm text-fg-subtle">Proposed package</p>
+                    <p className="text-sm text-fg-subtle">Franchise Investment</p>
                     <p className="mt-1 text-5xl md:text-[56px] font-normal leading-none tracking-tight text-fg">
                       ₹25<span className="text-3xl md:text-4xl text-fg-muted"> lakh</span>
                     </p>
