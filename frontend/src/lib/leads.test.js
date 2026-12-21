@@ -10,7 +10,6 @@ function loadLeads(emailjs = true) {
   process.env.REACT_APP_EMAILJS_SERVICE_ID = emailjs ? "service_test" : "";
   process.env.REACT_APP_EMAILJS_TEMPLATE_ID = emailjs ? "template_test" : "";
   process.env.REACT_APP_EMAILJS_PUBLIC_KEY = emailjs ? "public_test" : "";
-  process.env.REACT_APP_BACKEND_URL = "https://backend.example";
   return require("./leads");
 }
 
@@ -42,18 +41,18 @@ test("accepts EmailJS plain-text success without trying to parse JSON", async ()
   expect(JSON.parse(request.body)).not.toHaveProperty("accessToken");
 });
 
-test("rejects failed delivery without retrying through the backend", async () => {
+test("rejects failed delivery without retrying", async () => {
   const { submitEnquiry } = loadLeads();
   fetch.mockResolvedValue({ ok: false, status: 422 });
   await expect(submitEnquiry(enquiry)).rejects.toThrow("422");
   expect(fetch).toHaveBeenCalledTimes(1);
 });
 
-test("preserves the backend transport when EmailJS is not configured", async () => {
-  const { submitEnquiry } = loadLeads(false);
-  fetch.mockResolvedValue({ ok: true, json: async () => ({ id: "test" }) });
-  await expect(submitEnquiry(enquiry)).resolves.toEqual({ id: "test" });
-  expect(fetch.mock.calls[0][0]).toBe("https://backend.example/api/enquiries");
+test("disables leads and rejects cleanly when EmailJS is not configured", async () => {
+  const { leadsEnabled, submitEnquiry } = loadLeads(false);
+  expect(leadsEnabled).toBe(false);
+  await expect(submitEnquiry(enquiry)).rejects.toThrow("EmailJS is not configured");
+  expect(fetch).not.toHaveBeenCalled();
 });
 
 test("does not send without consent", async () => {

@@ -1,6 +1,5 @@
 import { enquiryLabel } from "./site";
 
-const API = process.env.REACT_APP_BACKEND_URL;
 const EMAILJS_SERVICE = process.env.REACT_APP_EMAILJS_SERVICE_ID;
 const EMAILJS_TEMPLATE = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
 const EMAILJS_PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
@@ -36,7 +35,7 @@ function getAttribution() {
   }
 }
 
-export const leadsEnabled = emailjsEnabled || Boolean(API);
+export const leadsEnabled = emailjsEnabled;
 
 // EmailJS templates use flat parameters; optional fields stay empty so their
 // conditional sections are hidden. Only the public browser key is used here.
@@ -59,33 +58,20 @@ export function enquiryToEmailParams(enquiry) {
 
 export async function submitEnquiry(enquiry) {
   if (!enquiry.consent) throw new Error("Contact consent is required");
-  if (emailjsEnabled) {
-    const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        service_id: EMAILJS_SERVICE,
-        template_id: EMAILJS_TEMPLATE,
-        user_id: EMAILJS_PUBLIC_KEY,
-        template_params: enquiryToEmailParams(enquiry),
-      }),
-      signal: AbortSignal.timeout(20000),
-    });
-    if (!res.ok) throw new Error(`Enquiry email failed (${res.status})`);
-    return { status: "sent" };
-  }
-  if (!API) throw new Error("Enquiry endpoint is not configured");
-  const res = await fetch(`${API}/api/enquiries`, {
+  if (!emailjsEnabled) throw new Error("EmailJS is not configured");
+  const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      ...enquiry,
-      source_page: window.location.pathname,
-      attribution: getAttribution(),
+      service_id: EMAILJS_SERVICE,
+      template_id: EMAILJS_TEMPLATE,
+      user_id: EMAILJS_PUBLIC_KEY,
+      template_params: enquiryToEmailParams(enquiry),
     }),
+    signal: AbortSignal.timeout(20000),
   });
-  if (!res.ok) throw new Error(`Enquiry submission failed (${res.status})`);
-  return res.json();
+  if (!res.ok) throw new Error(`Enquiry email failed (${res.status})`);
+  return { status: "sent" };
 }
 
 export function enquiryToWhatsappText(enquiry, detailLabels = {}) {

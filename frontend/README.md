@@ -84,10 +84,10 @@ Restart the dev server after changing these values. Only the EmailJS public key
 belongs in the frontend; never add a private key or dashboard access token.
 The payload follows the [EmailJS send API](https://www.emailjs.com/docs/rest-api/send/).
 
-When all three EmailJS values are present, submissions use EmailJS. Otherwise,
-`REACT_APP_BACKEND_URL` retains the existing backend submission flow. Failed
-submissions show the existing WhatsApp fallback. No automatic second-provider
-retry is made, to avoid duplicate enquiries after an uncertain delivery.
+When all three EmailJS values are present, submissions use EmailJS directly from
+the frontend. When EmailJS is not configured or a delivery fails, submissions
+show the existing WhatsApp and phone fallback. No automatic retry is made, to
+avoid duplicate enquiries after an uncertain delivery.
 
 Test `/contact` and the specialised forms with clearly marked dummy details.
 Confirm delivery in EmailJS Email History and in the template's configured
