@@ -1,8 +1,8 @@
 import { enquiryLabel } from "./site";
 
-const EMAILJS_SERVICE = process.env.REACT_APP_EMAILJS_SERVICE_ID;
-const EMAILJS_TEMPLATE = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
-const EMAILJS_PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
+const EMAILJS_SERVICE = process.env.REACT_APP_EMAILJS_SERVICE_ID ?? "service_0akqlpg";
+const EMAILJS_TEMPLATE = process.env.REACT_APP_EMAILJS_TEMPLATE_ID ?? "template_94wpp66";
+const EMAILJS_PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY ?? "olvAP-AtSd2fP66Qq";
 const emailjsEnabled = Boolean(EMAILJS_SERVICE && EMAILJS_TEMPLATE && EMAILJS_PUBLIC_KEY);
 const ATTRIBUTION_KEY = "hc_attribution";
 const ATTRIBUTION_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid"];
