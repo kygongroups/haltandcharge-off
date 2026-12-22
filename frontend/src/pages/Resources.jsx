@@ -4,11 +4,12 @@ import { BookOpen, ArrowRight } from "lucide-react";
 import Seo from "@/components/site/Seo";
 import PageHero from "@/components/site/PageHero";
 import SectionHeader from "@/components/site/SectionHeader";
-import FAQ from "@/components/site/FAQ";
+import { FaqCategoryBlock } from "@/components/site/FaqSection";
 import Note from "@/components/site/Note";
 import Reveal from "@/components/site/Reveal";
 import CtaBand from "@/components/site/CtaBand";
 import { ROUTES, contactHref } from "@/lib/site";
+import { ALL_FAQS, FAQ_CATEGORIES } from "@/lib/faqs";
 
 const guides = [
   "How to start an EV charging franchise: a practical guide",
@@ -23,41 +24,37 @@ const guides = [
   "How charging software helps run a station",
 ];
 
-const faqs = [
-  { q: "What does Halt & Charge do?", a: "We build EV charging stations and install chargers for businesses and partners, and help run them once they're open." },
-  { q: "Do you handle the full installation?", a: "Yes. We handle the agreed work, including the chargers, electrical work and switching everything on." },
-  { q: "Can you help me find a good location?", a: "We can check locations you have in mind and tell you how suitable they are. We can't guarantee how well a site will do commercially." },
-  { q: "Do you set up the charging software?", a: "Yes. We set up compatible chargers with the charging software, as agreed in your package." },
-  { q: "Do you provide maintenance?", a: "Yes, according to your package, the warranty and your service agreement." },
-  { q: "Where do you work?", a: "Across South India. Whether we can take on a particular project depends on the site and the commercial details." },
-];
-
-const links = [
-  { label: "Electricity and transformer questions", to: `${ROUTES.franchise}#power` },
-  { label: "Franchise questions", to: `${ROUTES.franchise}#faqs` },
-  { label: "Questions from EV drivers", to: ROUTES.drivers },
-];
-
 export default function Resources() {
   return (
     <>
       <Seo
         title="EV Charging Guides & FAQs | Halt & Charge"
-        description="Simple answers about EV charging franchises, AC and DC chargers, choosing a site, electricity connections, costs and charging software."
+        description="Simple answers about EV charging franchises, Home AC EV chargers (B2C), DC fast chargers and commercial EV infrastructure (B2B), electricity connections and charging software."
+        faqItems={ALL_FAQS}
       />
       <PageHero
         testid="resources-hero"
         overline="Guides and FAQs"
         title="EV charging,"
         highlight="explained simply."
-        intro={["Straightforward answers for landowners, business owners and investors who want to understand EV charging before making a decision."]}
+        intro={["Straightforward answers for EV drivers, homeowners, landowners, business owners and investors who want to understand AC and DC EV charging before making a decision."]}
         primary={{ label: "Read the FAQs", to: "#faqs" }}
       />
 
       <section id="faqs" className="scroll-mt-20 py-16 md:py-24" data-testid="resources-faqs">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-4">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-4 lg:sticky lg:top-28">
             <SectionHeader overline="FAQs" title="Common" highlight="questions." />
+            <p className="mt-6 text-base font-medium text-fg">FAQ categories</p>
+            <ul className="mt-3 space-y-2.5 border-l-2 border-line pl-4">
+              {FAQ_CATEGORIES.map((cat) => (
+                <li key={cat.id}>
+                  <a href={`#${cat.id}`} className="text-base font-medium text-fg-muted hover:text-brand">
+                    {cat.number}. {cat.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
             <p className="mt-8 text-base font-medium text-fg">More answers</p>
             <ul className="mt-3 space-y-3">
               {links.map((l) => (
@@ -69,8 +66,10 @@ export default function Resources() {
               ))}
             </ul>
           </div>
-          <div className="lg:col-span-8">
-            <FAQ items={faqs} testid="general-faq" />
+          <div className="lg:col-span-8 space-y-14">
+            {FAQ_CATEGORIES.map((cat) => (
+              <FaqCategoryBlock key={cat.id} {...cat} testid={`resources-${cat.id}`} />
+            ))}
           </div>
         </div>
       </section>

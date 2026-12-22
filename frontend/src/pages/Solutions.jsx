@@ -7,8 +7,10 @@ import BulletList from "@/components/site/BulletList";
 import Note from "@/components/site/Note";
 import Reveal from "@/components/site/Reveal";
 import CtaBand from "@/components/site/CtaBand";
+import FaqSection from "@/components/site/FaqSection";
 import Technology from "@/components/sections/Technology";
 import { ROUTES, contactHref } from "@/lib/site";
+import { ALL_FAQS, FAQ_CATEGORIES } from "@/lib/faqs";
 
 const solutions = [
   {
@@ -104,6 +106,7 @@ export default function Solutions() {
       <Seo
         title="Our Services | EV Charging Station Development | Halt & Charge"
         description="Site check, electrical work and grid connection, charger supply, installation, charging software, testing and maintenance, all handled by Halt & Charge."
+        faqItems={ALL_FAQS}
       />
       <PageHero
         testid="solutions-hero"
@@ -155,6 +158,15 @@ export default function Solutions() {
       <div className="bg-soft">
         <Technology />
       </div>
+
+      <FaqSection
+        testid="solutions-faqs"
+        overline="Service FAQs"
+        title="Home AC & DC fast charging"
+        highlight="questions."
+        intro="Answers on residential Home AC EV chargers as well as commercial DC fast chargers, EPC installation, EB connections, and managed charging software."
+        categories={FAQ_CATEGORIES}
+      />
 
       <CtaBand
         testid="solutions-cta"

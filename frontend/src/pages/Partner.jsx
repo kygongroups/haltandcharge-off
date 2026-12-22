@@ -6,8 +6,10 @@ import SectionHeader from "@/components/site/SectionHeader";
 import FeatureCard from "@/components/site/FeatureCard";
 import Note from "@/components/site/Note";
 import Reveal from "@/components/site/Reveal";
+import FaqSection from "@/components/site/FaqSection";
 import EnquirySection from "@/components/site/EnquirySection";
-import PowerGuide from "@/components/sections/PowerGuide";
+import PowerGuide, { POWER_FAQS } from "@/components/sections/PowerGuide";
+import { DC_FAST_B2B_FAQS, FAQ_CATEGORIES } from "@/lib/faqs";
 
 const partners = [
   { icon: LandPlot, label: "Landowners" },
@@ -44,6 +46,7 @@ export default function Partner() {
       <Seo
         title="Partner With Us | Use Your Property for EV Charging | Halt & Charge"
         description="Own land, a hotel, restaurant, fuel station or commercial property? Register it with Halt & Charge to find out if it suits an EV charging station."
+        faqItems={[...DC_FAST_B2B_FAQS, ...POWER_FAQS]}
       />
       <PageHero
         testid="partner-hero"
@@ -114,6 +117,15 @@ export default function Partner() {
       <div className="bg-soft">
         <PowerGuide />
       </div>
+
+      <FaqSection
+        testid="partner-faqs"
+        overline="Partner & Infrastructure FAQs"
+        title="DC Fast Chargers & Partnership"
+        highlight="questions."
+        categories={[FAQ_CATEGORIES[1]]}
+        enquireToOverride="#enquiry"
+      />
 
       <EnquirySection
         testid="partner-enquiry"

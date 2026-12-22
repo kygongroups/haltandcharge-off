@@ -6,7 +6,9 @@ import SectionHeader from "@/components/site/SectionHeader";
 import BulletList from "@/components/site/BulletList";
 import Note from "@/components/site/Note";
 import Reveal from "@/components/site/Reveal";
+import FaqSection from "@/components/site/FaqSection";
 import EnquirySection from "@/components/site/EnquirySection";
+import { DC_FAST_B2B_FAQS, FAQ_CATEGORIES } from "@/lib/faqs";
 
 const phases = [
   {
@@ -48,6 +50,7 @@ export default function EPC() {
       <Seo
         title="EV Charger Installation | Halt & Charge"
         description="Get EV chargers installed at your business or property. Halt & Charge plans, buys, installs, tests and hands over complete charging set-ups, including electricals and software."
+        faqItems={DC_FAST_B2B_FAQS}
       />
       <PageHero
         testid="epc-hero"
@@ -105,6 +108,15 @@ export default function EPC() {
           </div>
         </div>
       </section>
+
+      <FaqSection
+        testid="epc-faqs"
+        overline="EPC & Infrastructure FAQs"
+        title="DC Fast Chargers & EPC"
+        highlight="questions."
+        categories={[FAQ_CATEGORIES[1]]}
+        enquireToOverride="#enquiry"
+      />
 
       <EnquirySection
         testid="epc-enquiry"

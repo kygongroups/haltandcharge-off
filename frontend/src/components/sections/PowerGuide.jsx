@@ -13,7 +13,7 @@ const STEPS = [
   { title: "Inspection and switch-on", desc: "The work is inspected and approved as required, the EB releases the connection, and we test and switch on the charger." },
 ];
 
-const FAQS = [
+export const POWER_FAQS = [
   {
     q: "Do I need a new transformer?",
     a: "Not always. It depends on how much spare capacity your current supply has. A 120 kW fast charger needs about 150 kVA. Sites that need more than the local low-tension (LT) limit usually need a high-tension (HT) connection with their own transformer. The limit differs from state to state, and we check it on the site visit.",
@@ -56,7 +56,7 @@ export default function PowerGuide() {
             <Note className="mt-5">General guidance only. Rules, limits and timelines differ by state and electricity board.</Note>
           </div>
           <div className="lg:col-span-8">
-            <FAQ items={FAQS} testid="power-faq" />
+            <FAQ items={POWER_FAQS} testid="power-faq" />
           </div>
         </div>
       </div>

@@ -6,9 +6,10 @@ import SectionHeader from "@/components/site/SectionHeader";
 import FeatureCard from "@/components/site/FeatureCard";
 import StationMap from "@/components/site/StationMap";
 import Steps from "@/components/site/Steps";
-import FAQ from "@/components/site/FAQ";
+import { FaqCategoryBlock } from "@/components/site/FaqSection";
 import Note from "@/components/site/Note";
 import EnquirySection from "@/components/site/EnquirySection";
+import { HOME_AC_B2C_FAQS, FAQ_CATEGORIES } from "@/lib/faqs";
 
 const connectors = [
   {
@@ -63,7 +64,8 @@ export default function Drivers() {
     <>
       <Seo
         title="EV Charging for Drivers | Halt & Charge"
-        description="Halt & Charge EV charging stations are coming to South India. See which connector your car uses, how charging works, and get notified when a station opens near you."
+        description="Halt & Charge EV charging stations are coming to South India. See which connector your car uses, how charging works, Home AC EV charger FAQs, and get notified when a station opens near you."
+        faqItems={[...HOME_AC_B2C_FAQS, ...faqs]}
       />
       <PageHero
         testid="drivers-hero"
@@ -127,14 +129,29 @@ export default function Drivers() {
         </div>
       </section>
 
-      <section className="bg-soft py-16 md:py-24" data-testid="drivers-faqs">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-4">
-            <SectionHeader overline="Questions" title="Driver" highlight="FAQs." />
-            <Note className="mt-6">We only list stations that are open and working.</Note>
+      <section id="faqs" className="bg-soft scroll-mt-20 py-16 md:py-24" data-testid="drivers-faqs">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-4 lg:sticky lg:top-28">
+            <SectionHeader overline="Questions" title="Home AC & Driver" highlight="FAQs." />
+            <Note className="mt-6">We only list public stations that are open and working.</Note>
           </div>
-          <div className="lg:col-span-8">
-            <FAQ items={faqs} testid="drivers-faq" />
+          <div className="lg:col-span-8 space-y-12">
+            <FaqCategoryBlock
+              {...FAQ_CATEGORIES[0]}
+              ctaBg="bg-page"
+              testid="drivers-b2c-faq"
+            />
+            <FaqCategoryBlock
+              id="driver-station-faqs"
+              badge="Public Stations • Driver Updates"
+              title="Public Station & App FAQs"
+              items={faqs}
+              ctaPrompt="Want to suggest a public charger location or get station alerts?"
+              enquireLabel="Enquire Now"
+              enquireTo="#notify"
+              ctaBg="bg-page"
+              testid="drivers-faq"
+            />
           </div>
         </div>
       </section>

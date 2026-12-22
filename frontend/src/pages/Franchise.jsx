@@ -7,10 +7,11 @@ import BulletList from "@/components/site/BulletList";
 import Note from "@/components/site/Note";
 import Reveal from "@/components/site/Reveal";
 import Steps from "@/components/site/Steps";
-import FAQ from "@/components/site/FAQ";
+import { FaqCategoryBlock } from "@/components/site/FaqSection";
 import EnquirySection from "@/components/site/EnquirySection";
 import HubBlueprint from "@/components/sections/HubBlueprint";
-import PowerGuide from "@/components/sections/PowerGuide";
+import PowerGuide, { POWER_FAQS } from "@/components/sections/PowerGuide";
+import { DC_FAST_B2B_FAQS, FAQ_CATEGORIES } from "@/lib/faqs";
 
 const inclusions = [
   "120 kW DC fast charger",
@@ -66,6 +67,7 @@ export default function Franchise() {
       <Seo
         title="EV Charging Franchise | Halt & Charge"
         description="Start your own EV charging station with Halt & Charge. ₹25 lakh 120 kW DC franchise investment, including charger, canopy, panel, EB connection, installation, software and 2-year maintenance support. Subject to quotation and agreement."
+        faqItems={[...faqs, ...DC_FAST_B2B_FAQS, ...POWER_FAQS]}
       />
       <PageHero
         testid="franchise-hero"
@@ -210,12 +212,26 @@ export default function Franchise() {
 
       {/* FAQs */}
       <section id="faqs" className="scroll-mt-20 py-16 md:py-24" data-testid="franchise-faqs">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-4">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-4 lg:sticky lg:top-28">
             <SectionHeader overline="Franchise FAQs" title="Common" highlight="questions." />
           </div>
-          <div className="lg:col-span-8">
-            <FAQ items={faqs} testid="franchise-faq" />
+          <div className="lg:col-span-8 space-y-12">
+            <FaqCategoryBlock
+              id="franchise-core-faqs"
+              badge="Franchise Package • ₹25 Lakh"
+              title="Franchise Investment & Operations FAQs"
+              items={faqs}
+              ctaPrompt="Ready to receive the ₹25 lakh franchise information pack?"
+              enquireLabel="Enquire Now"
+              enquireTo="#enquiry"
+              testid="franchise-faq"
+            />
+            <FaqCategoryBlock
+              {...FAQ_CATEGORIES[1]}
+              enquireTo="#enquiry"
+              testid="franchise-b2b-faq"
+            />
           </div>
         </div>
       </section>

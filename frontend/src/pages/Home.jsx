@@ -10,6 +10,7 @@ import Technology from "@/components/sections/Technology";
 import GeoFocus from "@/components/sections/GeoFocus";
 import HomeFaq from "@/components/sections/HomeFaq";
 import FinalCta from "@/components/sections/FinalCta";
+import { ALL_FAQS } from "@/lib/faqs";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
       <Seo
         title="Halt & Charge | EV Charging Stations & Franchise Across South India"
         description="Turn your land or property into an EV charging station. Halt & Charge checks your site, arranges the electricity connection, installs the charger and supports you after launch, across South India."
+        faqItems={ALL_FAQS}
       />
       <Hero />
       <WaysToWork />

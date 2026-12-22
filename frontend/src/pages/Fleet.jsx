@@ -5,7 +5,9 @@ import PageHero from "@/components/site/PageHero";
 import SectionHeader from "@/components/site/SectionHeader";
 import BulletList from "@/components/site/BulletList";
 import Reveal from "@/components/site/Reveal";
+import FaqSection from "@/components/site/FaqSection";
 import EnquirySection from "@/components/site/EnquirySection";
+import { DC_FAST_B2B_FAQS, FAQ_CATEGORIES } from "@/lib/faqs";
 
 const audiences = [
   { icon: Truck, label: "Commercial fleet operators" },
@@ -40,6 +42,7 @@ export default function Fleet() {
       <Seo
         title="Fleet & Office EV Charging | Halt & Charge"
         description="EV charging for company fleets, delivery vehicles, offices and staff parking, planned around your vehicles, working hours and electricity supply."
+        faqItems={DC_FAST_B2B_FAQS}
       />
       <PageHero
         testid="fleet-hero"
@@ -109,6 +112,15 @@ export default function Fleet() {
           </div>
         </div>
       </section>
+
+      <FaqSection
+        testid="fleet-faqs"
+        overline="Fleet & Infrastructure FAQs"
+        title="Commercial & Fleet EV charging"
+        highlight="questions."
+        categories={[FAQ_CATEGORIES[1]]}
+        enquireToOverride="#enquiry"
+      />
 
       <EnquirySection
         testid="fleet-enquiry"
