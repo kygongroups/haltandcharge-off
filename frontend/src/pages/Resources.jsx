@@ -24,6 +24,13 @@ const guides = [
   "How charging software helps run a station",
 ];
 
+const links = [
+  { label: "Dedicated FAQ page (B2C & B2B)", to: ROUTES.faq },
+  { label: "Electricity and transformer questions", to: `${ROUTES.franchise}#power` },
+  { label: "Franchise questions", to: `${ROUTES.franchise}#faqs` },
+  { label: "Questions from EV drivers", to: ROUTES.drivers },
+];
+
 export default function Resources() {
   return (
     <>

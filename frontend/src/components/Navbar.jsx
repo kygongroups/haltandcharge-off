@@ -37,7 +37,7 @@ export default function Navbar() {
           </div>
         </Link>
 
-        <nav className="hidden xl:flex items-center gap-6" aria-label="Main">
+        <nav className="hidden xl:flex items-center gap-5 2xl:gap-6" aria-label="Main">
           {NAV_LINKS.map((l) =>
             l.children ? (
               <div key={l.to} className="relative group/menu">

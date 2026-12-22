@@ -44,9 +44,14 @@ export default function HomeFaq() {
               <MessageCircle className="w-4 h-4" /> WhatsApp us
             </a>
           </div>
-          <Link to={ROUTES.resources} className="mt-6 inline-flex items-center gap-2 text-base font-medium text-brand hover:text-brand-dark">
-            More guides and answers <ArrowRight className="w-4 h-4" />
-          </Link>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link to={ROUTES.faq} className="inline-flex items-center gap-2 text-base font-medium text-brand hover:text-brand-dark">
+              View dedicated FAQ page <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link to={ROUTES.resources} className="inline-flex items-center gap-2 text-base font-medium text-fg-muted hover:text-brand">
+              Guides &amp; resources <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
 
         <Reveal className="lg:col-span-8 space-y-14">

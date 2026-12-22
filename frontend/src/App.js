@@ -15,6 +15,7 @@ import EPC from "@/pages/EPC";
 import Fleet from "@/pages/Fleet";
 import Projects from "@/pages/Projects";
 import Resources from "@/pages/Resources";
+import FAQPage from "@/pages/FAQPage";
 import Drivers from "@/pages/Drivers";
 import Contact from "@/pages/Contact";
 import Legal from "@/pages/Legal";
@@ -51,6 +52,8 @@ function Shell() {
             <Route path={ROUTES.fleet} element={<Fleet />} />
             <Route path={ROUTES.projects} element={<Projects />} />
             <Route path={ROUTES.resources} element={<Resources />} />
+            <Route path={ROUTES.faq} element={<FAQPage />} />
+            <Route path="/faqs" element={<FAQPage />} />
             <Route path={ROUTES.drivers} element={<Drivers />} />
             <Route path={ROUTES.contact} element={<Contact />} />
             <Route path={ROUTES.legal} element={<Legal />} />

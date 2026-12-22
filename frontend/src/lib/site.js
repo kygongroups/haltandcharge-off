@@ -37,6 +37,7 @@ export const ROUTES = {
   fleet: "/fleet-corporate-solutions",
   projects: "/projects",
   resources: "/resources",
+  faq: "/faq",
   drivers: "/ev-drivers",
   contact: "/contact",
   legal: "/legal",
@@ -74,6 +75,7 @@ export const NAV_LINKS = [
   { label: "Projects", to: ROUTES.projects },
   { label: "EV Drivers", to: ROUTES.drivers },
   { label: "Resources", to: ROUTES.resources },
+  { label: "FAQs", to: ROUTES.faq },
   { label: "Contact", to: ROUTES.contact },
 ];
 
@@ -87,7 +89,8 @@ export const FOOTER_LINKS = [
   { label: "Fleet & Office Charging", to: ROUTES.fleet },
   { label: "Projects", to: ROUTES.projects },
   { label: "For EV Drivers", to: ROUTES.drivers },
-  { label: "Resources & FAQs", to: ROUTES.resources },
+  { label: "Resources", to: ROUTES.resources },
+  { label: "FAQs", to: ROUTES.faq },
   { label: "Contact Us", to: ROUTES.contact },
 ];
 
