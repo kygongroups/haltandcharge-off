@@ -17,6 +17,9 @@ export const WEBSITE = "www.haltandcharge.com";
 export const PHONE_DISPLAY = "+91 93809 05060";
 export const PHONE_TEL = "tel:+919380905060";
 export const OFFICE_ADDRESS = "Mars Venue, Plot No 5/577, Velachery Main Rd, Chennai - 600100";
+export const OFFICE_COORDS = { lat: 12.918361892165084, lng: 80.19534179060862 };
+export const OFFICE_MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${OFFICE_COORDS.lat},${OFFICE_COORDS.lng}`;
+export const OFFICE_MAPS_EMBED_URL = `https://maps.google.com/maps?q=${OFFICE_COORDS.lat},${OFFICE_COORDS.lng}&z=16&output=embed`;
 const WHATSAPP_NUMBER = "919380905060";
 
 export const whatsappLink = (text) =>

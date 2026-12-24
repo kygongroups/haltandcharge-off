@@ -1,6 +1,6 @@
 import React from "react";
-import { Phone, MessageCircle, MapPin } from "lucide-react";
-import { BRAND, OFFICE_ADDRESS, PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/site";
+import { Phone, MessageCircle, MapPin, Navigation } from "lucide-react";
+import { BRAND, OFFICE_ADDRESS, OFFICE_MAPS_URL, PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import SocialLinks from "@/components/site/SocialLinks";
 
@@ -11,10 +11,23 @@ export default function ContactDetails({ location = "contact_details", showBrand
       {showBrand && (
         <div className="space-y-2">
           <p className="text-xl font-normal text-fg">{BRAND}</p>
-          <p className="flex items-start gap-2 text-sm text-fg-muted leading-relaxed">
+          <a
+            href={OFFICE_MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-start gap-2 text-sm text-fg-muted hover:text-brand transition leading-relaxed"
+          >
             <MapPin className="w-4 h-4 text-brand flex-shrink-0 mt-0.5" />
             <span>{OFFICE_ADDRESS}</span>
-          </p>
+          </a>
+          <a
+            href={OFFICE_MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 pl-6 text-sm font-medium text-brand hover:underline"
+          >
+            <Navigation className="w-3.5 h-3.5" /> View on Google Maps
+          </a>
         </div>
       )}
       <div>

@@ -5,7 +5,7 @@ import PageHero from "@/components/site/PageHero";
 import EnquiryForm from "@/components/site/EnquiryForm";
 import ContactDetails from "@/components/site/ContactDetails";
 import Reveal from "@/components/site/Reveal";
-import { ENQUIRY_TYPES } from "@/lib/site";
+import { ENQUIRY_TYPES, OFFICE_ADDRESS, OFFICE_MAPS_EMBED_URL, OFFICE_MAPS_URL } from "@/lib/site";
 import { SITE_TYPES, PLOT_SIZES, POWER_LEVELS } from "@/lib/siteFit";
 
 // Answers carried over from the homepage site check: ?site=highway&plot=medium&power=mid
@@ -47,8 +47,30 @@ export default function Contact() {
 
       <section id="enquiry" className="scroll-mt-20 py-16 md:py-24" data-testid="contact-enquiry">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <Reveal className="lg:col-span-4 lg:sticky lg:top-28 card p-6 md:p-8">
-            <ContactDetails location="contact_page" showBrand showSocial />
+          <Reveal className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+            <div className="card p-6 md:p-8">
+              <ContactDetails location="contact_page" showBrand showSocial />
+            </div>
+            <div className="card overflow-hidden" data-testid="contact-office-map">
+              <iframe
+                title={`Map for ${OFFICE_ADDRESS}`}
+                src={OFFICE_MAPS_EMBED_URL}
+                className="w-full h-56 border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+              <div className="px-5 py-3.5 border-t border-line flex items-center justify-between gap-3">
+                <span className="text-xs text-fg-subtle">12.918362, 80.195342</span>
+                <a
+                  href={OFFICE_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-medium text-brand hover:underline"
+                >
+                  Open in Google Maps
+                </a>
+              </div>
+            </div>
           </Reveal>
           <div className="lg:col-span-8">
             {/* key resets the form when the requested enquiry type or prefilled answers change */}
