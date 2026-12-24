@@ -16,6 +16,7 @@ export const WEBSITE = "www.haltandcharge.com";
 
 export const PHONE_DISPLAY = "+91 93809 05060";
 export const PHONE_TEL = "tel:+919380905060";
+export const OFFICE_ADDRESS = "Mars Venue, Plot No 5/577, Velachery Main Rd, Chennai - 600100";
 const WHATSAPP_NUMBER = "919380905060";
 
 export const whatsappLink = (text) =>

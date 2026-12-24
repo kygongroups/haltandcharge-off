@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Phone, MessageCircle } from "lucide-react";
-import { BRAND, FOOTER_LINKS, IDENTITY, LEGAL_LINKS, LOGO_LOCKUP, PHONE_DISPLAY, PHONE_TEL, SERVICE_FOCUS, whatsappLink } from "@/lib/site";
+import { Phone, MessageCircle, MapPin } from "lucide-react";
+import { BRAND, FOOTER_LINKS, IDENTITY, LEGAL_LINKS, LOGO_LOCKUP, OFFICE_ADDRESS, PHONE_DISPLAY, PHONE_TEL, SERVICE_FOCUS, whatsappLink } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import SocialLinks from "@/components/site/SocialLinks";
 
@@ -48,6 +48,10 @@ export default function Footer() {
             >
               <MessageCircle className="w-4 h-4 text-neon" /> Chat on WhatsApp
             </a>
+            <p className="mt-4 flex items-start gap-2 text-[14px] text-white/80 leading-relaxed">
+              <MapPin className="w-4 h-4 text-neon flex-shrink-0 mt-1" />
+              <span>{OFFICE_ADDRESS}</span>
+            </p>
           </div>
 
           <div className="lg:col-span-2">

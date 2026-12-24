@@ -1,6 +1,6 @@
 import React from "react";
-import { Phone, MessageCircle } from "lucide-react";
-import { BRAND, PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/site";
+import { Phone, MessageCircle, MapPin } from "lucide-react";
+import { BRAND, OFFICE_ADDRESS, PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import SocialLinks from "@/components/site/SocialLinks";
 
@@ -8,7 +8,15 @@ import SocialLinks from "@/components/site/SocialLinks";
 export default function ContactDetails({ location = "contact_details", showBrand = false, showSocial = false }) {
   return (
     <div className="space-y-5">
-      {showBrand && <p className="text-xl font-normal text-fg">{BRAND}</p>}
+      {showBrand && (
+        <div className="space-y-2">
+          <p className="text-xl font-normal text-fg">{BRAND}</p>
+          <p className="flex items-start gap-2 text-sm text-fg-muted leading-relaxed">
+            <MapPin className="w-4 h-4 text-brand flex-shrink-0 mt-0.5" />
+            <span>{OFFICE_ADDRESS}</span>
+          </p>
+        </div>
+      )}
       <div>
         <p className="text-base text-fg-muted">Prefer to talk? Call or WhatsApp us</p>
         <a
